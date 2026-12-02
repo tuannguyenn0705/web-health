@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class NewsletterController extends Controller
 {
     /**
-     * Subscribe a reader email to the newsletter and deal alerts.
+     * Subscribe a reader email to the Weekly Longevity & Clinical Research Digest.
      */
     public function subscribe(Request $request): RedirectResponse
     {
@@ -22,6 +22,6 @@ class NewsletterController extends Controller
             ['is_active' => true]
         );
 
-        return back()->with('success', 'Thank you for subscribing! You will receive our weekly AI briefing and verified software deals.');
+        return back()->with('success', 'Thank you for subscribing. You will receive our Sunday Longevity & Clinical Research Digest.');
     }
 }

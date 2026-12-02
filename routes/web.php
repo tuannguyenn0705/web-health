@@ -3,126 +3,80 @@
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DealController as AdminDealController;
+use App\Http\Controllers\Admin\IngredientController as AdminIngredientController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\TagController as AdminTagController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DealController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\RoutineBuilderController;
 use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\SpotlightController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\ToolController;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - AI Hub Insider
+| Web Routes - Vitalis Journal
 |--------------------------------------------------------------------------
 */
-
-// === DEDICATED AI REVIEW SUBDOMAINS (ADS-READY LANDING PAGES) ===
-// Primary Subdomains:
-// - aiapplyreview.aihubinsider.com  (Local: aiapplyreview.localhost:8000)
-// - anarareview.aihubinsider.com    (Local: anarareview.localhost:8000)
-// - typelessreview.aihubinsider.com (Local: typelessreview.localhost:8000)
-Route::domain('aiapplyreview.{base_domain}')
-    ->where(['base_domain' => '.+'])
-    ->group(function () {
-        Route::get('/', [SpotlightController::class, 'iapply'])->name('spotlights.iapply');
-    });
-
-Route::domain('anarareview.{base_domain}')
-    ->where(['base_domain' => '.+'])
-    ->group(function () {
-        Route::get('/', [SpotlightController::class, 'anara'])->name('spotlights.anara');
-    });
-
-Route::domain('typelessreview.{base_domain}')
-    ->where(['base_domain' => '.+'])
-    ->group(function () {
-        Route::get('/', [SpotlightController::class, 'typeless'])->name('spotlights.typeless');
-    });
-
-// Alias Subdomains (in case visitors omit "review" or type "iapplyreview")
-Route::domain('{alias}.{base_domain}')
-    ->where(['alias' => 'iapplyreview|aiapply|iapply', 'base_domain' => '.+'])
-    ->group(function () {
-        Route::get('/', [SpotlightController::class, 'iapply'])->name('spotlights.alias.iapply');
-    });
-
-Route::domain('anara.{base_domain}')
-    ->where(['base_domain' => '.+'])
-    ->group(function () {
-        Route::get('/', [SpotlightController::class, 'anara'])->name('spotlights.alias.anara');
-    });
-
-Route::domain('typeless.{base_domain}')
-    ->where(['base_domain' => '.+'])
-    ->group(function () {
-        Route::get('/', [SpotlightController::class, 'typeless'])->name('spotlights.alias.typeless');
-    });
-
-// === TRANG CÔNG KHAI (PUBLIC CLIENT ROUTES - ENGLISH URLS) ===
 
 // Homepage
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Articles / Posts
+// Medically Reviewed Articles, Lab Reviews & Longevity Guides
 Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
 Route::get('/posts/{slug}', [PostController::class, 'show'])->name('posts.show');
 
-// Fallback Path Routes (/ai/iapply, /ai/aiapply, /ai/anara, /ai/typeless)
-Route::prefix('ai')->name('spotlights.path.')->group(function () {
-    Route::get('/iapply', [SpotlightController::class, 'iapply'])->name('iapply');
-    Route::get('/aiapply', [SpotlightController::class, 'iapply'])->name('aiapply');
-    Route::get('/anara', [SpotlightController::class, 'anara'])->name('anara');
-    Route::get('/typeless', [SpotlightController::class, 'typeless'])->name('typeless');
-});
+// Evidence-Graded Ingredient & Nutrient Matrix
+Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients.index');
+Route::get('/ingredients/{slug}', [IngredientController::class, 'show'])->name('ingredients.show');
 
-// Deals & Affiliate AI
+// Interactive Health & Biomarker Calculators Hub
+Route::get('/tools', [ToolController::class, 'index'])->name('tools.index');
+Route::get('/tools/{tool}', [ToolController::class, 'show'])->name('tools.show');
+
+// Interactive Daily Wellness Routine & Stack Builder
+Route::get('/routine-builder', [RoutineBuilderController::class, 'index'])->name('routine.index');
+
+// Lab-Verified Wellness Products & Partner Deals
 Route::get('/deals', [DealController::class, 'index'])->name('deals.index');
 Route::get('/deals/{deal}/go', [DealController::class, 'go'])->name('deals.go');
 
-// Categories
+// Categories & Topics
 Route::get('/categories/{slug}', [CategoryController::class, 'show'])->name('categories.show');
-
-// Tags
 Route::get('/tags/{slug}', [TagController::class, 'show'])->name('tags.show');
 
-// Static Pages & Sitemap
+// Editorial Trust, Medical Legal Pages & XML Sitemap
 Route::get('/pages/{slug}', [PageController::class, 'show'])->name('pages.show');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Newsletter Subscription
 Route::post('/newsletter/subscribe', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 
-// === XÁC THỰC (AUTH) ===
+// Authentication
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// === ADMIN PANEL (yêu cầu đăng nhập) ===
-
-Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
-    // Dashboard
+// Vitalis Editorial & Commerce Admin Console
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Upload ảnh trong nội dung bài viết (WYSIWYG editor)
     Route::post('posts/upload-image', [AdminPostController::class, 'uploadImage'])->name('posts.upload-image');
-
-    // Quản lý bài viết
     Route::resource('posts', AdminPostController::class);
 
-    // Quản lý Deals
     Route::resource('deals', AdminDealController::class)->except(['show']);
 
-    // Quản lý danh mục
-    Route::resource('categories', AdminCategoryController::class);
+    Route::resource('ingredients', AdminIngredientController::class)->except(['show']);
 
-    // Quản lý thẻ Tags nhanh từ trang bài viết (AJAX)
+    Route::resource('categories', AdminCategoryController::class)->except(['show']);
+
     Route::post('tags', [AdminTagController::class, 'store'])->name('tags.store');
     Route::delete('tags/{tag}', [AdminTagController::class, 'destroy'])->name('tags.destroy');
 });

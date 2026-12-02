@@ -341,29 +341,29 @@ function initQuillTableSupport(quill, contentInput) {
     contextBar.id = 'tableContextBar';
     contextBar.className = 'table-context-bar hidden';
     contextBar.innerHTML = `
-        <span class="text-xs font-bold text-slate-700 mr-1">Chỉnh sửa bảng:</span>
-        <button type="button" class="table-context-btn" data-action="row-above">+ Hàng trên</button>
-        <button type="button" class="table-context-btn" data-action="row-below">+ Hàng dưới</button>
-        <button type="button" class="table-context-btn primary" data-action="add-multiple-rows" title="Thêm nhiều hàng cùng lúc">+ Thêm nhiều hàng...</button>
-        <button type="button" class="table-context-btn" data-action="col-left">+ Cột trái</button>
-        <button type="button" class="table-context-btn" data-action="col-right">+ Cột phải</button>
+        <span class="text-xs font-bold text-slate-700 mr-1">Table Controls:</span>
+        <button type="button" class="table-context-btn" data-action="row-above">+ Row Above</button>
+        <button type="button" class="table-context-btn" data-action="row-below">+ Row Below</button>
+        <button type="button" class="table-context-btn primary" data-action="add-multiple-rows" title="Insert multiple rows">+ Add Rows...</button>
+        <button type="button" class="table-context-btn" data-action="col-left">+ Col Left</button>
+        <button type="button" class="table-context-btn" data-action="col-right">+ Col Right</button>
         <span class="w-px h-4 bg-slate-200 mx-0.5"></span>
-        <button type="button" class="table-context-btn danger" data-action="del-row">Xóa hàng</button>
-        <button type="button" class="table-context-btn danger" data-action="del-col">Xóa cột</button>
-        <button type="button" class="table-context-btn danger" data-action="del-table">Xóa bảng</button>
+        <button type="button" class="table-context-btn danger" data-action="del-row">Delete Row</button>
+        <button type="button" class="table-context-btn danger" data-action="del-col">Delete Col</button>
+        <button type="button" class="table-context-btn danger" data-action="del-table">Delete Table</button>
     `;
 
     quill.container.parentNode.insertBefore(contextBar, quill.container);
 
     contextBar.querySelectorAll('button[data-action]').forEach(btn => {
         btn.addEventListener('mousedown', function(e) {
-            e.preventDefault(); // Giữ nguyên vị trí con trỏ trong ô bảng
+            e.preventDefault();
             const action = this.getAttribute('data-action');
             switch (action) {
                 case 'row-above': tableModule.insertRowAbove(); break;
                 case 'row-below': tableModule.insertRowBelow(); break;
                 case 'add-multiple-rows': {
-                    const countStr = prompt('Nhập số hàng bạn muốn chèn thêm vào phía dưới:', '5');
+                    const countStr = prompt('Number of rows to insert below:', '5');
                     const count = parseInt(countStr, 10);
                     if (!isNaN(count) && count > 0 && count <= 100) {
                         for (let i = 0; i < count; i++) {
@@ -377,7 +377,7 @@ function initQuillTableSupport(quill, contentInput) {
                 case 'del-row':   tableModule.deleteRow(); break;
                 case 'del-col':   tableModule.deleteColumn(); break;
                 case 'del-table':
-                    if (confirm('Bạn có chắc muốn xóa toàn bộ bảng này?')) {
+                    if (confirm('Delete this entire table?')) {
                         tableModule.deleteTable();
                         contextBar.classList.add('hidden');
                     }
@@ -419,7 +419,7 @@ function initQuillTableSupport(quill, contentInput) {
 
         const titleEl = document.createElement('div');
         titleEl.className = 'table-grid-title';
-        titleEl.textContent = 'Chèn bảng: 3 × 3';
+        titleEl.textContent = 'Insert Table: 3 × 3';
         popover.appendChild(titleEl);
 
         const gridEl = document.createElement('div');
@@ -444,7 +444,7 @@ function initQuillTableSupport(quill, contentInput) {
         }
 
         function highlightGrid(rows, cols) {
-            titleEl.textContent = `Chèn bảng: ${rows} hàng × ${cols} cột`;
+            titleEl.textContent = `Insert Table: ${rows} rows × ${cols} cols`;
             cells.forEach(c => {
                 if (c.r <= rows && c.c <= cols) {
                     c.el.classList.add('active');
@@ -478,18 +478,18 @@ function initQuillTableSupport(quill, contentInput) {
         // Khối tùy chỉnh kích thước hàng x cột (cho phép bảng lớn tùy ý 15x6, 20x8...)
         const customBox = document.createElement('div');
         customBox.innerHTML = `
-            <div class="table-custom-divider"><span>Hoặc nhập số lượng tùy ý</span></div>
+            <div class="table-custom-divider"><span>Or custom dimensions</span></div>
             <div class="table-custom-form">
                 <div class="table-custom-field">
-                    <label for="tableCustomRowsInput">Số hàng</label>
-                    <input type="number" id="tableCustomRowsInput" min="1" max="100" value="12" />
+                    <label for="tableCustomRowsInput">Rows</label>
+                    <input type="number" id="tableCustomRowsInput" min="1" max="100" value="6" />
                 </div>
                 <span class="table-custom-times">×</span>
                 <div class="table-custom-field">
-                    <label for="tableCustomColsInput">Số cột</label>
-                    <input type="number" id="tableCustomColsInput" min="1" max="25" value="6" />
+                    <label for="tableCustomColsInput">Cols</label>
+                    <input type="number" id="tableCustomColsInput" min="1" max="25" value="4" />
                 </div>
-                <button type="button" class="table-custom-submit-btn" id="tableCustomSubmitBtn">Tạo bảng</button>
+                <button type="button" class="table-custom-submit-btn" id="tableCustomSubmitBtn">Insert</button>
             </div>
         `;
         popover.appendChild(customBox);

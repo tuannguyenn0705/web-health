@@ -3,9 +3,9 @@
 @section('title', '503 - Scheduled Maintenance')
 @section('code', '503')
 @section('badge', 'Maintenance • System Upgrade')
-@section('badge_style', 'bg-blue-50 text-blue-700 border-blue-200/80')
+@section('badge_style', 'bg-[#EEF4F0] text-[#1B6B50] border-[#DFEAE2]')
 @section('headline', 'Scheduled System Maintenance')
 
 @section('message')
-AI Hub 2026 is currently performing a database upgrade and performance optimization to deliver a faster, safer experience. We will be back online shortly.
+Vitalis Journal is currently performing a brief clinical database update to ensure fast, reliable access to our research library and calculators. We will be back online shortly.
 @endsection

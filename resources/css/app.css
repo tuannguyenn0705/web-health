@@ -6,18 +6,126 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Playfair Display', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+    /* Editorial Typography */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-serif: 'Newsreader', ui-serif, Georgia, Cambria, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Multi-Tone Wellness Editorial Palette */
+    --color-canvas: #F9F8F5;
+    --color-sand: #FBF6EE;
+    --color-surface: #FFFFFF;
+    --color-sage: #EEF4F0;
+    --color-sage-deep: #DFEAE2;
+    --color-forest: #0E2A1F;
+    --color-forest-light: #163D2E;
+    --color-twilight: #182742;
+    --color-ink: #24302C;
+    --color-herb: #5C6F66;
+    --color-emerald-clinical: #1B6B50;
+    --color-terracotta: #C85A32;
+    --color-terracotta-dark: #A94824;
+    --color-amber-warm: #D97706;
+    --color-ruby-clinical: #B8334A;
+    --color-teal-clarity: #0F6A7B;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: #F9F8F5;
+        color: #24302C;
+    }
+
+    body {
+        background-color: #F9F8F5;
+        color: #24302C;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        overflow-x: hidden;
+    }
 }
 
 @layer utilities {
-    @keyframes marquee-vertical {
-        from { transform: translateY(0); }
-        to { transform: translateY(-50%); }
+    .font-tabular {
+        font-variant-numeric: tabular-nums;
     }
-    .animate-marquee-vertical {
-        animation: marquee-vertical 30s linear infinite;
+
+    .shadow-botanical {
+        box-shadow: 0 10px 30px -12px rgba(20, 35, 29, 0.08), 0 2px 8px -2px rgba(20, 35, 29, 0.04);
+    }
+
+    .shadow-botanical-lg {
+        box-shadow: 0 24px 54px -16px rgba(20, 35, 29, 0.16), 0 6px 16px -4px rgba(20, 35, 29, 0.06);
+    }
+
+    .shadow-warm-banner {
+        box-shadow: 0 24px 60px -18px rgba(200, 90, 50, 0.22), 0 6px 18px -6px rgba(180, 105, 14, 0.12);
+    }
+
+    /* Scroll Reveal Motion System */
+    [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+    }
+
+    [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-reveal] {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* Interactive Card Lift */
+    .card-lift {
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+
+    .card-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 22px 44px -14px rgba(14, 42, 31, 0.13), 0 4px 12px -2px rgba(14, 42, 31, 0.05);
+    }
+
+    /* Hero Slideshow Ken Burns & Progress */
+    @keyframes kenburns-subtle {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.065); }
+    }
+
+    .hero-slide-active .hero-slide-img {
+        animation: kenburns-subtle 8s ease-out forwards;
+    }
+
+    /* Live Clinical News Ticker Marquee */
+    @keyframes ticker-scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .animate-clinical-ticker {
+        display: flex;
+        width: max-content;
+        animation: ticker-scroll 42s linear infinite;
+    }
+
+    .animate-clinical-ticker:hover {
+        animation-play-state: paused;
+    }
+
+    /* Hide scrollbar on horizontal carousels */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 
     /* Quill WYSIWYG Formatted Content Utilities */
@@ -32,7 +140,7 @@
     .prose :not(li).ql-indent-3 { padding-left: 6rem !important; }
     .prose :not(li).ql-indent-4 { padding-left: 8rem !important; }
 
-    /* Quill 2.0 Lists (data-list="ordered" & data-list="bullet") in Client Prose */
+    /* Quill 2.0 Lists in Client Clinical Prose */
     .prose ol:has(> li[data-list]) {
         list-style-type: none !important;
         padding-left: 0 !important;
@@ -59,7 +167,6 @@
     .prose ol > li[data-list].ql-indent-3 { margin-left: 6rem !important; }
     .prose ol > li[data-list].ql-indent-4 { margin-left: 8rem !important; }
 
-    /* Ordered list items (1., 2., 3...) */
     .prose ol > li[data-list="ordered"]:not([class*="ql-indent-"]) {
         counter-increment: quill-list-0;
         counter-reset: quill-list-1 quill-list-2 quill-list-3 quill-list-4;
@@ -72,7 +179,7 @@
         width: 1.4em;
         text-align: right;
         font-weight: 600;
-        color: #374151;
+        color: #0E2A1F;
     }
 
     .prose ol > li[data-list="ordered"].ql-indent-1 {
@@ -87,7 +194,7 @@
         width: 1.4em;
         text-align: right;
         font-weight: 600;
-        color: #374151;
+        color: #0E2A1F;
     }
 
     .prose ol > li[data-list="ordered"].ql-indent-2 {
@@ -102,10 +209,9 @@
         width: 1.4em;
         text-align: right;
         font-weight: 600;
-        color: #374151;
+        color: #0E2A1F;
     }
 
-    /* Bullet list items (•) */
     .prose ol > li[data-list="bullet"]::before {
         content: "\2022";
         position: absolute;
@@ -113,36 +219,35 @@
         width: 1.4em;
         text-align: center;
         font-weight: 700;
-        color: #374151;
+        color: #C85A32;
     }
 
-    /* Khi danh sách dấu chấm nằm xen kẽ bên trong danh sách đánh số, tự động thụt lề nhẹ cho đẹp mắt */
     .prose ol:has(> li[data-list="ordered"]) > li[data-list="bullet"]:not([class*="ql-indent-"]) {
         margin-left: 1.5rem;
     }
 
-    /* Clean, Minimalist Editorial Table Styling in Client Prose */
+    /* Clinical Dosage & Comparison Tables in Prose */
     .prose table {
         width: 100% !important;
         border-collapse: separate !important;
         border-spacing: 0 !important;
         margin: 1.75rem 0 !important;
-        border: 1px solid #e2e8f0 !important;
-        border-radius: 0.75rem !important;
+        border: 1px solid #DFEAE2 !important;
+        border-radius: 0.875rem !important;
         overflow: hidden !important;
-        background-color: #ffffff !important;
+        background-color: #FFFFFF !important;
         font-size: 0.925rem !important;
         line-height: 1.6 !important;
     }
 
     .prose table th,
     .prose table td {
-        padding: 0.75rem 1rem !important;
-        border-bottom: 1px solid #f1f5f9 !important;
-        border-right: 1px solid #f1f5f9 !important;
+        padding: 0.85rem 1.1rem !important;
+        border-bottom: 1px solid #EEF4F0 !important;
+        border-right: 1px solid #EEF4F0 !important;
         text-align: left !important;
         vertical-align: top !important;
-        color: #334155 !important;
+        color: #24302C !important;
     }
 
     .prose table tr th:last-child,
@@ -154,16 +259,15 @@
         border-bottom: none !important;
     }
 
-    /* Hàng đầu tiên của bảng tự động hiển thị như dòng tiêu đề cột (Header Row) gọn gàng */
     .prose table thead th,
-    .prose table tbody tr:first-child td {
-        background-color: #f8fafc !important;
-        color: #0f172a !important;
+    .prose table:not(:has(thead)) tbody tr:first-child td {
+        background-color: #FBF6EE !important;
+        color: #0E2A1F !important;
         font-weight: 700 !important;
-        border-bottom: 1.5px solid #e2e8f0 !important;
+        border-bottom: 1.5px solid #E8DFD1 !important;
     }
 
-    .prose table tbody tr:not(:first-child):hover td {
-        background-color: #f8fafc !important;
+    .prose table tbody tr:hover td {
+        background-color: #F9F8F5 !important;
     }
 }

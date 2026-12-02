@@ -10,7 +10,7 @@ use Illuminate\View\View;
 class DealController extends Controller
 {
     /**
-     * Danh sách các Deals / Affiliate ưu đãi AI trên trang Client
+     * Display lab-verified wellness products, third-party COA supplements, and partner offers.
      */
     public function index(Request $request): View
     {
@@ -24,11 +24,18 @@ class DealController extends Controller
             }
         }
 
+        if ($request->filled('category') && array_key_exists((string) $request->category, Deal::PRODUCT_CATEGORIES)) {
+            $query->where('product_category', $request->category);
+        }
+
         if ($request->filled('search')) {
             $search = trim((string) $request->search);
-            $query->where(function ($q) use ($search) {
+            $query->where(function ($q) use ($search): void {
                 $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('brand_name', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('dosage_summary', 'like', "%{$search}%")
+                    ->orWhere('certification_badge', 'like', "%{$search}%")
                     ->orWhere('coupon_code', 'like', "%{$search}%");
             });
         }
@@ -42,7 +49,7 @@ class DealController extends Controller
     }
 
     /**
-     * Ghi nhận lượt click vào Deal Affiliate và chuyển hướng sang link đối tác
+     * Track outbound partner click and redirect to verified merchant offer.
      */
     public function go(Deal $deal): RedirectResponse
     {

@@ -3,7 +3,6 @@
 use Database\Seeders\PageSeeder;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -25,20 +24,6 @@ return new class extends Migration
                     $table->unsignedBigInteger('clicks_count')->default(0)->after('order');
                 }
             });
-
-            // Enrich existing sample deals with coupon codes & featured flags
-            DB::table('deals')->where('title', 'like', '%Cursor%')->update([
-                'coupon_code' => 'CURSOR50',
-                'is_featured' => true,
-            ]);
-            DB::table('deals')->where('title', 'like', '%Jasper%')->update([
-                'coupon_code' => 'JASPER60',
-                'is_featured' => true,
-            ]);
-            DB::table('deals')->where('title', 'like', '%Perplexity%')->update([
-                'coupon_code' => 'PROAI70',
-                'is_featured' => true,
-            ]);
         }
 
         if (! Schema::hasTable('subscribers')) {

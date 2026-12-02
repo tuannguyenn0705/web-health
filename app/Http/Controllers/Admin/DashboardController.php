@@ -5,15 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Deal;
+use App\Models\Ingredient;
 use App\Models\Post;
-use App\Models\User;
+use App\Models\Subscriber;
+use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     /**
-     * Trang Dashboard Admin
+     * Render the Vitalis Editorial & Commerce Console overview.
      */
-    public function index()
+    public function index(): View
     {
         $stats = [
             'total_posts' => Post::count(),
@@ -21,8 +23,9 @@ class DashboardController extends Controller
             'draft_posts' => Post::where('status', 'draft')->count(),
             'total_deals' => Deal::count(),
             'total_deal_clicks' => (int) Deal::sum('clicks_count'),
+            'total_ingredients' => Ingredient::count(),
             'total_categories' => Category::count(),
-            'total_users' => User::count(),
+            'total_subscribers' => Subscriber::count(),
         ];
 
         $recentPosts = Post::with(['category', 'author'])

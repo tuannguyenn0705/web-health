@@ -10,9 +10,6 @@ use Illuminate\Support\Str;
 
 class TagController extends Controller
 {
-    /**
-     * Tạo mới hoặc lấy thẻ Tag đã tồn tại (AJAX từ form bài viết)
-     */
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -25,7 +22,7 @@ class TagController extends Controller
         if ($cleanName === '' || $slug === '') {
             return response()->json([
                 'success' => false,
-                'message' => 'Tên thẻ không hợp lệ.',
+                'message' => 'Invalid topic tag name.',
             ], 422);
         }
 
@@ -45,9 +42,6 @@ class TagController extends Controller
         ]);
     }
 
-    /**
-     * Xóa thẻ Tag khỏi hệ thống (AJAX từ form bài viết)
-     */
     public function destroy(Tag $tag): JsonResponse
     {
         $tag->posts()->detach();

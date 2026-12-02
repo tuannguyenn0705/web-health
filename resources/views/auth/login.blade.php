@@ -1,62 +1,62 @@
 @extends('layouts.app')
 
-@section('title', 'Đăng nhập Admin')
+@section('title', 'Editorial & Commerce Console Sign In')
 
 @section('content')
-<div class="min-h-[75vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md w-full bg-white p-8 sm:p-10 rounded-3xl shadow-[0_10px_35px_rgba(0,0,0,0.05)] border border-gray-100">
+<div class="min-h-[75dvh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full bg-white p-8 sm:p-10 rounded-3xl shadow-botanical border border-[#DFEAE2]">
         <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gray-900 text-white text-2xl mb-4 shadow-sm">
-                🤖
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#0E2A1F] text-white mb-4">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
             </div>
-            <h2 class="text-2xl font-bold text-gray-900 tracking-tight font-sans">Quản trị hệ thống</h2>
-            <p class="mt-1.5 text-xs text-gray-500">Đăng nhập tài khoản quản trị AI Hub Insider</p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-[#0E2A1F] tracking-tight">
+                Vitalis Editorial Console
+            </h1>
+            <p class="mt-1.5 text-xs text-[#5C6F66]">
+                Authorized access for editors, medical reviewers, and commerce analysts
+            </p>
         </div>
 
         <form class="space-y-5" action="{{ route('login') }}" method="POST">
             @csrf
 
-            {{-- Honeypot chống spam bot tự động --}}
             <input type="text" name="website_url_hp" style="display:none !important; position:absolute !important; left:-9999px !important;" tabindex="-1" autocomplete="off">
 
             @if($errors->any())
-                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs flex items-start gap-2">
-                    <span class="text-red-500 font-bold">⚠️</span>
-                    <div>
-                        {{ $errors->first() }}
-                    </div>
+                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-xs">
+                    {{ $errors->first() }}
                 </div>
             @endif
 
             <div>
-                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Email Quản Trị</label>
+                <label for="email" class="block text-xs font-semibold text-[#0E2A1F] mb-1.5">Editorial Email</label>
                 <input id="email" name="email" type="email" required autofocus value="{{ old('email') }}"
-                       placeholder="admin@example.com"
+                       placeholder="editorial@vitalisjournal.org"
                        autocomplete="email"
-                       class="appearance-none block w-full px-4 py-2.5 border border-gray-200 rounded-xl shadow-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent text-sm transition">
+                       class="block w-full px-4 py-2.5 bg-[#F7F9F7] border border-[#DFEAE2] rounded-xl text-sm text-[#0E2A1F] placeholder-[#5C6F66] focus:outline-none focus:border-[#1B6B50]">
             </div>
 
             <div>
-                <label for="password" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Mật Khẩu</label>
+                <label for="password" class="block text-xs font-semibold text-[#0E2A1F] mb-1.5">Password</label>
                 <input id="password" name="password" type="password" required
-                       placeholder="••••••••"
+                       placeholder="Enter your password"
                        autocomplete="current-password"
-                       class="appearance-none block w-full px-4 py-2.5 border border-gray-200 rounded-xl shadow-xs placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent text-sm transition">
+                       class="block w-full px-4 py-2.5 bg-[#F7F9F7] border border-[#DFEAE2] rounded-xl text-sm text-[#0E2A1F] placeholder-[#5C6F66] focus:outline-none focus:border-[#1B6B50]">
             </div>
 
             <div class="flex items-center justify-between pt-1">
                 <label class="flex items-center gap-2 cursor-pointer select-none">
-                    <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-gray-950 focus:ring-gray-900 border-gray-300 rounded">
-                    <span class="text-xs text-gray-600 font-medium">Ghi nhớ đăng nhập</span>
+                    <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-[#0E2A1F] focus:ring-[#1B6B50] border-[#DFEAE2] rounded">
+                    <span class="text-xs text-[#5C6F66] font-medium">Keep me signed in on this workstation</span>
                 </label>
             </div>
 
-            <div>
-                <button type="submit" class="w-full flex justify-center items-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-xs text-sm font-semibold text-white bg-gray-950 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 transition-all duration-200 hover:shadow-md cursor-pointer">
-                    <span>Đăng Nhập Quản Trị</span>
-                    <span aria-hidden="true">→</span>
-                </button>
-            </div>
+            <button type="submit" class="w-full py-3 px-4 rounded-full text-sm font-semibold text-white bg-[#0E2A1F] hover:bg-[#1B6B50] transition cursor-pointer active:scale-[0.99]">
+                Sign In to Console &rarr;
+            </button>
         </form>
     </div>
 </div>

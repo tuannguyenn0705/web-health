@@ -3,30 +3,35 @@
 namespace App\Http\Controllers;
 
 use App\Models\Deal;
+use App\Models\Ingredient;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PostController extends Controller
 {
     /**
-     * Danh sách bài viết
+     * Display filterable list of medically reviewed health articles, product reviews, and protocols.
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $query = Post::published()->with(['category', 'author', 'tags']);
 
-        // Lọc theo loại bài viết
-        if ($request->filled('type') && in_array($request->type, ['news', 'review', 'tutorial'])) {
-            $query->ofType($request->type);
+        if ($request->filled('type') && in_array($request->type, ['news', 'review', 'guide', 'tutorial'], true)) {
+            $query->ofType((string) $request->type);
         }
 
-        // Tìm kiếm
-        if ($request->has('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
+        if ($request->filled('grade') && in_array($request->grade, ['A', 'B', 'C'], true)) {
+            $query->where('evidence_grade', $request->grade);
+        }
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->search);
+            $query->where(function ($q) use ($search): void {
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('excerpt', 'like', "%{$search}%")
-                    ->orWhere('content', 'like', "%{$search}%");
+                    ->orWhere('content', 'like', "%{$search}%")
+                    ->orWhere('reviewer_name', 'like', "%{$search}%");
             });
         }
 
@@ -36,19 +41,17 @@ class PostController extends Controller
     }
 
     /**
-     * Chi tiết bài viết
+     * Display a medically reviewed clinical article with Key Takeaways and PubMed references.
      */
-    public function show(string $slug)
+    public function show(string $slug): View
     {
         $post = Post::where('slug', $slug)
             ->published()
             ->with(['category', 'author', 'tags'])
             ->firstOrFail();
 
-        // Tăng lượt xem
         $post->incrementViews();
 
-        // Bài viết liên quan (ưu tiên cùng danh mục, lấy 3 bài cho lưới 3 cột)
         $relatedPosts = Post::published()
             ->where('category_id', $post->category_id)
             ->where('id', '!=', $post->id)
@@ -68,7 +71,6 @@ class PostController extends Controller
             $relatedPosts = $relatedPosts->concat($morePosts);
         }
 
-        // Top Deals cho Sidebar & In-article Callout
         $sidebarDeals = Deal::active()
             ->orderByDesc('is_featured')
             ->orderBy('order')
@@ -76,7 +78,6 @@ class PostController extends Controller
             ->take(3)
             ->get();
 
-        // Bài viết đọc nhiều nhất cho Sidebar
         $trendingPosts = Post::published()
             ->where('id', '!=', $post->id)
             ->with('category')
@@ -84,6 +85,17 @@ class PostController extends Controller
             ->take(4)
             ->get();
 
-        return view('posts.show', compact('post', 'relatedPosts', 'sidebarDeals', 'trendingPosts'));
+        $relatedIngredients = Ingredient::query()
+            ->orderByDesc('is_featured')
+            ->take(3)
+            ->get();
+
+        return view('posts.show', compact(
+            'post',
+            'relatedPosts',
+            'sidebarDeals',
+            'trendingPosts',
+            'relatedIngredients'
+        ));
     }
 }

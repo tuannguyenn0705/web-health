@@ -1,18 +1,19 @@
 @extends('layouts.app')
 
-@section('title', $category->name)
+@section('title', $category->name . ' — Clinical Research & Protocols')
+@section('meta_description', $category->description ?: 'Medically reviewed health and longevity articles in ' . $category->name . '.')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="mb-8">
-        <nav class="text-sm text-gray-500 mb-4">
-            <a href="{{ route('home') }}" class="hover:text-indigo-600">Home</a>
-            <span class="mx-2">/</span>
-            <span class="text-gray-900">{{ $category->name }}</span>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <div class="mb-8 max-w-3xl">
+        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-[#5C6F66] mb-4 flex items-center gap-2">
+            <a href="{{ route('home') }}" class="hover:text-[#0E2A1F]">Home</a>
+            <span class="text-[#DFEAE2]">/</span>
+            <span class="text-[#0E2A1F] font-medium">{{ $category->name }}</span>
         </nav>
-        <h1 class="text-3xl font-bold text-gray-900">{{ $category->name }}</h1>
+        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#0E2A1F] leading-[1.14]">{{ $category->name }}</h1>
         @if($category->description)
-            <p class="text-gray-600 mt-2">{{ $category->description }}</p>
+            <p class="text-[#5C6F66] text-sm sm:text-base mt-2.5 leading-relaxed">{{ $category->description }}</p>
         @endif
     </div>
 
@@ -20,8 +21,8 @@
         @forelse($posts as $post)
             @include('posts._card', ['post' => $post])
         @empty
-            <div class="col-span-3 text-center py-16 text-gray-500">
-                <p class="text-lg">No articles found in this category yet.</p>
+            <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-[#DFEAE2] text-[#5C6F66]">
+                <p class="font-serif text-xl text-[#0E2A1F]">No published clinical articles in this topic yet.</p>
             </div>
         @endforelse
     </div>

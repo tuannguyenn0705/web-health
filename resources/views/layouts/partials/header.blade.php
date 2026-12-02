@@ -1,405 +1,227 @@
-{{-- Taste Skill Split Floating Navbar (Logo Left Pill + Navigation Right Pill) --}}
-<header id="floatingNavbar" 
-        class="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 lg:px-8 pt-6 sm:pt-7 pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-0 opacity-100">
-    
-    <div class="w-full max-w-7xl flex items-center justify-between">
-        
-        {{-- 1. LEFT PILL: Brand & Logo (Taste Skill Style) --}}
-        <a href="{{ route('home') }}" 
-           class="pointer-events-auto group/logo bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_25px_-4px_rgba(0,0,0,0.12)] hover:border-gray-300 rounded-2xl px-4 py-2 flex items-center gap-3 transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer">
-            
-            {{-- Fire / AI Icon Badge --}}
-            <div class="w-7 h-7 rounded-xl bg-gray-950 flex items-center justify-center shadow-xs group-hover/logo:bg-orange-600 transition-colors duration-300 flex-shrink-0">
-                <svg class="w-4 h-4 text-white transition-transform duration-300 group-hover/logo:scale-110" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C10.5 4.5 10 6.5 10 8.5C10 9.8 10.5 11 11.2 11.9C9.5 11.5 8 10.3 8 8C5.5 10.5 4 13.5 4 16.5C4 20.6 7.6 24 12 24C16.4 24 20 20.6 20 16.5C20 12.2 16.5 7.5 12 2ZM12 21.5C9.5 21.5 7.5 19.5 7.5 17C7.5 15.2 8.5 13.5 9.8 12.5C10.2 13.8 11 15 12.2 15.8C12.8 16.2 13.5 16.5 14.2 16.5C14.8 16.5 15.2 16.2 15.5 15.8C16.1 16.8 16.5 17.8 16.5 19C16.5 20.4 14.5 21.5 12 21.5Z"/>
+{{-- 2-Tier Multi-Tone Editorial Health Masthead (Total Desktop Height: 76px) --}}
+<header id="vitalisMasthead" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E6E4DD] transition-shadow duration-200">
+    {{-- Tier 1: Slim 28px Micro-Trust Strip in Deep Twilight Navy --}}
+    <div class="hidden md:block bg-[#182742] text-white/90 h-7 text-[11px] tracking-tight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+            <p class="truncate font-medium text-white/85">
+                <span class="text-[#FCD34D] font-semibold">Vitalis Clinical</span> <span class="text-white/35 mx-1.5">&bull;</span> Every Article Medically Reviewed <span class="text-white/35 mx-1.5">&bull;</span> Independent COA Lab-Verified Picks
+            </p>
+            <div class="flex items-center gap-4 shrink-0 text-white/80">
+                <a href="{{ route('tools.index') }}" class="hover:text-[#FCD34D] transition-colors">Interactive Calculators</a>
+                <a href="{{ route('ingredients.index') }}" class="hover:text-[#FCD34D] transition-colors">Ingredient Matrix</a>
+                <a href="{{ route('pages.show', 'medical-review-board') }}" class="hover:text-[#FCD34D] transition-colors">Editorial Standards</a>
+            </div>
+        </div>
+    </div>
+
+    {{-- Tier 2: Main Single-Line Navigation Bar (48px Desktop) --}}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-12 flex items-center justify-between gap-3">
+        {{-- Brand Monogram & Wordmark --}}
+        <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 shrink-0 group focus:outline-none">
+            <span class="w-7 h-7 rounded-lg bg-[#C85A32] group-hover:bg-[#182742] transition-colors flex items-center justify-center text-white shadow-2xs">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21c-4.5-1.5-7.5-5.5-7.5-10.5C4.5 6 8.5 3 12 3c3.5 0 7.5 3 7.5 7.5 0 5-3 9-7.5 10.5z"/>
+                    <path d="M8.5 12.5h2.2l1.3-3 1.6 5 1.2-2h2.2"/>
                 </svg>
-            </div>
-            
-            <div class="flex items-center gap-1.5">
-                <span class="text-sm font-bold text-gray-900 tracking-tight font-sans">
-                    AI Hub Insider
-                </span>
-                <span class="text-[10px] font-semibold text-orange-600 bg-orange-50 border border-orange-200/60 px-1.5 py-0.5 rounded-md uppercase font-mono">
-                    2026
-                </span>
-            </div>
+            </span>
+            <span class="font-serif text-lg font-semibold tracking-tight text-[#18221F] leading-none">
+                Vitalis <span class="italic font-normal text-[#C85A32]">Journal</span>
+            </span>
         </a>
 
-        {{-- 2. RIGHT PILL: Navigation Links & Action Button (Taste Skill Style) --}}
-        <div class="pointer-events-auto bg-white/95 backdrop-blur-xl border border-gray-200/90 shadow-[0_4px_25px_-4px_rgba(0,0,0,0.06)] rounded-full px-3 py-1.5 flex items-center gap-2 sm:gap-3.5 transition-all duration-300">
-            
-            {{-- Navigation Links with Sliding Black Indicator Pill --}}
-            <nav id="navItemsList" class="relative hidden md:flex items-center p-0.5">
-                {{-- Sliding Black Pill Indicator --}}
-                <div id="navIndicator" 
-                     class="absolute bg-gray-950 rounded-full pointer-events-none shadow-xs z-0"
-                     style="opacity: 0; left: 0; top: 0; width: 0; height: 0;"></div>
+        {{-- Center Single-Line Desktop Navigation --}}
+        @php
+            $navLinks = [
+                ['label' => 'Health News', 'url' => route('posts.index', ['type' => 'news']), 'active' => request()->routeIs('posts.index') && request('type') === 'news'],
+                ['label' => 'Product Reviews', 'url' => route('posts.index', ['type' => 'review']), 'active' => request()->routeIs('posts.index') && request('type') === 'review'],
+                ['label' => 'Protocols & Guides', 'url' => route('posts.index', ['type' => 'guide']), 'active' => request()->routeIs('posts.index') && in_array(request('type'), ['guide', 'tutorial'], true)],
+                ['label' => 'Ingredient Matrix', 'url' => route('ingredients.index'), 'active' => request()->routeIs('ingredients.*')],
+                ['label' => 'Health Calculators', 'url' => route('tools.index'), 'active' => request()->routeIs('tools.*')],
+                ['label' => 'Routine Builder', 'url' => route('routine.index'), 'active' => request()->routeIs('routine.*')],
+                ['label' => 'Verified Deals', 'url' => route('deals.index'), 'active' => request()->routeIs('deals.*')],
+            ];
+        @endphp
 
-                @php
-                    $navItems = [
-                        ['label' => 'Home', 'route' => route('home'), 'active' => request()->routeIs('home')],
-                        ['label' => 'News', 'route' => route('posts.index', ['type' => 'news']), 'active' => request('type') === 'news'],
-                        ['label' => 'Reviews', 'route' => route('posts.index', ['type' => 'review']), 'active' => request('type') === 'review'],
-                        ['label' => 'Tutorials', 'route' => route('posts.index', ['type' => 'tutorial']), 'active' => request('type') === 'tutorial'],
-                        ['label' => 'Deals', 'route' => route('deals.index'), 'active' => request()->routeIs('deals.*')],
-                    ];
-                @endphp
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1.5 shrink-0">
+            @foreach($navLinks as $item)
+                <a href="{{ $item['url'] }}"
+                   class="px-2.5 py-1.5 rounded-full text-[12.5px] xl:text-[13px] font-medium whitespace-nowrap transition-colors {{ $item['active'] ? 'bg-[#EEF4F0] text-[#0E2A1F] font-semibold' : 'text-[#2D3B36] hover:text-[#1B6B50] hover:bg-[#EEF4F0]/60' }}">
+                    {{ $item['label'] }}
+                </a>
+            @endforeach
+        </nav>
 
-                @foreach($navItems as $item)
-                    <a href="{{ $item['route'] }}" 
-                       data-nav-item
-                       data-active="{{ $item['active'] ? 'true' : 'false' }}"
-                       class="nav-link-item relative z-10 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 select-none {{ $item['active'] ? 'text-white font-semibold' : 'text-gray-600' }}">
-                        <span>{{ $item['label'] }}</span>
-                    </a>
-                @endforeach
-            </nav>
-
-            {{-- Divider --}}
-            <div class="hidden md:block w-px h-4 bg-gray-200"></div>
-
-            {{-- Quick Search Trigger --}}
-            <button type="button" 
+        {{-- Right Actions: Instant Search + Newsletter Pill + Mobile Menu --}}
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button"
                     id="searchTriggerBtn"
-                    onclick="toggleSearchModal(event)"
-                    title="Search articles"
-                    class="w-7 h-7 rounded-full hover:bg-gray-100 text-gray-500 hover:text-gray-900 flex items-center justify-center transition-all cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    onclick="toggleVitalisModal('navSearchModal', 'navSearchInput', event)"
+                    aria-label="Search articles, ingredients, and vetted products"
+                    class="w-8 h-8 rounded-full border border-[#DFEAE2] bg-white hover:bg-[#EEF4F0] text-[#2D3B36] hover:text-[#0E2A1F] flex items-center justify-center transition cursor-pointer active:scale-[0.98]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
                 </svg>
             </button>
 
-            {{-- Subscribe CTA Pill Button --}}
             <button type="button"
                     id="subscribeTriggerBtn"
-                    onclick="toggleSubscribeModal(event)"
-                    class="bg-gray-950 hover:bg-orange-600 text-white text-xs font-semibold px-4 py-1.5 rounded-full shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-                <span>Subscribe</span>
+                    onclick="toggleVitalisModal('navSubscribeModal', 'navSubscribeInput', event)"
+                    class="bg-[#C85A32] hover:bg-[#182742] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors cursor-pointer whitespace-nowrap active:scale-[0.98]">
+                Newsletter
             </button>
 
-            {{-- Mobile Menu Hamburger Toggle --}}
-            <button type="button" 
-                    onclick="toggleMobileMenu()"
-                    class="md:hidden w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 flex items-center justify-center transition-all">
-                <svg id="hamburgerIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+            <button type="button"
+                    onclick="toggleVitalisMobileMenu()"
+                    aria-label="Toggle navigation menu"
+                    class="lg:hidden w-8 h-8 rounded-full border border-[#DFEAE2] bg-white text-[#0E2A1F] flex items-center justify-center transition cursor-pointer">
+                <svg id="mobileMenuOpenIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
                 </svg>
-                <svg id="closeIcon" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                <svg id="mobileMenuCloseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18"/>
                 </svg>
             </button>
-
         </div>
     </div>
 
-    {{-- Expandable Search Modal Popover --}}
-    <div id="navSearchModal" class="pointer-events-auto fixed top-24 left-4 right-4 max-w-md mx-auto bg-white/95 backdrop-blur-2xl border border-gray-200 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-2xl p-3 hidden z-50 transition-all duration-300">
-        <form action="{{ route('posts.index') }}" method="GET" class="relative flex items-center">
-            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input type="text" name="search" id="navSearchInput" placeholder="Search AI tools, news, tutorials..."
-                   value="{{ request('search') }}"
-                   autocomplete="off"
-                   class="w-full bg-gray-50 border border-gray-200 rounded-xl py-2 pl-10 pr-24 text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-orange-500">
-            <button type="submit" class="absolute right-1.5 px-3 py-1 bg-gray-950 hover:bg-gray-800 text-white text-[11px] font-semibold rounded-lg transition-colors cursor-pointer">
-                Search
-            </button>
+    {{-- Expandable Instant Search Popover --}}
+    <div id="navSearchModal" class="hidden fixed inset-x-4 top-20 max-w-xl mx-auto bg-white border border-[#DFEAE2] shadow-botanical-lg rounded-2xl p-4 z-50">
+        <form action="{{ route('posts.index') }}" method="GET" id="globalSearchForm" class="space-y-3">
+            <label for="navSearchInput" class="block text-xs font-semibold text-[#0E2A1F]">
+                Search Vitalis Clinical Library
+            </label>
+            <div class="relative flex items-center">
+                <svg class="w-4 h-4 text-[#5C6F66] absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                </svg>
+                <input type="text"
+                       name="search"
+                       id="navSearchInput"
+                       value="{{ request('search') }}"
+                       placeholder="Magnesium bisglycinate, Zone 2, creatine, omega-3..."
+                       autocomplete="off"
+                       class="w-full bg-[#F7F9F7] border border-[#DFEAE2] rounded-xl py-2.5 pl-10 pr-24 text-sm text-[#0E2A1F] placeholder-[#5C6F66] focus:outline-none focus:border-[#1B6B50] focus:ring-1 focus:ring-[#1B6B50]">
+                <button type="submit" class="absolute right-1.5 px-3.5 py-1.5 bg-[#0E2A1F] hover:bg-[#1B6B50] text-white text-xs font-semibold rounded-lg transition cursor-pointer">
+                    Search
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#5C6F66]">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span>Search in:</span>
+                    <button type="button" onclick="setGlobalSearchAction('{{ route('posts.index') }}', this)" class="search-scope-pill px-2 py-0.5 rounded-full bg-[#0E2A1F] text-white font-semibold cursor-pointer">Articles</button>
+                    <button type="button" onclick="setGlobalSearchAction('{{ route('ingredients.index') }}', this)" class="search-scope-pill px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#0E2A1F] hover:bg-[#DFEAE2] font-medium cursor-pointer">Ingredients</button>
+                    <button type="button" onclick="setGlobalSearchAction('{{ route('deals.index') }}', this)" class="search-scope-pill px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#0E2A1F] hover:bg-[#DFEAE2] font-medium cursor-pointer">Lab-Verified Products</button>
+                </div>
+                <a href="{{ route('routine.index') }}" class="text-[#1B6B50] font-semibold hover:underline">Build Daily Routine &rarr;</a>
+            </div>
         </form>
     </div>
 
-    {{-- Expandable Quick Subscribe Modal Popover --}}
-    <div id="navSubscribeModal" class="pointer-events-auto fixed top-24 left-4 right-4 max-w-md mx-auto bg-white/95 backdrop-blur-2xl border border-gray-200 shadow-[0_20px_50px_rgba(0,0,0,0.15)] rounded-2xl p-5 hidden z-50 transition-all duration-300">
+    {{-- Expandable Newsletter Modal Popover --}}
+    <div id="navSubscribeModal" class="hidden fixed inset-x-4 top-20 max-w-md mx-auto bg-white border border-[#DFEAE2] shadow-botanical-lg rounded-2xl p-5 z-50">
         <div class="flex items-start justify-between gap-3 mb-3">
             <div>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-orange-600 block">Weekly AI Briefing</span>
-                <h4 class="text-sm font-bold text-gray-900">Get AI News & Exclusive Deals</h4>
-                <p class="text-xs text-gray-500 mt-0.5">Delivered free to your inbox every week. No spam.</p>
+                <h3 class="font-serif text-lg font-semibold text-[#0E2A1F] leading-snug">Weekly Clinical &amp; Longevity Digest</h3>
+                <p class="text-xs text-[#5C6F66] mt-1 leading-relaxed">
+                    One calm Sunday briefing summarizing new human RCTs, biomarker protocols, and independent COA supplement audits.
+                </p>
             </div>
-            <button type="button" onclick="closeSubscribeModal()" class="text-gray-400 hover:text-gray-700 p-1 cursor-pointer">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            <button type="button" onclick="closeAllVitalisModals()" aria-label="Close newsletter dialog" class="text-[#5C6F66] hover:text-[#0E2A1F] p-1 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                    <path d="M6 6l12 12M18 6L6 18"/>
                 </svg>
             </button>
         </div>
-        <form action="{{ route('newsletter.subscribe') }}" method="POST" class="flex items-center gap-2">
+        <form action="{{ route('newsletter.subscribe') }}" method="POST" class="space-y-2.5">
             @csrf
-            <input type="email" name="email" id="navSubscribeInput" required placeholder="Enter your email address..."
-                   class="flex-1 bg-gray-50 border border-gray-200 rounded-xl py-2.5 px-3.5 text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-gray-900">
-            <button type="submit" class="px-4 py-2.5 bg-gray-950 hover:bg-orange-600 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer whitespace-nowrap">
-                Join Free
-            </button>
+            <label for="navSubscribeInput" class="block text-xs font-semibold text-[#2D3B36]">Email address</label>
+            <div class="flex items-center gap-2">
+                <input type="email"
+                       name="email"
+                       id="navSubscribeInput"
+                       required
+                       placeholder="you@domain.com"
+                       class="flex-1 bg-[#F7F9F7] border border-[#DFEAE2] rounded-xl py-2.5 px-3.5 text-xs text-[#0E2A1F] placeholder-[#5C6F66] focus:outline-none focus:border-[#1B6B50]">
+                <button type="submit" class="px-4 py-2.5 bg-[#0E2A1F] hover:bg-[#1B6B50] text-white text-xs font-semibold rounded-xl transition cursor-pointer whitespace-nowrap">
+                    Join Digest
+                </button>
+            </div>
         </form>
     </div>
 
-    {{-- Mobile Expandable Floating Sheet --}}
-    <div id="mobileMenuSheet" 
-         class="pointer-events-auto fixed top-24 left-4 right-4 max-w-xs mx-auto bg-white/95 backdrop-blur-2xl border border-gray-200 shadow-[0_25px_60px_rgba(0,0,0,0.15)] rounded-3xl p-5 transition-all duration-300 opacity-0 scale-95 pointer-events-none hidden z-50">
-        
-        <div class="flex flex-col space-y-2 text-center">
-            @foreach($navItems as $item)
-                <a href="{{ $item['route'] }}" 
-                   class="text-sm font-medium py-2 px-4 rounded-xl transition-all {{ $item['active'] ? 'bg-gray-950 text-white font-semibold shadow-xs' : 'text-gray-700 hover:text-gray-950 hover:bg-gray-100' }}">
+    {{-- Mobile Collapsible Navigation Drawer --}}
+    <div id="vitalisMobileDrawer" class="hidden lg:hidden border-t border-[#DFEAE2] bg-white px-4 pt-3 pb-5 space-y-3">
+        <div class="grid grid-cols-1 gap-1">
+            @foreach($navLinks as $item)
+                <a href="{{ $item['url'] }}"
+                   class="px-3.5 py-2.5 rounded-xl text-sm font-medium transition {{ $item['active'] ? 'bg-[#0E2A1F] text-white font-semibold' : 'text-[#2D3B36] hover:bg-[#EEF4F0]' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach
         </div>
+        <div class="pt-3 border-t border-[#DFEAE2] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C6F66]">
+            <span>Every article reviewed by MD / RD / PhD clinicians</span>
+            <a href="{{ route('pages.show', 'medical-review-board') }}" class="font-semibold text-[#1B6B50]">Review Board &rarr;</a>
+        </div>
     </div>
 </header>
 
-{{-- Smart Auto-Hide on Scroll Down & Show on Scroll Up + Modal Scripts --}}
 <script>
-(function() {
-    let lastScrollY = window.scrollY;
-    const navbar = document.getElementById('floatingNavbar');
+function closeAllVitalisModals() {
+    ['navSearchModal', 'navSubscribeModal'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+    });
+}
 
-    window.addEventListener('scroll', () => {
-        const currentScrollY = window.scrollY;
-
-        // At top of page: always show
-        if (currentScrollY <= 40) {
-            navbar.classList.remove('-translate-y-28', 'opacity-0');
-            navbar.classList.add('translate-y-0', 'opacity-100');
-            lastScrollY = currentScrollY;
-            return;
-        }
-
-        // Scrolling DOWN -> Hide completely
-        if (currentScrollY > lastScrollY && currentScrollY > 80) {
-            navbar.classList.remove('translate-y-0', 'opacity-100');
-            navbar.classList.add('-translate-y-28', 'opacity-0');
-            
-            closeSearchModal();
-            closeSubscribeModal();
-        } 
-        // Scrolling UP -> Reveal smoothly
-        else if (currentScrollY < lastScrollY) {
-            navbar.classList.remove('-translate-y-28', 'opacity-0');
-            navbar.classList.add('translate-y-0', 'opacity-100');
-        }
-
-        lastScrollY = currentScrollY;
-    }, { passive: true });
-})();
-
-function openSearchModal() {
-    closeSubscribeModal();
-    const modal = document.getElementById('navSearchModal');
+function toggleVitalisModal(modalId, inputId, event) {
+    if (event) event.stopPropagation();
+    const modal = document.getElementById(modalId);
     if (!modal) return;
-    modal.classList.remove('hidden');
-    const input = document.getElementById('navSearchInput') || modal.querySelector('input[name="search"]');
-    if (input) {
-        setTimeout(() => {
-            input.focus();
-            input.select();
-        }, 50);
+    const wasHidden = modal.classList.contains('hidden');
+    closeAllVitalisModals();
+    if (wasHidden) {
+        modal.classList.remove('hidden');
+        const input = document.getElementById(inputId);
+        if (input) setTimeout(() => input.focus(), 40);
     }
 }
 
-function closeSearchModal() {
-    const modal = document.getElementById('navSearchModal');
-    if (modal && !modal.classList.contains('hidden')) {
-        modal.classList.add('hidden');
-    }
+function setGlobalSearchAction(actionUrl, btn) {
+    const form = document.getElementById('globalSearchForm');
+    if (form) form.action = actionUrl;
+    document.querySelectorAll('.search-scope-pill').forEach(function (pill) {
+        pill.className = 'search-scope-pill px-2 py-0.5 rounded-full bg-[#EEF4F0] text-[#0E2A1F] hover:bg-[#DFEAE2] font-medium cursor-pointer';
+    });
+    btn.className = 'search-scope-pill px-2 py-0.5 rounded-full bg-[#0E2A1F] text-white font-semibold cursor-pointer';
 }
 
-function toggleSearchModal(event) {
-    if (event) {
-        event.stopPropagation();
-    }
-    const modal = document.getElementById('navSearchModal');
-    if (!modal) return;
-    
-    if (modal.classList.contains('hidden')) {
-        openSearchModal();
-    } else {
-        closeSearchModal();
-    }
+function toggleVitalisMobileMenu() {
+    const drawer = document.getElementById('vitalisMobileDrawer');
+    const openIcon = document.getElementById('mobileMenuOpenIcon');
+    const closeIcon = document.getElementById('mobileMenuCloseIcon');
+    if (!drawer) return;
+    drawer.classList.toggle('hidden');
+    openIcon.classList.toggle('hidden');
+    closeIcon.classList.toggle('hidden');
 }
 
-function openSubscribeModal() {
-    closeSearchModal();
-    const modal = document.getElementById('navSubscribeModal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    const input = document.getElementById('navSubscribeInput');
-    if (input) {
-        setTimeout(() => {
-            input.focus();
-        }, 50);
-    }
-}
-
-function closeSubscribeModal() {
-    const modal = document.getElementById('navSubscribeModal');
-    if (modal && !modal.classList.contains('hidden')) {
-        modal.classList.add('hidden');
-    }
-}
-
-function toggleSubscribeModal(event) {
-    if (event) {
-        event.stopPropagation();
-    }
-    const modal = document.getElementById('navSubscribeModal');
-    if (!modal) return;
-
-    if (modal.classList.contains('hidden')) {
-        openSubscribeModal();
-    } else {
-        closeSubscribeModal();
-    }
-}
-
-// Click outside or Escape key to dismiss modals
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
     const searchModal = document.getElementById('navSearchModal');
-    const searchTrigger = document.getElementById('searchTriggerBtn');
-    if (searchModal && !searchModal.classList.contains('hidden')) {
-        if (!searchModal.contains(event.target) && (!searchTrigger || !searchTrigger.contains(event.target))) {
-            closeSearchModal();
-        }
+    const searchBtn = document.getElementById('searchTriggerBtn');
+    if (searchModal && !searchModal.classList.contains('hidden') && !searchModal.contains(event.target) && (!searchBtn || !searchBtn.contains(event.target))) {
+        searchModal.classList.add('hidden');
     }
-
     const subModal = document.getElementById('navSubscribeModal');
-    const subTrigger = document.getElementById('subscribeTriggerBtn');
-    if (subModal && !subModal.classList.contains('hidden')) {
-        if (!subModal.contains(event.target) && (!subTrigger || !subTrigger.contains(event.target))) {
-            closeSubscribeModal();
-        }
+    const subBtn = document.getElementById('subscribeTriggerBtn');
+    if (subModal && !subModal.classList.contains('hidden') && !subModal.contains(event.target) && (!subBtn || !subBtn.contains(event.target))) {
+        subModal.classList.add('hidden');
     }
 });
 
-document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape') {
-        closeSearchModal();
-        closeSubscribeModal();
-    }
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeAllVitalisModals();
 });
-
-function toggleMobileMenu() {
-    const sheet = document.getElementById('mobileMenuSheet');
-    const hamburger = document.getElementById('hamburgerIcon');
-    const close = document.getElementById('closeIcon');
-
-    if (sheet.classList.contains('hidden')) {
-        sheet.classList.remove('hidden');
-        setTimeout(() => {
-            sheet.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
-            sheet.classList.add('opacity-100', 'scale-100');
-        }, 10);
-        hamburger.classList.add('hidden');
-        close.classList.remove('hidden');
-    } else {
-        sheet.classList.remove('opacity-100', 'scale-100');
-        sheet.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
-        setTimeout(() => {
-            sheet.classList.add('hidden');
-        }, 300);
-        hamburger.classList.remove('hidden');
-        close.classList.add('hidden');
-    }
-}
-
-// --------------------------------------------------------------------------
-// Sliding Black Pill Nav Indicator (Gooey / Magnetic Pill Tabs)
-// --------------------------------------------------------------------------
-(function initSlidingNavIndicator() {
-    const navList = document.getElementById('navItemsList');
-    const indicator = document.getElementById('navIndicator');
-    if (!navList || !indicator) return;
-
-    const links = Array.from(navList.querySelectorAll('.nav-link-item'));
-    const activeLink = navList.querySelector('.nav-link-item[data-active="true"]');
-
-    function positionIndicator(target, animate = true) {
-        if (!target) {
-            indicator.style.opacity = '0';
-            links.forEach(l => {
-                l.classList.remove('text-white', 'font-semibold');
-                l.classList.add('text-gray-600');
-            });
-            return;
-        }
-
-        const navRect = navList.getBoundingClientRect();
-        const targetRect = target.getBoundingClientRect();
-
-        const left = targetRect.left - navRect.left;
-        const top = targetRect.top - navRect.top;
-        const width = targetRect.width;
-        const height = targetRect.height;
-
-        if (!animate) {
-            indicator.style.transition = 'none';
-        } else {
-            indicator.style.transition = 'left 280ms cubic-bezier(0.16, 1, 0.3, 1), top 280ms cubic-bezier(0.16, 1, 0.3, 1), width 280ms cubic-bezier(0.16, 1, 0.3, 1), height 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease';
-        }
-
-        indicator.style.left = `${left}px`;
-        indicator.style.top = `${top}px`;
-        indicator.style.width = `${width}px`;
-        indicator.style.height = `${height}px`;
-        indicator.style.opacity = '1';
-
-        // Update text colors: item under indicator turns white, others turn gray
-        links.forEach(l => {
-            if (l === target) {
-                l.classList.remove('text-gray-600');
-                l.classList.add('text-white', 'font-semibold');
-            } else {
-                l.classList.remove('text-white', 'font-semibold');
-                l.classList.add('text-gray-600');
-            }
-        });
-    }
-
-    function initActive() {
-        if (activeLink) {
-            positionIndicator(activeLink, false);
-            // Re-arm smooth transition for user hover interactions
-            requestAnimationFrame(() => {
-                indicator.style.transition = 'left 280ms cubic-bezier(0.16, 1, 0.3, 1), top 280ms cubic-bezier(0.16, 1, 0.3, 1), width 280ms cubic-bezier(0.16, 1, 0.3, 1), height 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease';
-            });
-        } else {
-            indicator.style.opacity = '0';
-        }
-    }
-
-    // Hover effect: glide pill to hovered item and change text color
-    links.forEach(link => {
-        link.addEventListener('mouseenter', () => {
-            positionIndicator(link, true);
-        });
-    });
-
-    // Mouse leave: glide pill back to active page item
-    navList.addEventListener('mouseleave', () => {
-        if (activeLink) {
-            positionIndicator(activeLink, true);
-        } else {
-            positionIndicator(null, true);
-        }
-    });
-
-    // Run on load and after fonts ready or window resize
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initActive);
-    } else {
-        initActive();
-    }
-
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-            if (activeLink) positionIndicator(activeLink, false);
-        });
-    }
-
-    window.addEventListener('resize', () => {
-        if (activeLink) positionIndicator(activeLink, false);
-    });
-})();
 </script>

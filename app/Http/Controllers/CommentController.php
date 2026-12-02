@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class CommentController extends Controller
 {
     /**
-     * Lưu bình luận mới
+     * Store a new reader comment on a clinical article.
      */
     public function store(Request $request, Post $post)
     {
@@ -19,15 +19,15 @@ class CommentController extends Controller
             'parent_id' => 'nullable|exists:comments,id',
         ]);
 
-        $comment = $post->comments()->create([
+        $post->comments()->create([
             'user_id' => auth()->id(),
             'guest_name' => $validated['guest_name'] ?? null,
             'guest_email' => $validated['guest_email'] ?? null,
             'content' => $validated['content'],
             'parent_id' => $validated['parent_id'] ?? null,
-            'is_approved' => auth()->check(), // Auto-approve cho user đã đăng nhập
+            'is_approved' => auth()->check(),
         ]);
 
-        return back()->with('success', 'Your comment has been submitted successfully!');
+        return back()->with('success', 'Your comment has been submitted for editorial review.');
     }
 }

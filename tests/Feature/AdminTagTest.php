@@ -15,7 +15,7 @@ class AdminTagTest extends TestCase
         $admin = User::factory()->create();
 
         $createResponse = $this->actingAs($admin)->postJson(route('admin.tags.store'), [
-            'name' => '#GPT-5 Omni',
+            'name' => '#Circadian Biology',
         ]);
 
         $createResponse->assertOk()
@@ -23,16 +23,16 @@ class AdminTagTest extends TestCase
                 'success' => true,
                 'created' => true,
                 'tag' => [
-                    'name' => 'GPT-5 Omni',
-                    'slug' => 'gpt-5-omni',
+                    'name' => 'Circadian Biology',
+                    'slug' => 'circadian-biology',
                 ],
             ]);
 
         $tagId = $createResponse->json('tag.id');
         $this->assertDatabaseHas('tags', [
             'id' => $tagId,
-            'name' => 'GPT-5 Omni',
-            'slug' => 'gpt-5-omni',
+            'name' => 'Circadian Biology',
+            'slug' => 'circadian-biology',
         ]);
 
         $deleteResponse = $this->actingAs($admin)->deleteJson(route('admin.tags.destroy', $tagId));
