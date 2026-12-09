@@ -71,7 +71,14 @@ class PostController extends Controller
             $relatedPosts = $relatedPosts->concat($morePosts);
         }
 
-        $sidebarDeals = Deal::active()
+        $promoBrand = data_get($post->promo_card, 'brand_name');
+        $sidebarDealsQuery = Deal::active();
+
+        if (! empty($promoBrand)) {
+            $sidebarDealsQuery->orderByRaw('CASE WHEN brand_name = ? THEN 0 ELSE 1 END', [$promoBrand]);
+        }
+
+        $sidebarDeals = $sidebarDealsQuery
             ->orderByDesc('is_featured')
             ->orderBy('order')
             ->latest()

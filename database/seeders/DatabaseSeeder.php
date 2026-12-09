@@ -813,6 +813,7 @@ class DatabaseSeeder extends Seeder
             DealSeeder::class,
             IngredientSeeder::class,
             PageSeeder::class,
+            HumeHealthReviewSeeder::class,
         ]);
 
         Setting::set('site_name', 'Vitalis Journal');

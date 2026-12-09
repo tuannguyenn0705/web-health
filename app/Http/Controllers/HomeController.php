@@ -44,7 +44,7 @@ class HomeController extends Controller
             ->orderByDesc('is_featured')
             ->orderBy('order')
             ->latest()
-            ->take(8)
+            ->take(11)
             ->get();
 
         $featuredIngredients = Ingredient::query()
