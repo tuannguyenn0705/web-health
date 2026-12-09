@@ -142,6 +142,37 @@
                 </div>
             @endif
 
+            @if(!empty($post->promo_card) && is_array($post->promo_card))
+                <div class="mb-8 rounded-2xl border border-[#F3DFB6] bg-gradient-to-r from-[#182742] via-[#1C2E4A] to-[#0E2A1F] text-white p-4 sm:p-5 shadow-botanical flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#C81E3A] text-white font-mono text-[10.5px] font-bold uppercase tracking-wider">
+                                {{ $post->promo_card['badge'] ?? 'ACTIVE PARTNER OFFER' }}
+                            </span>
+                            @if(!empty($post->promo_card['perks']))
+                                <span class="text-[11px] font-mono text-[#FCD34D]">{{ $post->promo_card['perks'] }}</span>
+                            @endif
+                        </div>
+                        <p class="font-serif text-base sm:text-lg font-semibold text-white leading-snug">
+                            {{ $post->promo_card['headline'] ?? 'Limited-Time Partner Savings' }}
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button"
+                                onclick="openPostPromoModal()"
+                                class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold transition cursor-pointer">
+                            Open Offer Card
+                        </button>
+                        <a href="{{ $post->promo_card['cta_url'] ?? '#' }}"
+                           target="_blank"
+                           rel="noopener noreferrer nofollow"
+                           class="px-4 py-2 rounded-full bg-[#C85A32] hover:bg-[#D97706] text-white text-xs font-bold transition shadow-xs">
+                            {{ $post->promo_card['cta_short_label'] ?? 'Claim Offer' }} &rarr;
+                        </a>
+                    </div>
+                </div>
+            @endif
+
             {{-- Key Clinical Takeaways Summary Card --}}
             @if(!empty($post->key_takeaways) && is_array($post->key_takeaways))
                 <section aria-label="Key Clinical Takeaways" class="bg-[#EEF4F0] border border-[#DFEAE2] border-l-4 border-l-[#1B6B50] rounded-2xl p-6 sm:p-7 mb-8">
@@ -241,6 +272,46 @@
 
         {{-- Right Sticky Clinical Utility & Product Sidebar (4 cols) --}}
         <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+
+            {{-- Widget 0: Partner Promo Banner Spotlight (when promo_card is present) --}}
+            @if(!empty($post->promo_card) && is_array($post->promo_card))
+                <div class="rounded-2xl overflow-hidden bg-[#0E1826] border border-[#24364E] text-white shadow-botanical-lg">
+                    @if(!empty($post->promo_card['banner_image']))
+                        <div class="relative h-36 overflow-hidden">
+                            <img src="{{ $post->promo_card['banner_image'] }}"
+                                 alt="{{ $post->promo_card['headline'] ?? 'Partner Promotion' }}"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0E1826] via-[#0E1826]/35 to-transparent"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#C81E3A] text-white font-mono text-[10.5px] font-bold uppercase">
+                                {{ $post->promo_card['badge'] ?? 'HOLIDAY SALE' }}
+                            </span>
+                        </div>
+                    @endif
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-serif text-lg font-semibold text-white leading-snug">
+                            {{ $post->promo_card['headline'] ?? 'Featured Partner Offer' }}
+                        </h3>
+                        @if(!empty($post->promo_card['perks']))
+                            <p class="text-[11.5px] font-mono text-[#FCD34D]">
+                                {{ $post->promo_card['perks'] }}
+                            </p>
+                        @endif
+                        <div class="flex flex-col gap-2 pt-1">
+                            <a href="{{ $post->promo_card['cta_url'] ?? '#' }}"
+                               target="_blank"
+                               rel="noopener noreferrer nofollow"
+                               class="w-full px-4 py-2.5 rounded-full bg-gradient-to-r from-[#B8334A] to-[#C85A32] hover:brightness-110 text-white text-xs font-bold text-center transition shadow-xs">
+                                {{ $post->promo_card['cta_label'] ?? 'Claim Partner Discount' }} &rarr;
+                            </a>
+                            <button type="button"
+                                    onclick="openPostPromoModal()"
+                                    class="w-full px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition cursor-pointer">
+                                View All Hot Deals Card
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            @endif
 
             {{-- Widget 1: Interactive Calculator Companion --}}
             <div class="bg-gradient-to-br from-[#182742] via-[#1C3152] to-[#0E2A1F] text-white rounded-2xl p-6 shadow-botanical">
@@ -375,6 +446,10 @@
         </section>
     @endif
 </div>
+
+@if(!empty($post->promo_card) && is_array($post->promo_card))
+    @include('posts._promo-modal', ['promo' => $post->promo_card, 'post' => $post])
+@endif
 
 @push('scripts')
 <script>

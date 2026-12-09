@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Deal;
 use App\Models\Ingredient;
+use App\Models\Post;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -157,5 +158,31 @@ class VitalisHealthPlatformTest extends TestCase
         $deleteResponse = $this->actingAs($admin)->delete(route('admin.ingredients.destroy', $ingredient));
         $deleteResponse->assertRedirect(route('admin.ingredients.index'));
         $this->assertDatabaseMissing('ingredients', ['id' => $ingredient->id]);
+    }
+
+    public function test_humehealth_review_renders_promo_modal_banners_and_referral_deals(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $reviewResponse = $this->get(route('posts.show', 'hume-health-review-band-2-body-pod-longevity-ecosystem'));
+
+        $reviewResponse->assertOk();
+        $reviewResponse->assertSee('id="postPromoAlertModal"', false);
+        $reviewResponse->assertSeeText('Hume Band 2.0 & Body Pod Holiday Longevity Sale');
+        $reviewResponse->assertSeeText('Hume Bundle (Band 2.0 + Body Pod)');
+        $reviewResponse->assertSee('/images/humehealth/holiday-banner-band.webp', false);
+        $reviewResponse->assertSee('https://www.humehealth.com/DUC29029', false);
+        $reviewResponse->assertDontSee('\$349', false);
+
+        $otherSlug = Post::whereNull('promo_card')->value('slug');
+        $this->assertNotEmpty($otherSlug);
+        $nonPromoResponse = $this->get(route('posts.show', $otherSlug));
+        $nonPromoResponse->assertOk();
+        $nonPromoResponse->assertDontSee('id="postPromoAlertModal"', false);
+
+        $dealsResponse = $this->get(route('deals.index', ['category' => 'wearables-labs']));
+        $dealsResponse->assertOk();
+        $dealsResponse->assertSeeText('Hume Bundle (Hume Band 2.0 + Body Pod)');
+        $dealsResponse->assertSee('https://www.humehealth.com/DUC29029', false);
     }
 }

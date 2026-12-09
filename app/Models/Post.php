@@ -35,6 +35,7 @@ class Post extends Model
         'evidence_grade',
         'key_takeaways',
         'clinical_references',
+        'promo_card',
         'views_count',
         'is_featured',
         'published_at',
@@ -53,6 +54,7 @@ class Post extends Model
             'views_count' => 'integer',
             'key_takeaways' => 'array',
             'clinical_references' => 'array',
+            'promo_card' => 'array',
         ];
     }
 

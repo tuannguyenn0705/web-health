@@ -429,6 +429,7 @@
             <div class="flex items-center gap-3">
                 <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Verified Wellness Deals">
                     <button type="button" onclick="filterHomeDeals('all', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C85A32] text-white cursor-pointer">All Picks</button>
+                    <button type="button" onclick="filterHomeDeals('wearables-labs', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Wearables &amp; Tech</button>
                     <button type="button" onclick="filterHomeDeals('longevity', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Longevity</button>
                     <button type="button" onclick="filterHomeDeals('sleep-recovery', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Sleep</button>
                     <button type="button" onclick="filterHomeDeals('gut-health', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Gut</button>
