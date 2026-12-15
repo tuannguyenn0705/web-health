@@ -145,4 +145,43 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Rerun a test after each change to it.
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
+=== project context & brand identity ===
+
+# Vitalis Journal — Project & Infrastructure Context
+
+- **Brand & Website:** **Vitalis Journal** (`https://vitalisjournal.org`, contact `editorial@vitalisjournal.org`), an evidence-based health, longevity, clinical ingredient matrix, health calculator, and lab-verified wellness commerce platform built on Laravel 13 + PHP 8.3 + Tailwind CSS v4 + Vite 8.
+- **Language Policy:** Always communicate with the user in **Vietnamese**. Keep **100% of public website UI, Admin Console, editorial copy, seeded content, and legal disclosures in English** (with zero leftover legacy branding).
+- **Design System & Typography:** Multi-Tone Wellness Editorial palette (`#F9F8F5` warm canvas, `#FBF6EE` sunlit sand, `#0E2A1F` botanical deep forest, `#182742` twilight navy, `#C85A32` terracotta accent, `#B8334A` clinical ruby, `#0F6A7B` clarity teal) using `Newsreader` (editorial serif), `Plus Jakarta Sans` (sans), and `JetBrains Mono` (clinical data/badges).
+- **Important Code Conventions:**
+  - In Tailwind CSS v4 (`resources/css/app.css`), `@source '../../database/seeders/*.php';` is included; when embedding rich HTML blocks inside seeded article prose (`#article-prose-body`), wrap custom cards/banners in `not-prose` so Typography plugin styles do not override them.
+  - Partner review articles can trigger an automatic Promotional Spotlight Modal (`resources/views/posts/_promo-modal.blade.php`) via the nullable JSON `promo_card` column on `posts` (`PostController::show` also prioritizes matching `brand_name` deals in the article sidebar).
+  - HumeHealth partner referral links point to `https://www.humehealth.com/DUC29029`, with local assets stored in `public/images/humehealth/`.
+
+=== windows local environment & ports ===
+
+# Local Development on Windows (Laragon)
+
+- **Always use port `8001` for local dev server:** Run `php artisan serve --port=8001` (`http://127.0.0.1:8001`). Do **NOT** use port `8000` unless explicitly asked, because another workspace (`C:\laragon\www\web_physical`) uses port `8000`.
+- **NPM in PowerShell:** If `npm` fails due to PowerShell script execution policy (`npm.ps1`), run `npm.cmd` (e.g., `npm.cmd run build`) or invoke via `cmd /c npm run build`.
+- **Testing & Formatting:** Always run `php vendor/bin/pint --format agent`, `npm.cmd run build` (for UI/CSS changes), and `php artisan test --compact` after finishing code changes.
+
+=== production vps & deployment boundaries ===
+
+# Hetzner VPS Production Deployment (`vitalisjournal.org`)
+
+- **SSH Access:** Configured via local Ed25519 SSH key to `root@2.29.124.47` (Ubuntu 24.04 + pure Nginx + PHP 8.3-FPM + MySQL 8, proxied behind Cloudflare with Let's Encrypt auto-renewing SSL).
+- **Project Location & Isolation:**
+  - App Path: `/var/www/web-health` (owned by `www-data:www-data`).
+  - Database: Dedicated MySQL database `web_health`.
+  - Nginx Vhost: `/etc/nginx/sites-available/vitalisjournal.org` (`client_max_body_size 20M`).
+- **CRITICAL MULTI-SITE SAFETY RULE:** Two other live websites share this VPS: `aihubinsider.com` (`/var/www/aihubinsider`, DB `web_ai`) and `verdicttc.com` (`/var/www/web-physical`, DB `web_physical`). **NEVER** modify, stop, overwrite, or inspect their data or Nginx configs when updating `/var/www/web-health`. Always run `nginx -t` before reloading Nginx.
+- **Standard Update Flow on VPS (only when requested by user):** Pull `origin/main` in `/var/www/web-health`, run `COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction`, `npm install --no-audit --no-fund && npm run build`, `php artisan migrate --force --no-interaction`, `php artisan optimize:clear && php artisan optimize`, and fix ownership with `chown -R www-data:www-data /var/www/web-health`. Never put secrets or passwords in Git commits.
+
+=== user rules ===
+
+# Quy định từ người dùng (Bắt buộc tuân thủ)
+
+- Trước khi bắt đầu viết hoặc sửa code, LUÔN LUÔN phải chuyển qua 1 nhánh mới (feature branch) để code, TUYỆT ĐỐI KHÔNG BAO GIỜ ĐƯỢC TỰ Ý CODE THẲNG TRÊN NHÁNH `main`.
+- Tuyệt đối KHÔNG ĐƯỢC tự ý commit hay tự ý đẩy code (`git push`) lên GitHub nếu không có sự cho phép rõ ràng từ người dùng. Chỉ khi nào người dùng trực tiếp yêu cầu commit hoặc push thì mới được phép thực hiện.
+
 </laravel-boost-guidelines>
