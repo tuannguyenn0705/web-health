@@ -7,14 +7,14 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
     {{-- Vibrant Campaign Hero Banner on Deals Directory --}}
-    <div class="relative rounded-3xl overflow-hidden mb-10 bg-gradient-to-r from-[#261610] via-[#7A3118] to-[#C85A32] text-white shadow-warm-banner">
+    <div class="relative rounded-3xl overflow-hidden mb-10 bg-gradient-to-r from-[#261610] via-[#7A3118] to-[#0F8B7D] text-white shadow-warm-banner">
         <img src="{{ asset('images/banners/lab-purity-campaign.jpg') }}"
              alt="2026 Lab-Verified Supplement Purity Directory"
              class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none">
         <div class="relative z-10 p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-8 space-y-3">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-[#FEF6E6] text-[#9A5B0A] font-mono text-xs font-bold">
+                    <span class="px-3 py-1 rounded-full bg-[#EAF7F4] text-[#0A6E63] font-mono text-xs font-bold">
                         2026 COA PURITY AUDIT
                     </span>
                     <span class="px-3 py-1 rounded-full bg-white/15 text-white font-mono text-xs">
@@ -44,9 +44,9 @@
                                name="search"
                                value="{{ request('search') }}"
                                placeholder="Thorne, Creapure, Omega-3, NSF..."
-                               class="w-full bg-white rounded-xl py-2.5 pl-3.5 pr-20 text-sm text-[#18221F] placeholder-[#5C6F66] focus:outline-none">
+                               class="w-full bg-white rounded-xl py-2.5 pl-3.5 pr-20 text-sm text-[#0C2B2E] placeholder-[#5B7472] focus:outline-none">
                         <button type="submit"
-                                class="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-1.5 bg-[#182742] hover:bg-[#0E2A1F] text-white text-xs font-semibold rounded-lg transition cursor-pointer">
+                                class="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-1.5 bg-[#123A52] hover:bg-[#0C2B2E] text-white text-xs font-semibold rounded-lg transition cursor-pointer">
                             Search
                         </button>
                     </div>
@@ -56,34 +56,34 @@
     </div>
 
     {{-- Category & Promo Filter Strip --}}
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b border-[#E6E4DD]">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b border-[#E3ECEA]">
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('deals.index', array_filter(['search' => request('search')])) }}"
-               class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition {{ !request('category') && !request('filter') ? 'bg-[#182742] text-white font-semibold' : 'bg-white text-[#24302C] border border-[#E6E4DD] hover:border-[#C85A32]' }}">
+               class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition {{ !request('category') && !request('filter') ? 'bg-[#123A52] text-white font-semibold' : 'bg-white text-[#203B3D] border border-[#E3ECEA] hover:border-[#0F8B7D]' }}">
                 All Verified Picks
             </a>
             <a href="{{ route('deals.index', array_filter(['filter' => 'coupon', 'search' => request('search')])) }}"
-               class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition {{ request('filter') === 'coupon' ? 'bg-[#C85A32] text-white font-semibold' : 'bg-[#FDF2EC] text-[#B84A24] border border-[#F4D7C8] hover:bg-[#C85A32] hover:text-white' }}">
+               class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition {{ request('filter') === 'coupon' ? 'bg-[#0F8B7D] text-white font-semibold' : 'bg-[#E8F6F3] text-[#0A6E63] border border-[#C3E6DF] hover:bg-[#0F8B7D] hover:text-white' }}">
                 Active Promo Codes
             </a>
             @foreach(\App\Models\Deal::PRODUCT_CATEGORIES as $catKey => $catLabel)
                 <a href="{{ route('deals.index', array_filter(['category' => $catKey, 'search' => request('search')])) }}"
-                   class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition {{ request('category') === $catKey ? 'bg-[#182742] text-white font-semibold' : 'bg-white text-[#24302C] border border-[#E6E4DD] hover:border-[#C85A32]' }}">
+                   class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition {{ request('category') === $catKey ? 'bg-[#123A52] text-white font-semibold' : 'bg-white text-[#203B3D] border border-[#E3ECEA] hover:border-[#0F8B7D]' }}">
                     {{ $catLabel }}
                 </a>
             @endforeach
         </div>
 
-        <p class="text-xs text-[#5C6F66] shrink-0">
+        <p class="text-xs text-[#5B7472] shrink-0">
             Reader-supported directory &bull;
-            <a href="{{ route('pages.show', 'affiliate-disclosure') }}" class="text-[#C85A32] font-semibold underline">FTC Disclosure</a>
+            <a href="{{ route('pages.show', 'affiliate-disclosure') }}" class="text-[#0F8B7D] font-semibold underline">FTC Disclosure</a>
         </p>
     </div>
 
     @if(request('search'))
-        <div class="mb-6 flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-[#E6E4DD] text-sm text-[#24302C]">
-            <span>Showing results for <strong class="text-[#18221F]">"{{ request('search') }}"</strong> ({{ $deals->total() }} verified products)</span>
-            <a href="{{ route('deals.index') }}" class="text-xs font-semibold text-[#C85A32] hover:underline">Clear search</a>
+        <div class="mb-6 flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-[#E3ECEA] text-sm text-[#203B3D]">
+            <span>Showing results for <strong class="text-[#0C2B2E]">"{{ request('search') }}"</strong> ({{ $deals->total() }} verified products)</span>
+            <a href="{{ route('deals.index') }}" class="text-xs font-semibold text-[#0F8B7D] hover:underline">Clear search</a>
         </div>
     @endif
 
@@ -91,10 +91,10 @@
         @forelse($deals as $deal)
             @include('deals._card', ['deal' => $deal])
         @empty
-            <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-[#E6E4DD]">
-                <p class="font-serif text-xl font-semibold text-[#18221F]">No verified products matched your current filter.</p>
-                <p class="text-sm text-[#5C6F66] mt-1.5">Clear your search query or explore another wellness category.</p>
-                <a href="{{ route('deals.index') }}" class="inline-flex mt-4 px-5 py-2 rounded-full bg-[#C85A32] text-white text-xs font-semibold">Reset Filters</a>
+            <div class="col-span-full text-center py-16 bg-white rounded-2xl border border-[#E3ECEA]">
+                <p class="font-serif text-xl font-semibold text-[#0C2B2E]">No verified products matched your current filter.</p>
+                <p class="text-sm text-[#5B7472] mt-1.5">Clear your search query or explore another wellness category.</p>
+                <a href="{{ route('deals.index') }}" class="inline-flex mt-4 px-5 py-2 rounded-full bg-[#0F8B7D] text-white text-xs font-semibold">Reset Filters</a>
             </div>
         @endforelse
     </div>

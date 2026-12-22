@@ -1,4 +1,4 @@
-// Vitalis Journal — Interactive Motion, Scroll Reveal, Counters & Reading Progress Engine
+// Halewell Health — Interactive Motion, Scroll Reveal, Counters & Reading Progress Engine
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Staggered Scroll-Reveal Observer
     const revealEls = document.querySelectorAll('[data-reveal]');
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Article Reading Progress Bar & Floating Back-to-Top Button
     const progressBar = document.getElementById('readingProgressBar');
-    const backToTopBtn = document.getElementById('vitalisBackToTop');
+    const backToTopBtn = document.getElementById('halewellBackToTop');
 
     window.addEventListener('scroll', () => {
         const scrollTop = window.scrollY;

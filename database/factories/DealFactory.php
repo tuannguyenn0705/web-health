@@ -33,7 +33,7 @@ class DealFactory extends Factory
             'purity_score' => 9.8,
             'image' => null,
             'affiliate_url' => fake()->url(),
-            'coupon_code' => 'VITALIS20',
+            'coupon_code' => 'HALEWELL20',
             'badge_text' => '20% OFF',
             'sub_badge_text' => 'LAB VERIFIED OFFER',
             'button_text' => 'Claim Verified Offer',

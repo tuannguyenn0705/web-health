@@ -7,60 +7,101 @@
 @source '../../database/seeders/*.php';
 
 @theme {
-    /* Editorial Typography */
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-serif: 'Newsreader', ui-serif, Georgia, Cambria, serif;
+    /* Halewell Typography: friendly clinical sans + trustworthy editorial serif */
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-serif: 'Source Serif 4', ui-serif, Georgia, Cambria, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* Multi-Tone Wellness Editorial Palette */
-    --color-canvas: #F9F8F5;
-    --color-sand: #FBF6EE;
-    --color-surface: #FFFFFF;
-    --color-sage: #EEF4F0;
-    --color-sage-deep: #DFEAE2;
-    --color-forest: #0E2A1F;
-    --color-forest-light: #163D2E;
-    --color-twilight: #182742;
-    --color-ink: #24302C;
-    --color-herb: #5C6F66;
-    --color-emerald-clinical: #1B6B50;
-    --color-terracotta: #C85A32;
-    --color-terracotta-dark: #A94824;
-    --color-amber-warm: #D97706;
-    --color-ruby-clinical: #B8334A;
-    --color-teal-clarity: #0F6A7B;
+    /* Halewell Clinical Calm Palette */
+    --color-canvas: #F6FAF9;
+    --color-mint: #EDF7F4;
+    --color-mint-deep: #DAF0EA;
+    --color-line: #DCE8E6;
+    --color-ink: #0C2B2E;
+    --color-body: #2A4446;
+    --color-muted: #5B7472;
+    --color-brand: #0F8B7D;
+    --color-brand-dark: #0A6E63;
+    --color-brand-light: #3DB5A3;
+    --color-sky: #2A6FB5;
+    --color-leaf: #2E8B57;
+    --color-heart: #C2415A;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: #F9F8F5;
-        color: #24302C;
+        background-color: #F6FAF9;
+        color: #203B3D;
     }
 
     body {
-        background-color: #F9F8F5;
-        color: #24302C;
-        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        background-color: #F6FAF9;
+        color: #203B3D;
         overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+        text-wrap: balance;
     }
 }
 
 @layer utilities {
+    /* Soft clinical background textures */
+    .bg-hw-hero {
+        background:
+            radial-gradient(60rem 30rem at 85% -10%, rgba(61, 181, 163, 0.22), transparent 60%),
+            radial-gradient(40rem 26rem at -10% 30%, rgba(42, 111, 181, 0.10), transparent 60%),
+            linear-gradient(180deg, #F2FAF8 0%, #F6FAF9 100%);
+    }
+
+    .bg-hw-dots {
+        background-image: radial-gradient(rgba(15, 139, 125, 0.16) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    .hw-pulse-line {
+        stroke-dasharray: 220;
+        stroke-dashoffset: 220;
+        animation: hw-pulse-draw 3.2s ease-in-out infinite;
+    }
+
+    @keyframes hw-pulse-draw {
+        0% { stroke-dashoffset: 220; }
+        55% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -220; }
+    }
+
+    .hw-float {
+        animation: hw-float 6s ease-in-out infinite;
+    }
+
+    @keyframes hw-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hw-pulse-line, .hw-float {
+            animation: none !important;
+            stroke-dashoffset: 0;
+        }
+    }
+
     .font-tabular {
         font-variant-numeric: tabular-nums;
     }
 
     .shadow-botanical {
-        box-shadow: 0 10px 30px -12px rgba(20, 35, 29, 0.08), 0 2px 8px -2px rgba(20, 35, 29, 0.04);
+        box-shadow: 0 10px 30px -12px rgba(12, 43, 46, 0.08), 0 2px 8px -2px rgba(12, 43, 46, 0.04);
     }
 
     .shadow-botanical-lg {
-        box-shadow: 0 24px 54px -16px rgba(20, 35, 29, 0.16), 0 6px 16px -4px rgba(20, 35, 29, 0.06);
+        box-shadow: 0 24px 54px -16px rgba(12, 43, 46, 0.16), 0 6px 16px -4px rgba(12, 43, 46, 0.06);
     }
 
     .shadow-warm-banner {
-        box-shadow: 0 24px 60px -18px rgba(200, 90, 50, 0.22), 0 6px 18px -6px rgba(180, 105, 14, 0.12);
+        box-shadow: 0 24px 60px -18px rgba(15, 139, 125, 0.22), 0 6px 18px -6px rgba(10, 110, 99, 0.12);
     }
 
     /* Scroll Reveal Motion System */
@@ -91,7 +132,7 @@
 
     .card-lift:hover {
         transform: translateY(-5px);
-        box-shadow: 0 22px 44px -14px rgba(14, 42, 31, 0.13), 0 4px 12px -2px rgba(14, 42, 31, 0.05);
+        box-shadow: 0 22px 44px -14px rgba(12, 43, 46, 0.13), 0 4px 12px -2px rgba(12, 43, 46, 0.05);
     }
 
     /* Hero Slideshow Ken Burns & Progress */
@@ -180,7 +221,7 @@
         width: 1.4em;
         text-align: right;
         font-weight: 600;
-        color: #0E2A1F;
+        color: #0C2B2E;
     }
 
     .prose ol > li[data-list="ordered"].ql-indent-1 {
@@ -195,7 +236,7 @@
         width: 1.4em;
         text-align: right;
         font-weight: 600;
-        color: #0E2A1F;
+        color: #0C2B2E;
     }
 
     .prose ol > li[data-list="ordered"].ql-indent-2 {
@@ -210,7 +251,7 @@
         width: 1.4em;
         text-align: right;
         font-weight: 600;
-        color: #0E2A1F;
+        color: #0C2B2E;
     }
 
     .prose ol > li[data-list="bullet"]::before {
@@ -220,7 +261,7 @@
         width: 1.4em;
         text-align: center;
         font-weight: 700;
-        color: #C85A32;
+        color: #0F8B7D;
     }
 
     .prose ol:has(> li[data-list="ordered"]) > li[data-list="bullet"]:not([class*="ql-indent-"]) {
@@ -233,7 +274,7 @@
         border-collapse: separate !important;
         border-spacing: 0 !important;
         margin: 1.75rem 0 !important;
-        border: 1px solid #DFEAE2 !important;
+        border: 1px solid #DCE8E6 !important;
         border-radius: 0.875rem !important;
         overflow: hidden !important;
         background-color: #FFFFFF !important;
@@ -244,11 +285,11 @@
     .prose table th,
     .prose table td {
         padding: 0.85rem 1.1rem !important;
-        border-bottom: 1px solid #EEF4F0 !important;
-        border-right: 1px solid #EEF4F0 !important;
+        border-bottom: 1px solid #EDF7F4 !important;
+        border-right: 1px solid #EDF7F4 !important;
         text-align: left !important;
         vertical-align: top !important;
-        color: #24302C !important;
+        color: #203B3D !important;
     }
 
     .prose table tr th:last-child,
@@ -262,13 +303,13 @@
 
     .prose table thead th,
     .prose table:not(:has(thead)) tbody tr:first-child td {
-        background-color: #FBF6EE !important;
-        color: #0E2A1F !important;
+        background-color: #EFF7F5 !important;
+        color: #0C2B2E !important;
         font-weight: 700 !important;
-        border-bottom: 1.5px solid #E8DFD1 !important;
+        border-bottom: 1.5px solid #D5E5E2 !important;
     }
 
     .prose table tbody tr:hover td {
-        background-color: #F9F8F5 !important;
+        background-color: #F6FAF9 !important;
     }
 }

@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class HomeController extends Controller
 {
     /**
-     * Render the Vitalis Journal homepage with Hero Slideshow, Clinical News Ticker, Promo Banners, and Interactive Modules.
+     * Render the Halewell Health homepage with Hero Slideshow, Clinical News Ticker, Promo Banners, and Interactive Modules.
      */
     public function index(): View
     {

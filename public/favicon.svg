@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#C85A32"/>
-  <path d="M32 53C20.8 49.2 13.5 39.4 13.5 27C13.5 16 23.3 9 32 9C40.7 9 50.5 16 50.5 27C50.5 39.4 43.2 49.2 32 53Z" fill="#0E2A1F"/>
-  <path d="M20.5 31.5H26.5L29.8 23.5L34.2 38.5L37.4 31.5H43.5" stroke="#FEF6E6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="hw-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1BB39C"/>
+      <stop offset="1" stop-color="#0A6E63"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#hw-bg)"/>
+  <path d="M32 51C18.6 42.4 10.5 34.4 10.5 24.9C10.5 18.2 15.6 13 22 13C26.2 13 29.7 15.2 32 18.6C34.3 15.2 37.8 13 42 13C48.4 13 53.5 18.2 53.5 24.9C53.5 34.4 45.4 42.4 32 51Z" fill="#FFFFFF"/>
+  <path d="M15.5 29.5H24.5L27.8 22.5L32.2 36.5L35.6 26.5L38 29.5H48.5" stroke="#0F8B7D" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

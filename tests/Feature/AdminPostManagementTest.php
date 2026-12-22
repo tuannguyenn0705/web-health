@@ -23,13 +23,13 @@ class AdminPostManagementTest extends TestCase
     public function test_admin_can_login_with_valid_credentials(): void
     {
         $user = User::factory()->create([
-            'email' => 'editorial@vitalisjournal.org',
-            'password' => bcrypt('Vitalis2026!'),
+            'email' => 'editorial@halewell.net',
+            'password' => bcrypt('Halewell2026!'),
         ]);
 
         $response = $this->post('/login', [
-            'email' => 'editorial@vitalisjournal.org',
-            'password' => 'Vitalis2026!',
+            'email' => 'editorial@halewell.net',
+            'password' => 'Halewell2026!',
         ]);
 
         $response->assertRedirect(route('admin.dashboard'));
@@ -39,8 +39,8 @@ class AdminPostManagementTest extends TestCase
     public function test_login_rejects_bots_filling_honeypot(): void
     {
         $this->post('/login', [
-            'email' => 'editorial@vitalisjournal.org',
-            'password' => 'Vitalis2026!',
+            'email' => 'editorial@halewell.net',
+            'password' => 'Halewell2026!',
             'website_url_hp' => 'http://spam-bot.com',
         ]);
 

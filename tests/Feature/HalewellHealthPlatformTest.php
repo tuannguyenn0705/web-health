@@ -10,18 +10,24 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class VitalisHealthPlatformTest extends TestCase
+class HalewellHealthPlatformTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_seeded_homepage_renders_vitalis_sections_and_zero_legacy_ai_remnants(): void
+    public function test_seeded_homepage_renders_halewell_sections_and_zero_legacy_ai_remnants(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $response = $this->get(route('home'));
 
         $response->assertOk();
-        $response->assertSeeText('Vitalis');
+        $response->assertSeeText('Halewell');
+        $response->assertSeeText('What would you like to improve?');
+        $response->assertSeeText('Sleep Science');
+        $response->assertDontSee('Vitalis Journal');
+        $response->assertDontSee('vitalisjournal');
+        $response->assertSee('editorial@halewell.net');
+        $response->assertDontSee('#C85A32');
         $response->assertSeeText('Quick Daily Protein & Hydration Check');
         $response->assertSeeText('Daily Wellness Routine & Supplement Stack Builder');
         $response->assertSeeText('Clinical Ingredient & Dosage Matrix');
@@ -40,9 +46,9 @@ class VitalisHealthPlatformTest extends TestCase
         $withoutGa = $this->get(route('home'))->getContent();
         $this->assertStringNotContainsString('googletagmanager.com/gtag/js', $withoutGa);
 
-        config(['services.google_analytics.id' => 'G-VITALIS999']);
+        config(['services.google_analytics.id' => 'G-HALEWELL999']);
         $withGa = $this->get(route('home'))->getContent();
-        $this->assertStringContainsString('G-VITALIS999', $withGa);
+        $this->assertStringContainsString('G-HALEWELL999', $withGa);
     }
 
     public function test_ingredient_evidence_matrix_index_filters_and_detail_monograph(): void

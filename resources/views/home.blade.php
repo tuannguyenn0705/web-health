@@ -1,364 +1,383 @@
 @extends('layouts.app')
 
-@section('title', 'Vitalis Journal — Evidence-Based Health, Longevity & Lab-Verified Wellness')
-@section('meta_description', 'Peer-reviewed clinical health news, longevity protocols, interactive biomarker calculators, and third-party COA verified wellness offers.')
+@section('title', 'Trusted Health Information, Reviewed by Doctors')
+@section('meta_description', 'Halewell Health: doctor-reviewed health news, practical wellness guides, free health calculators and independently lab-tested products — explained in plain language.')
+
+@php
+    $heroPost = $featuredPosts->first(fn ($post) => $post->type !== 'review') ?? $featuredPosts->first();
+    $leadStory = $featuredPosts->first(fn ($post) => ! $post->is($heroPost)) ?? $heroPost;
+    $sideStories = $featuredPosts->reject(fn ($post) => $post->is($heroPost) || $post->is($leadStory))->take(4);
+    $quickTopics = $categories->take(6);
+@endphp
 
 @section('content')
 
 {{-- ===================================================================== --}}
-{{-- LIVE BREAKING CLINICAL NEWS TICKER BAR (WARM SUNLIT SAND & RUBY)      --}}
+{{-- HERO: calm promise, symptom-first search and a living health visual   --}}
 {{-- ===================================================================== --}}
-@if($breakingNews->count() > 0)
-<div class="bg-[#FBF6EE] border-b border-[#EDE2D0] overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center gap-4">
-        <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-[#E4D5BE]">
-            <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B8334A] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#B8334A]"></span>
+<section class="relative bg-hw-hero overflow-hidden">
+    <div class="absolute inset-0 bg-hw-dots opacity-40 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden="true"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-20 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+        <div class="lg:col-span-6">
+            <span class="inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-white border border-[#D3ECE6] shadow-sm text-[13px] font-semibold text-[#0A6E63]">
+                <span class="w-6 h-6 rounded-full bg-[#0F8B7D] text-white flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                </span>
+                Health information reviewed by doctors &amp; dietitians
             </span>
-            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B8334A]">
-                Clinical Pulse
-            </span>
+
+            <h1 class="mt-6 font-serif text-[2.6rem] sm:text-6xl xl:text-[4.1rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.04]">
+                Feel better.<br>
+                Live <span class="relative whitespace-nowrap text-[#0F8B7D]">longer<svg class="absolute left-0 -bottom-0.5 w-full h-2.5 text-[#7FE0CF]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8c40-6 90-6 196 0" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span>.<br>
+                <span class="text-[#2A4446]">Trust what you read.</span>
+            </h1>
+
+            <p class="mt-6 text-lg text-[#3F5A58] leading-relaxed max-w-xl">
+                Clear, science-backed answers to your everyday health questions — from better sleep and heart health to the supplements actually worth taking.
+            </p>
+
+            <form action="{{ route('posts.index') }}" method="GET" class="mt-8 max-w-xl">
+                <label for="heroSearch" class="sr-only">Search health topics</label>
+                <div class="flex items-center gap-2 p-2 rounded-2xl bg-white border border-[#D3ECE6] shadow-botanical-lg focus-within:border-[#0F8B7D] focus-within:ring-4 focus-within:ring-[#0F8B7D]/10 transition">
+                    <svg class="w-5 h-5 ml-3 text-[#5B7472] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="heroSearch" type="text" name="search" placeholder="Search a symptom, condition or supplement…"
+                           class="flex-1 min-w-0 border-0 bg-transparent py-3 text-[15px] text-[#0C2B2E] placeholder-[#7C928F] focus:outline-none focus:ring-0">
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-[#0F8B7D] hover:bg-[#0A6E63] text-white text-sm font-bold transition cursor-pointer">
+                        Search
+                    </button>
+                </div>
+            </form>
+
+            @if($quickTopics->isNotEmpty())
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="text-[13px] font-semibold text-[#5B7472] mr-1">Popular:</span>
+                    @foreach($quickTopics as $topic)
+                        <a href="{{ route('categories.show', $topic->slug) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-[#DCE8E6] hover:border-[#0F8B7D]/50 hover:bg-white text-[13px] font-semibold text-[#2A4446] transition">
+                            <svg class="w-3.5 h-3.5 {{ $topic->theme['text'] }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $topic->theme['icon'] }}"/></svg>
+                            {{ Str::before($topic->name, ' &') }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+
+            <dl class="mt-10 grid grid-cols-3 gap-4 max-w-xl">
+                <div class="border-l-2 border-[#0F8B7D] pl-4">
+                    <dt class="text-xs font-semibold text-[#5B7472]">Studies cited</dt>
+                    <dd class="text-2xl sm:text-3xl font-extrabold text-[#0C2B2E] mt-0.5" data-count="1950" data-suffix="+">1,950+</dd>
+                </div>
+                <div class="border-l-2 border-[#2A6FB5] pl-4">
+                    <dt class="text-xs font-semibold text-[#5B7472]">Clinician reviewed</dt>
+                    <dd class="text-2xl sm:text-3xl font-extrabold text-[#0C2B2E] mt-0.5" data-count="100" data-suffix="%">100%</dd>
+                </div>
+                <div class="border-l-2 border-[#2E8B57] pl-4">
+                    <dt class="text-xs font-semibold text-[#5B7472]">Weekly readers</dt>
+                    <dd class="text-2xl sm:text-3xl font-extrabold text-[#0C2B2E] mt-0.5" data-count="40" data-suffix="k+">40k+</dd>
+                </div>
+            </dl>
         </div>
 
-        <div class="overflow-hidden flex-1 relative">
-            <div class="animate-clinical-ticker items-center gap-8 text-xs font-medium text-[#24302C]">
-                @foreach($breakingNews->concat($breakingNews) as $newsItem)
-                    <a href="{{ route('posts.show', $newsItem->slug) }}" class="inline-flex items-center gap-2 hover:text-[#C85A32] transition-colors whitespace-nowrap">
-                        <span class="font-mono text-[10.5px] font-semibold text-[#9A5B0A] bg-[#FEF6E6] border border-[#F3DFB6] px-1.5 py-0.5 rounded">
-                            {{ $newsItem->category->name ?? 'Research' }}
-                        </span>
-                        <span>{{ $newsItem->title }}</span>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-    </div>
-</div>
-@endif
+        {{-- Hero visual --}}
+        <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-[540px]">
+                <div class="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[#BDEFE5]/70 via-white/0 to-[#CFE0F5]/60 blur-2xl" aria-hidden="true"></div>
 
-{{-- ===================================================================== --}}
-{{-- SECTION 1: 5-SLIDE FULL-VISUAL HERO SLIDESHOW + LIVE WELLNESS WIDGETS --}}
-{{-- ===================================================================== --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:py-9">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-
-        {{-- Left Column (8 cols): Interactive 5-Slide Editorial Hero Slideshow --}}
-        <div class="lg:col-span-8 flex flex-col gap-3">
-            <div id="vitalisHeroSlider"
-                 onmouseenter="pauseHeroSlider(true)"
-                 onmouseleave="pauseHeroSlider(false)"
-                 class="relative rounded-3xl overflow-hidden shadow-botanical-lg bg-[#121D2B] h-[420px] sm:h-[490px] select-none">
-
-                @foreach($featuredPosts as $idx => $slide)
-                    @php
-                        $slidePill = match($slide->category?->slug) {
-                            'sleep-science' => 'bg-[#3B5BA5] text-white',
-                            'metabolic-health' => 'bg-[#B8334A] text-white',
-                            'nutrition-diet' => 'bg-[#C85A32] text-white',
-                            'mental-clarity' => 'bg-[#0F6A7B] text-white',
-                            'longevity-aging' => 'bg-[#D97706] text-white',
-                            default => 'bg-[#1B6B50] text-white',
-                        };
-                    @endphp
-                    <article data-hero-slide="{{ $idx }}"
-                             class="hero-slide {{ $idx === 0 ? 'hero-slide-active opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none' }} absolute inset-0 transition-opacity duration-700 ease-out flex flex-col justify-end">
-                        @if($slide->featured_image_url)
-                            <img src="{{ $slide->featured_image_url }}"
-                                 alt="{{ $slide->title }}"
-                                 class="hero-slide-img absolute inset-0 w-full h-full object-cover">
+                @if($heroPost)
+                    <a href="{{ route('posts.show', $heroPost->slug) }}" class="relative block rounded-[2rem] overflow-hidden shadow-botanical-lg group aspect-[4/4.4] sm:aspect-[5/5.2] bg-[#DAF0EA]">
+                        @if($heroPost->featured_image_url)
+                            <img src="{{ $heroPost->featured_image_url }}" alt="{{ $heroPost->title }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700">
                         @endif
-
-                        {{-- Rich Cinematic Editorial Scrim --}}
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0D1622] via-[#0D1622]/60 to-black/15"></div>
-
-                        {{-- Top Slide Counter & Evidence Pill --}}
-                        <div class="absolute top-5 left-5 right-5 flex items-center justify-between gap-3 z-20">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider {{ $slidePill }} shadow-sm">
-                                    {{ $slide->category->name ?? 'Featured Investigation' }}
-                                </span>
-                                @if($slide->evidence_grade)
-                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-white/95 text-[#18221F]">
-                                        Grade {{ $slide->evidence_grade }} RCT
-                                    </span>
-                                @endif
-                            </div>
-
-                            <span class="font-mono text-xs text-white/85 bg-black/35 backdrop-blur-md px-3 py-1 rounded-full border border-white/15">
-                                0{{ $idx + 1 }} / 0{{ $featuredPosts->count() }}
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0A2326]/90 via-[#0A2326]/25 to-transparent"></div>
+                        <div class="absolute left-0 right-0 bottom-0 p-6 sm:p-8 pb-16 sm:pb-20">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold uppercase tracking-wider text-[#0A6E63]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#0F8B7D]"></span> Featured story
+                            </span>
+                            <h2 class="mt-3 font-serif text-2xl sm:text-[1.65rem] font-semibold text-white leading-snug line-clamp-3">
+                                {{ $heroPost->title }}
+                            </h2>
+                            <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#BDEFE5]">
+                                Read the full story <span aria-hidden="true">&rarr;</span>
                             </span>
                         </div>
-
-                        {{-- Bottom Headline, Reviewer & CTA --}}
-                        <div class="relative z-20 p-6 sm:p-9 lg:p-10 max-w-3xl">
-                            <h1 class="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-semibold text-white tracking-tight leading-[1.13] mb-3">
-                                <a href="{{ route('posts.show', $slide->slug) }}" class="hover:text-[#FCD34D] transition-colors">
-                                    {{ $slide->title }}
-                                </a>
-                            </h1>
-
-                            <p class="text-xs sm:text-sm text-white/85 leading-relaxed line-clamp-2 max-w-2xl mb-5">
-                                {{ $slide->excerpt ?? Str::limit(strip_tags($slide->content), 155) }}
-                            </p>
-
-                            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/15">
-                                <div class="text-xs text-white/85">
-                                    @if($slide->reviewer_name)
-                                        <span class="font-semibold text-white">Medically reviewed by {{ $slide->reviewer_name }}</span>
-                                        <span class="hidden sm:inline text-white/60"> &bull; {{ $slide->reading_minutes }} min read</span>
-                                    @else
-                                        <span class="font-semibold text-white">Vitalis Research Desk</span>
-                                    @endif
-                                </div>
-
-                                <a href="{{ route('posts.show', $slide->slug) }}"
-                                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C85A32] hover:bg-[#D97706] text-white text-xs font-semibold transition shadow-sm">
-                                    <span>Read Investigation</span>
-                                    <span>&rarr;</span>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-                @endforeach
-
-                {{-- Prev / Next Glass Navigation Arrows --}}
-                <div class="absolute bottom-6 right-6 z-30 hidden sm:flex items-center gap-2">
-                    <button type="button" onclick="stepHeroSlide(-1)" aria-label="Previous slide"
-                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition cursor-pointer">
-                        &lsaquo;
-                    </button>
-                    <button type="button" onclick="stepHeroSlide(1)" aria-label="Next slide"
-                            class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition cursor-pointer">
-                        &rsaquo;
-                    </button>
-                </div>
-
-                {{-- Animated Auto-Play Progress Line --}}
-                <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/15 z-30">
-                    <div id="heroSlideProgress" class="h-full bg-gradient-to-r from-[#C85A32] via-[#F59E0B] to-[#FCD34D] w-0"></div>
-                </div>
-            </div>
-
-            {{-- 5-Tab Story Selector Thumbnails Below Slideshow --}}
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                @foreach($featuredPosts as $idx => $slide)
-                    <button type="button"
-                            onclick="goToHeroSlide({{ $idx }})"
-                            data-hero-tab="{{ $idx }}"
-                            class="hero-tab text-left p-3 rounded-2xl border transition cursor-pointer {{ $idx === 0 ? 'bg-white border-[#C85A32] shadow-botanical' : 'bg-white/60 border-[#E6E4DD] hover:bg-white' }}">
-                        <span class="font-mono text-[10px] font-bold uppercase block {{ $idx === 0 ? 'text-[#C85A32]' : 'text-[#5C6F66]' }}">
-                            0{{ $idx + 1 }} &bull; {{ Str::limit($slide->category->name ?? 'Health', 14) }}
-                        </span>
-                        <span class="text-xs font-semibold text-[#18221F] line-clamp-2 mt-1 leading-snug block">
-                            {{ $slide->title }}
-                        </span>
-                    </button>
-                @endforeach
-            </div>
-        </div>
-
-        {{-- Right Column (4 cols): Warm Apricot Quick Biomarker Widget + Twilight Sleep/Routine Banner --}}
-        <div class="lg:col-span-4 flex flex-col justify-between gap-5">
-
-            {{-- Top Card: Warm Sunlit Cream & Terracotta Quick Protein/Hydration Check --}}
-            <div class="bg-gradient-to-br from-[#FBF6EE] via-[#FFFDF9] to-[#FDF2EC] border border-[#EEDBC8] rounded-3xl p-6 shadow-botanical flex-1 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#C85A32]/12 text-[#B84A24] font-mono text-[10.5px] font-bold">
-                            INSTANT BIOMARKER CHECK
-                        </span>
-                        <div class="inline-flex rounded-full bg-white p-0.5 border border-[#E8DFD1] text-[11px] font-mono">
-                            <button type="button" id="heroUnitLbs" onclick="setHeroCalcUnit('lbs')" class="px-2.5 py-0.5 rounded-full bg-[#C85A32] text-white font-semibold cursor-pointer">lbs</button>
-                            <button type="button" id="heroUnitKg" onclick="setHeroCalcUnit('kg')" class="px-2.5 py-0.5 rounded-full text-[#5C6F66] cursor-pointer">kg</button>
-                        </div>
-                    </div>
-
-                    <h2 class="font-serif text-xl font-semibold text-[#18221F]">
-                        Quick Daily Protein &amp; Hydration Check
-                    </h2>
-                    <p class="text-xs text-[#5C6F66] leading-relaxed mt-1 mb-4">
-                        Slide your body weight to compute PROT-AGE longevity protein (`1.6–2.0 g/kg`) and daily fluid targets.
-                    </p>
-
-                    <div class="bg-white rounded-2xl border border-[#EFE3D0] p-4 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label for="heroWeightSlider" class="text-xs font-semibold text-[#18221F]">Body Weight</label>
-                            <span id="heroWeightDisplay" class="font-mono text-sm font-bold text-[#C85A32]">165 lbs</span>
-                        </div>
-                        <input type="range" id="heroWeightSlider" min="95" max="280" value="165" oninput="updateHeroQuickCalc()"
-                               class="w-full accent-[#C85A32] cursor-pointer">
-
-                        <div class="grid grid-cols-2 gap-2.5 pt-1">
-                            <div class="bg-[#FDF2EC] rounded-xl p-3 border border-[#F4D7C8]">
-                                <span class="text-[10.5px] font-semibold text-[#B84A24] block">Longevity Protein</span>
-                                <span id="heroProteinResult" class="font-mono text-base font-bold text-[#18221F] mt-0.5 block">120–150 g/day</span>
-                            </div>
-                            <div class="bg-[#EBF6F8] rounded-xl p-3 border border-[#C7E5EB]">
-                                <span class="text-[10.5px] font-semibold text-[#0E5E6F] block">Daily Hydration</span>
-                                <span id="heroWaterResult" class="font-mono text-base font-bold text-[#18221F] mt-0.5 block">2.6 L / day</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-[#EFE3D0] flex items-center justify-between text-xs">
-                    <span class="text-[#5C6F66]">4 Interactive Tools</span>
-                    <a href="{{ route('tools.show', 'protein-macro-calculator') }}" class="font-bold text-[#C85A32] hover:text-[#18221F] transition">
-                        Full TDEE Calculator &rarr;
                     </a>
-                </div>
-            </div>
+                @endif
 
-            {{-- Bottom Promo Banner: Deep Twilight Indigo Routine & Sleep Stack Banner --}}
-            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#182742] via-[#1E3358] to-[#122038] text-white p-6 shadow-botanical">
-                <div class="relative z-10 space-y-3">
+                {{-- Floating: medical review card --}}
+                <div class="hw-float absolute -left-3 sm:-left-10 top-8 bg-white rounded-2xl shadow-botanical-lg border border-[#E3ECEA] p-3.5 pr-5 flex items-center gap-3 max-w-[260px]">
+                    <span class="w-11 h-11 rounded-full bg-[#EDF7F4] text-[#0F8B7D] flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
+                    </span>
+                    <span class="leading-tight">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-[#0F8B7D]">Medically reviewed</span>
+                        <span class="block text-sm font-bold text-[#0C2B2E] mt-0.5">{{ $heroPost?->reviewer_name ?? 'Halewell Medical Board' }}</span>
+                    </span>
+                </div>
+
+                {{-- Floating: heart rhythm card --}}
+                <div class="hw-float [animation-delay:1.5s] absolute -right-3 sm:-right-8 top-[38%] bg-white rounded-2xl shadow-botanical-lg border border-[#E3ECEA] p-4 w-[180px] hidden sm:block">
                     <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#F59E0B]/20 text-[#FCD34D] border border-[#F59E0B]/30 font-mono text-[10.5px] font-semibold">
-                            CIRCADIAN STACK ENGINE
-                        </span>
-                        <span class="font-mono text-[11px] text-white/70">Free Tool</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#5B7472]">Heart rhythm</span>
+                        <svg class="w-4 h-4 text-[#C2415A]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9.6C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 3.6 0 5.7 3.5 4.5 6.9C19.5 16.4 12 21 12 21z"/></svg>
                     </div>
-
-                    <h2 class="font-serif text-xl font-semibold leading-snug">
-                        Build Your Morning-to-Evening Longevity Routine
-                    </h2>
-                    <p class="text-xs text-white/80 leading-relaxed">
-                        Combine zero-cost sunlight &amp; Zone-2 habits with Grade-A nutrients—complete with automatic duplicate-dose &amp; blood-thinner safety checks.
-                    </p>
-
-                    <div class="pt-1 flex items-center gap-2.5">
-                        <a href="{{ route('routine.index') }}"
-                           class="px-4 py-2 rounded-full bg-[#F59E0B] hover:bg-[#D97706] text-[#18221F] text-xs font-bold transition">
-                            Build My Routine &rarr;
-                        </a>
-                        <a href="{{ route('tools.show', 'sleep-cycle-planner') }}"
-                           class="px-3.5 py-2 rounded-full bg-white/12 hover:bg-white/20 text-white text-xs font-medium transition">
-                            Sleep Planner
-                        </a>
+                    <svg class="w-full h-10 mt-2" viewBox="0 0 160 40" fill="none" aria-hidden="true">
+                        <path class="hw-pulse-line" d="M0 22h38l8-14 10 28 9-20 6 6h89" stroke="#0F8B7D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="mt-1 flex items-baseline gap-1">
+                        <span class="text-2xl font-extrabold text-[#0C2B2E]">62</span>
+                        <span class="text-xs font-semibold text-[#5B7472]">bpm resting</span>
                     </div>
                 </div>
-            </div>
 
-        </div>
-    </div>
-</section>
-
-{{-- ===================================================================== --}}
-{{-- SECTION 2: MULTI-COLOR ANIMATED CLINICAL EVIDENCE COUNTERS            --}}
-{{-- ===================================================================== --}}
-<section class="bg-white border-y border-[#E6E4DD]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <div data-reveal class="border-t-2 border-[#C85A32] pt-4">
-                <span class="font-mono text-2xl sm:text-3xl font-bold text-[#18221F] block" data-count="1950" data-suffix="+">1,950+</span>
-                <span class="text-xs sm:text-sm font-bold text-[#C85A32] mt-1 block">Human RCTs Synthesized</span>
-                <p class="text-xs text-[#5C6F66] mt-0.5">Direct PubMed PMID primary clinical citations across monographs.</p>
-            </div>
-            <div data-reveal data-reveal-delay="80" class="border-t-2 border-[#28406E] pt-4">
-                <span class="font-mono text-2xl sm:text-3xl font-bold text-[#18221F] block" data-count="100" data-suffix="%">100%</span>
-                <span class="text-xs sm:text-sm font-bold text-[#28406E] mt-1 block">MD / RD / PhD Reviewed</span>
-                <p class="text-xs text-[#5C6F66] mt-0.5">Every clinical protocol audited by credentialed specialists.</p>
-            </div>
-            <div data-reveal data-reveal-delay="160" class="border-t-2 border-[#D97706] pt-4">
-                <span class="font-mono text-2xl sm:text-3xl font-bold text-[#18221F] block" data-count="9.8" data-decimals="1" data-suffix="/10">9.8/10</span>
-                <span class="text-xs sm:text-sm font-bold text-[#B4690E] mt-1 block">COA Purity Benchmark</span>
-                <p class="text-xs text-[#5C6F66] mt-0.5">NSF Sport, USP Verified &amp; heavy-metal tested supplement picks.</p>
-            </div>
-            <div data-reveal data-reveal-delay="240" class="border-t-2 border-[#B8334A] pt-4">
-                <span class="font-mono text-2xl sm:text-3xl font-bold text-[#18221F] block" data-count="20" data-suffix="+">20+</span>
-                <span class="text-xs sm:text-sm font-bold text-[#B8334A] mt-1 block">In-Depth Clinical Reports</span>
-                <p class="text-xs text-[#5C6F66] mt-0.5">Zero sponsored verdicts and strict commercial separation.</p>
+                {{-- Floating: daily tip --}}
+                <div class="hw-float [animation-delay:3s] absolute left-4 sm:left-6 -bottom-8 bg-[#0C2B2E] text-white rounded-2xl shadow-botanical-lg p-4 pr-5 hidden sm:flex items-center gap-3 max-w-[300px]">
+                    <span class="w-10 h-10 rounded-xl bg-[#0F8B7D] flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+                    </span>
+                    <span class="text-[13px] leading-snug">
+                        <span class="block font-bold text-[#7FE0CF]">Today’s tip</span>
+                        A 10-minute walk after meals can noticeably flatten blood-sugar spikes.
+                    </span>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
 {{-- ===================================================================== --}}
-{{-- SECTION 3: BREAKING CLINICAL HEALTH NEWSROOM (MULTI-COLOR DESK)       --}}
+{{-- TRUST BAR                                                             --}}
 {{-- ===================================================================== --}}
-@if($breakingNews->count() >= 4)
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9" data-reveal>
-        <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FCEEF1] border border-[#F2CFD7] text-[#A32940] font-mono text-xs font-semibold mb-2.5">
-                <span class="w-2 h-2 rounded-full bg-[#B8334A]"></span>
-                <span>PEER-REVIEWED CLINICAL DESK</span>
+<section class="bg-white border-y border-[#E3ECEA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        @foreach([
+            ['title' => 'Reviewed by clinicians', 'text' => 'MDs, RDs and PhDs check every article', 'icon' => 'M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3zM9 12l2 2 4-4'],
+            ['title' => 'Backed by research', 'text' => 'Claims linked to peer-reviewed studies', 'icon' => 'M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7M8 11h5'],
+            ['title' => 'Independently tested', 'text' => 'Products verified by third-party labs', 'icon' => 'M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3'],
+            ['title' => 'Updated regularly', 'text' => 'Refreshed as new evidence arrives', 'icon' => 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4'],
+        ] as $promise)
+            <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-2xl bg-[#EDF7F4] text-[#0F8B7D] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $promise['icon'] }}"/></svg>
+                </span>
+                <span>
+                    <span class="block text-sm font-bold text-[#0C2B2E]">{{ $promise['title'] }}</span>
+                    <span class="block text-xs text-[#5B7472] mt-0.5">{{ $promise['text'] }}</span>
+                </span>
             </div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#18221F] tracking-tight leading-[1.14]">
-                Breaking Health &amp; Longevity News
-            </h2>
+        @endforeach
+    </div>
+</section>
+
+{{-- ===================================================================== --}}
+{{-- HEALTH TOPICS                                                         --}}
+{{-- ===================================================================== --}}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
+        <div class="max-w-2xl">
+            <span class="text-sm font-bold text-[#0F8B7D]">Explore by topic</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">What would you like to improve?</h2>
+            <p class="mt-3 text-base text-[#5B7472] leading-relaxed">Pick an area of your health. We’ll show you what the science says and what you can do today.</p>
         </div>
-        <a href="{{ route('posts.index', ['type' => 'news']) }}" class="text-xs sm:text-sm font-bold text-[#B8334A] hover:text-[#18221F] transition">
-            View All Clinical News &rarr;
+        <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-[#0F8B7D] hover:text-[#0A6E63] shrink-0">
+            View all articles <span aria-hidden="true">&rarr;</span>
         </a>
     </div>
 
-    @php
-        $leadNews = $breakingNews->first();
-        $wireNews = $breakingNews->slice(1, 4);
-    @endphp
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-        {{-- Left Spotlight News Story (6 cols) --}}
-        @if($leadNews)
-            <article data-reveal class="lg:col-span-6 card-lift bg-white rounded-3xl border border-[#E6E4DD] overflow-hidden shadow-botanical flex flex-col justify-between group">
-                <div>
-                    <a href="{{ route('posts.show', $leadNews->slug) }}" class="block aspect-[16/10] overflow-hidden relative bg-[#FBF6EE]">
-                        @if($leadNews->featured_image_url)
-                            <img src="{{ $leadNews->featured_image_url }}" alt="{{ $leadNews->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        @endif
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[#B8334A] text-white">
-                            BREAKING STUDY
-                        </span>
-                    </a>
-                    <div class="p-6 sm:p-8">
-                        <div class="flex items-center gap-2.5 mb-3 text-xs">
-                            <span class="px-2.5 py-0.5 rounded-full border font-semibold {{ $leadNews->category?->theme['pill'] ?? 'bg-[#EEF4F0] text-[#1B6B50]' }}">
-                                {{ $leadNews->category->name ?? 'Clinical News' }}
-                            </span>
-                            <span class="font-mono text-[#5C6F66]">Grade {{ $leadNews->evidence_grade ?? 'A' }} Evidence</span>
-                        </div>
-                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#18221F] leading-[1.18] group-hover:text-[#B8334A] transition-colors mb-3">
-                            <a href="{{ route('posts.show', $leadNews->slug) }}">{{ $leadNews->title }}</a>
-                        </h3>
-                        <p class="text-sm sm:text-base text-[#5C6F66] leading-relaxed">
-                            {{ $leadNews->excerpt }}
-                        </p>
-                    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+        @foreach($categories as $category)
+            <a href="{{ route('categories.show', $category->slug) }}" data-reveal data-reveal-delay="{{ $loop->index * 60 }}"
+               class="card-lift group relative overflow-hidden rounded-3xl {{ $category->theme['soft'] }} p-6 sm:p-7 border border-black/[0.03]">
+                <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-sm {{ $category->theme['text'] }} flex items-center justify-center">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $category->theme['icon'] }}"/></svg>
+                </span>
+                <h3 class="mt-5 text-lg sm:text-xl font-bold text-[#0C2B2E]">{{ $category->name }}</h3>
+                <p class="mt-1 text-sm text-[#3F5A58]">{{ $category->theme['tagline'] }}</p>
+                <div class="mt-5 flex items-center justify-between text-sm">
+                    <span class="font-semibold {{ $category->theme['text'] }}">{{ $category->posts_count }} {{ Str::plural('article', $category->posts_count) }}</span>
+                    <span class="w-8 h-8 rounded-full bg-white {{ $category->theme['text'] }} flex items-center justify-center group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
                 </div>
-                <div class="px-6 sm:px-8 py-4 bg-[#FBF6EE]/60 border-t border-[#F0EAE0] flex items-center justify-between text-xs">
-                    <span class="font-medium text-[#18221F]">Reviewed by {{ $leadNews->reviewer_name }}</span>
-                    <a href="{{ route('posts.show', $leadNews->slug) }}" class="font-bold text-[#B8334A]">Read Study Breakdown &rarr;</a>
+            </a>
+        @endforeach
+    </div>
+</section>
+
+{{-- ===================================================================== --}}
+{{-- EDITOR'S PICKS                                                        --}}
+{{-- ===================================================================== --}}
+@if($leadStory)
+<section class="bg-white border-y border-[#E3ECEA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex items-end justify-between gap-4 mb-10" data-reveal>
+            <div>
+                <span class="text-sm font-bold text-[#0F8B7D]">Editor’s picks</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">Worth reading this week</h2>
+            </div>
+            <a href="{{ route('posts.index') }}" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-[#0F8B7D] hover:text-[#0A6E63]">All stories <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <article class="lg:col-span-7 group" data-reveal>
+                <a href="{{ route('posts.show', $leadStory->slug) }}" class="block rounded-3xl overflow-hidden aspect-[16/10] bg-[#EDF7F4]">
+                    @if($leadStory->featured_image_url)
+                        <img src="{{ $leadStory->featured_image_url }}" alt="{{ $leadStory->title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700">
+                    @endif
+                </a>
+                <div class="mt-6">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        @if($leadStory->category)
+                            <span class="px-3 py-1 rounded-full border font-semibold {{ $leadStory->category->theme['pill'] }}">{{ $leadStory->category->name }}</span>
+                        @endif
+                        <span class="text-[#5B7472] font-medium">{{ $leadStory->reading_minutes }} min read</span>
+                    </div>
+                    <h3 class="mt-3 font-serif text-2xl sm:text-[2rem] font-semibold text-[#0C2B2E] leading-[1.18] group-hover:text-[#0F8B7D] transition-colors">
+                        <a href="{{ route('posts.show', $leadStory->slug) }}">{{ $leadStory->title }}</a>
+                    </h3>
+                    <p class="mt-3 text-[15px] text-[#3F5A58] leading-relaxed line-clamp-3">{{ $leadStory->excerpt ?? Str::limit(strip_tags($leadStory->content), 200) }}</p>
+                    @if($leadStory->reviewer_name)
+                        <p class="mt-4 inline-flex items-center gap-2 text-sm text-[#2A4446]">
+                            <svg class="w-4 h-4 text-[#0F8B7D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+                            Medically reviewed by <strong class="font-semibold">{{ $leadStory->reviewer_name }}</strong>
+                        </p>
+                    @endif
                 </div>
             </article>
-        @endif
 
-        {{-- Right 4-Story Clinical Wire Stack (6 cols) --}}
-        <div class="lg:col-span-6 flex flex-col justify-between gap-4">
-            @foreach($wireNews as $idx => $news)
-                <article data-reveal data-reveal-delay="{{ ($idx + 1) * 70 }}"
-                         class="card-lift bg-white rounded-2xl border border-[#E6E4DD] p-4 sm:p-5 shadow-botanical flex items-center gap-4 group">
-                    @if($news->featured_image_url)
-                        <a href="{{ route('posts.show', $news->slug) }}" class="w-24 h-24 sm:w-28 sm:h-24 rounded-xl overflow-hidden shrink-0 bg-[#FBF6EE]">
-                            <img src="{{ $news->featured_image_url }}" alt="{{ $news->title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                        </a>
-                    @endif
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1.5 text-[11px]">
-                            <span class="px-2 py-0.5 rounded-full border font-semibold {{ $news->category?->theme['pill'] ?? '' }}">
-                                {{ $news->category->name ?? 'News' }}
-                            </span>
-                            @if($news->evidence_grade)
-                                <span class="font-mono text-[#5C6F66]">Grade {{ $news->evidence_grade }}</span>
+            <div class="lg:col-span-5 flex flex-col divide-y divide-[#EAF1F0]">
+                @foreach($sideStories as $story)
+                    <article class="group flex gap-5 py-5 first:pt-0" data-reveal data-reveal-delay="{{ $loop->index * 70 }}">
+                        <a href="{{ route('posts.show', $story->slug) }}" class="w-28 h-28 sm:w-32 sm:h-28 rounded-2xl overflow-hidden bg-[#EDF7F4] shrink-0">
+                            @if($story->featured_image_url)
+                                <img src="{{ $story->featured_image_url }}" alt="{{ $story->title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             @endif
+                        </a>
+                        <div class="min-w-0">
+                            @if($story->category)
+                                <span class="text-xs font-bold {{ $story->category->theme['text'] }}">{{ $story->category->name }}</span>
+                            @endif
+                            <h3 class="mt-1 font-serif text-lg font-semibold text-[#0C2B2E] leading-snug line-clamp-3 group-hover:text-[#0F8B7D] transition-colors">
+                                <a href="{{ route('posts.show', $story->slug) }}">{{ $story->title }}</a>
+                            </h3>
+                            <span class="mt-1.5 block text-xs text-[#5B7472]">{{ $story->reading_minutes }} min read</span>
                         </div>
-                        <h3 class="font-serif text-base sm:text-lg font-semibold text-[#18221F] leading-snug line-clamp-2 group-hover:text-[#C85A32] transition-colors">
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- ===================================================================== --}}
+{{-- FREE HEALTH TOOLS + QUICK CHECK                                       --}}
+{{-- ===================================================================== --}}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 rounded-[2rem] bg-[#0C2B2E] text-white p-8 sm:p-10 relative overflow-hidden" data-reveal>
+            <div class="absolute inset-0 bg-hw-dots opacity-20" aria-hidden="true"></div>
+            <div class="relative">
+                <div class="flex items-center justify-between gap-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-[#7FE0CF]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#7FE0CF]"></span> Try it now — 10 seconds
+                    </span>
+                    <div class="inline-flex rounded-full bg-white/10 p-0.5 text-xs font-semibold">
+                        <button type="button" id="heroUnitLbs" onclick="setHeroCalcUnit('lbs')" class="px-3 py-1 rounded-full bg-white text-[#0C2B2E] cursor-pointer">lbs</button>
+                        <button type="button" id="heroUnitKg" onclick="setHeroCalcUnit('kg')" class="px-3 py-1 rounded-full text-white/80 cursor-pointer">kg</button>
+                    </div>
+                </div>
+
+                <h2 class="mt-6 font-serif text-3xl font-semibold leading-tight">Quick Daily Protein &amp; Hydration Check</h2>
+                <p class="mt-2 text-sm text-white/75 leading-relaxed">Move the slider to your body weight to see how much protein and water you need each day to stay strong as you age.</p>
+
+                <div class="mt-7">
+                    <div class="flex items-center justify-between">
+                        <label for="heroWeightSlider" class="text-sm font-semibold text-white/90">Your body weight</label>
+                        <span id="heroWeightDisplay" class="text-lg font-extrabold text-[#7FE0CF]">165 lbs</span>
+                    </div>
+                    <input type="range" id="heroWeightSlider" min="95" max="280" value="165" oninput="updateHeroQuickCalc()" class="mt-3 w-full accent-[#3DB5A3] cursor-pointer">
+                </div>
+
+                <div class="mt-6 grid grid-cols-2 gap-3">
+                    <div class="rounded-2xl bg-white/[0.07] border border-white/10 p-4">
+                        <span class="flex items-center gap-1.5 text-xs font-semibold text-white/70">
+                            <svg class="w-4 h-4 text-[#7FE0CF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M4 10l6-6M14 20l6-6M3 7l4-4M17 21l4-4"/></svg>
+                            Protein
+                        </span>
+                        <span id="heroProteinResult" class="mt-1.5 block text-xl font-extrabold">120–150 g/day</span>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.07] border border-white/10 p-4">
+                        <span class="flex items-center gap-1.5 text-xs font-semibold text-white/70">
+                            <svg class="w-4 h-4 text-[#9CC3F0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
+                            Water
+                        </span>
+                        <span id="heroWaterResult" class="mt-1.5 block text-xl font-extrabold">2.6 L / day</span>
+                    </div>
+                </div>
+
+                <a href="{{ route('tools.show', 'protein-macro-calculator') }}" class="mt-7 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#3DB5A3] hover:bg-[#7FE0CF] text-[#0C2B2E] text-sm font-bold transition">
+                    Get my full nutrition plan <span aria-hidden="true">&rarr;</span>
+                </a>
+                <p class="mt-4 text-[11px] text-white/50">Educational estimate only. Talk to your doctor if you have kidney disease or other conditions.</p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7">
+            <div data-reveal>
+                <span class="text-sm font-bold text-[#0F8B7D]">Free health tools</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-[2.4rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">Personal answers in under a minute</h2>
+                <p class="mt-3 text-base text-[#5B7472] leading-relaxed max-w-xl">Private calculators that run right in your browser — nothing you type is stored.</p>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                @foreach([
+                    ['route' => route('tools.show', 'sleep-cycle-planner'), 'title' => 'Sleep Cycle Planner', 'text' => 'Find the best time to sleep and wake up refreshed.', 'soft' => 'bg-[#EEF1FB]', 'tone' => 'text-[#3F5BB5]', 'icon' => 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'],
+                    ['route' => route('tools.show', 'hydration-electrolyte-calculator'), 'title' => 'Hydration Calculator', 'text' => 'Daily water and electrolytes for your activity level.', 'soft' => 'bg-[#EAF2FB]', 'tone' => 'text-[#2A6FB5]', 'icon' => 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z'],
+                    ['route' => route('tools.show', 'cardiometabolic-ratio-calculator'), 'title' => 'Heart Health Ratios', 'text' => 'Understand your cholesterol and blood-sugar numbers.', 'soft' => 'bg-[#FDEEF1]', 'tone' => 'text-[#C2415A]', 'icon' => 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM7 12h2.5l1.5-2.5 2 4 1.5-1.5H17'],
+                    ['route' => route('routine.index'), 'title' => 'Daily Routine Builder', 'text' => 'Daily Wellness Routine & Supplement Stack Builder with safety checks.', 'soft' => 'bg-[#EAF6EE]', 'tone' => 'text-[#2E8B57]', 'icon' => 'M12 6v6l4 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'],
+                ] as $tool)
+                    <a href="{{ $tool['route'] }}" data-reveal data-reveal-delay="{{ $loop->index * 70 }}" class="card-lift group bg-white rounded-3xl border border-[#E3ECEA] p-6 flex flex-col">
+                        <span class="w-12 h-12 rounded-2xl {{ $tool['soft'] }} {{ $tool['tone'] }} flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $tool['icon'] }}"/></svg>
+                        </span>
+                        <h3 class="mt-4 text-lg font-bold text-[#0C2B2E] group-hover:text-[#0F8B7D] transition-colors">{{ $tool['title'] }}</h3>
+                        <p class="mt-1 text-sm text-[#5B7472] leading-relaxed flex-1">{{ $tool['text'] }}</p>
+                        <span class="mt-4 text-sm font-bold {{ $tool['tone'] }}">Open tool &rarr;</span>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ===================================================================== --}}
+{{-- LATEST HEALTH NEWS                                                    --}}
+{{-- ===================================================================== --}}
+@if($breakingNews->isNotEmpty())
+<section class="bg-[#EDF7F4]/60 border-y border-[#DCEFEA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="flex items-end justify-between gap-4 mb-10" data-reveal>
+            <div>
+                <span class="inline-flex items-center gap-2 text-sm font-bold text-[#2A6FB5]">
+                    <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2A6FB5] opacity-60"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-[#2A6FB5]"></span></span>
+                    Latest health news
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">New research, explained simply</h2>
+            </div>
+            <a href="{{ route('posts.index', ['type' => 'news']) }}" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-[#0F8B7D] hover:text-[#0A6E63]">All news <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach($breakingNews->take(6) as $news)
+                <article class="group bg-white rounded-3xl border border-[#E3ECEA] p-5 flex gap-4 card-lift" data-reveal data-reveal-delay="{{ ($loop->index % 3) * 70 }}">
+                    <a href="{{ route('posts.show', $news->slug) }}" class="w-24 h-24 rounded-2xl overflow-hidden bg-[#EDF7F4] shrink-0">
+                        @if($news->featured_image_url)
+                            <img src="{{ $news->featured_image_url }}" alt="{{ $news->title }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        @endif
+                    </a>
+                    <div class="min-w-0 flex flex-col">
+                        <span class="text-[11px] font-bold uppercase tracking-wider {{ $news->category?->theme['text'] ?? 'text-[#0F8B7D]' }}">{{ $news->category->name ?? 'Research' }}</span>
+                        <h3 class="mt-1 text-[15px] font-bold text-[#0C2B2E] leading-snug line-clamp-3 group-hover:text-[#0F8B7D] transition-colors">
                             <a href="{{ route('posts.show', $news->slug) }}">{{ $news->title }}</a>
                         </h3>
-                        <p class="text-xs text-[#5C6F66] mt-1">
-                            {{ $news->reviewer_name }} &bull; {{ $news->reading_minutes }} min read
-                        </p>
+                        <span class="mt-auto pt-2 text-xs text-[#5B7472]">{{ $news->published_at?->format('M j, Y') }}</span>
                     </div>
                 </article>
             @endforeach
@@ -368,285 +387,133 @@
 @endif
 
 {{-- ===================================================================== --}}
-{{-- SECTION 4: VIBRANT MID-PAGE CAMPAIGN BANNER (TERRACOTTA & AMBER)      --}}
+{{-- HOW WE REVIEW                                                         --}}
 {{-- ===================================================================== --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div data-reveal class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#26150F] via-[#7E3319] to-[#C85A32] text-white shadow-warm-banner">
-        <img src="{{ asset('images/banners/lab-purity-campaign.jpg') }}"
-             alt="2026 Supplement Purity & Lab Verification Report"
-             loading="lazy"
-             class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none">
-
-        <div class="relative z-10 p-8 sm:p-11 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-8 space-y-3.5">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-[#FEF6E6] text-[#9A5B0A] font-mono text-xs font-bold">
-                        2026 SUPPLEMENT PURITY REPORT
-                    </span>
-                    <span class="px-3 py-1 rounded-full bg-white/15 text-white text-xs font-mono">
-                        SAVE UP TO 25% WITH PARTNER CODES
-                    </span>
-                </div>
-
-                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold leading-[1.14] max-w-2xl">
-                    Stop Guessing Supplement Potency. Shop Batch-Tested Formulations Only.
-                </h2>
-
-                <p class="text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed">
-                    Independent analyses show up to 40% of retail supplements misstate active milligram dosages or exceed oxidation thresholds. Explore our COA-audited directory displaying exact price per serving and Purity Scores.
-                </p>
-            </div>
-
-            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-                <a href="{{ route('deals.index') }}"
-                   class="px-6 py-3.5 rounded-full bg-[#FEF6E6] hover:bg-white text-[#18221F] text-xs sm:text-sm font-bold transition text-center shadow-sm">
-                    Browse Lab-Verified Deals &rarr;
-                </a>
-                <a href="{{ route('ingredients.index') }}"
-                   class="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-semibold transition text-center">
-                    Compare Ingredient Dosages
-                </a>
-            </div>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5" data-reveal>
+            <span class="text-sm font-bold text-[#0F8B7D]">Our promise to you</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">Health advice you can actually trust</h2>
+            <p class="mt-4 text-base text-[#3F5A58] leading-relaxed">
+                The internet is full of health myths. Every Halewell article goes through a three-step process before you read it — and we never let partners influence what our clinicians conclude.
+            </p>
+            <a href="{{ route('pages.show', 'medical-review-board') }}" class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-[#0C2B2E] text-[#0C2B2E] hover:bg-[#0C2B2E] hover:text-white text-sm font-bold transition">
+                Meet our medical review board <span aria-hidden="true">&rarr;</span>
+            </a>
         </div>
+        <ol class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            @foreach([
+                ['step' => '01', 'title' => 'Researched', 'text' => 'Health writers start from human clinical studies, not trends or press releases.', 'tone' => 'bg-[#EDF7F4] text-[#0F8B7D]'],
+                ['step' => '02', 'title' => 'Medically reviewed', 'text' => 'A licensed doctor, dietitian or PhD checks every fact, dose and claim.', 'tone' => 'bg-[#EAF2FB] text-[#2A6FB5]'],
+                ['step' => '03', 'title' => 'Kept up to date', 'text' => 'We revisit articles when new evidence changes the advice.', 'tone' => 'bg-[#EAF6EE] text-[#2E8B57]'],
+            ] as $step)
+                <li class="bg-white rounded-3xl border border-[#E3ECEA] p-6 shadow-botanical" data-reveal data-reveal-delay="{{ $loop->index * 80 }}">
+                    <span class="inline-flex w-11 h-11 rounded-2xl {{ $step['tone'] }} items-center justify-center text-sm font-extrabold">{{ $step['step'] }}</span>
+                    <h3 class="mt-4 text-lg font-bold text-[#0C2B2E]">{{ $step['title'] }}</h3>
+                    <p class="mt-1.5 text-sm text-[#5B7472] leading-relaxed">{{ $step['text'] }}</p>
+                </li>
+            @endforeach
+        </ol>
     </div>
 </section>
 
 {{-- ===================================================================== --}}
-{{-- SECTION 5: SWIPABLE LAB-VERIFIED PRODUCT SLIDER / SHOWCASE            --}}
+{{-- LAB-TESTED PRODUCTS                                                   --}}
 {{-- ===================================================================== --}}
-<section class="bg-[#FBF6EE] border-y border-[#ECE0CC] py-16 sm:py-20">
+@if($featuredDeals->isNotEmpty())
+<section class="bg-white border-y border-[#E3ECEA] py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8" data-reveal>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
             <div class="max-w-2xl">
-                <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#C85A32] block mb-1.5">
-                    NSF Sport &bull; USP &bull; Heavy-Metal Tested
-                </span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#18221F] tracking-tight leading-[1.14]">
-                    Lab-Verified Wellness Slider &amp; Reader Offers
-                </h2>
+                <span class="text-sm font-bold text-[#0F8B7D]">Independently lab-tested</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">Products we’d recommend to family</h2>
+                <p class="mt-3 text-base text-[#5B7472] leading-relaxed">Each pick passed a third-party purity test (COA) for heavy metals, contaminants and label accuracy.</p>
             </div>
-
-            <div class="flex items-center gap-3">
-                <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter Verified Wellness Deals">
-                    <button type="button" onclick="filterHomeDeals('all', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C85A32] text-white cursor-pointer">All Picks</button>
-                    <button type="button" onclick="filterHomeDeals('wearables-labs', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Wearables &amp; Tech</button>
-                    <button type="button" onclick="filterHomeDeals('longevity', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Longevity</button>
-                    <button type="button" onclick="filterHomeDeals('sleep-recovery', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Sleep</button>
-                    <button type="button" onclick="filterHomeDeals('gut-health', this)" class="home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer">Gut</button>
-                </div>
-
-                <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l border-[#E4D5BE]">
-                    <button type="button" onclick="scrollDealsTrack(-1)" aria-label="Slide products left"
-                            class="w-9 h-9 rounded-full bg-white hover:bg-[#18221F] text-[#18221F] hover:text-white border border-[#E4D5BE] flex items-center justify-center transition cursor-pointer">
-                        &lsaquo;
-                    </button>
-                    <button type="button" onclick="scrollDealsTrack(1)" aria-label="Slide products right"
-                            class="w-9 h-9 rounded-full bg-white hover:bg-[#18221F] text-[#18221F] hover:text-white border border-[#E4D5BE] flex items-center justify-center transition cursor-pointer">
-                        &rsaquo;
-                    </button>
-                </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="{{ route('deals.index') }}" class="text-sm font-bold text-[#0F8B7D] hover:text-[#0A6E63] mr-3">See all products &rarr;</a>
+                <button type="button" onclick="scrollDealsTrack(-1)" aria-label="Previous products" class="w-11 h-11 rounded-full border border-[#DCE8E6] bg-white hover:bg-[#0C2B2E] hover:text-white text-[#0C2B2E] flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" onclick="scrollDealsTrack(1)" aria-label="Next products" class="w-11 h-11 rounded-full border border-[#DCE8E6] bg-white hover:bg-[#0C2B2E] hover:text-white text-[#0C2B2E] flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
             </div>
         </div>
 
-        <div id="homeDealsTrack" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4">
+        <div id="homeDealsTrack" class="flex gap-5 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 -mx-1 px-1">
             @foreach($featuredDeals as $deal)
-                <div class="w-[86vw] sm:w-[360px] lg:w-[380px] shrink-0 snap-start" data-deal-slide="{{ $deal->product_category ?? 'all' }}">
+                <div class="w-[86vw] sm:w-[360px] lg:w-[380px] shrink-0 snap-start flex">
                     @include('deals._card', ['deal' => $deal])
                 </div>
             @endforeach
         </div>
     </div>
 </section>
+@endif
 
 {{-- ===================================================================== --}}
-{{-- SECTION 6: MULTI-TONE INTERACTIVE HEALTH CALCULATORS BENTO (4 TILES)  --}}
+{{-- SUPPLEMENTS A–Z                                                       --}}
 {{-- ===================================================================== --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <div class="max-w-2xl mb-10" data-reveal>
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#18221F] tracking-tight leading-[1.14]">
-            Interactive Biomarker &amp; Protocol Calculators
-        </h2>
-        <p class="text-sm sm:text-base text-[#5C6F66] mt-2 leading-relaxed">
-            Personalize clinical equations in seconds—computed locally in your browser with Imperial &amp; Metric toggles.
-        </p>
+@if($featuredIngredients->isNotEmpty())
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
+        <div class="max-w-2xl">
+            <span class="text-sm font-bold text-[#0F8B7D]">Clinical Ingredient &amp; Dosage Matrix</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">Which supplements actually work?</h2>
+            <p class="mt-3 text-base text-[#5B7472] leading-relaxed">We grade each supplement by the strength of human research, so you can skip the hype and spend wisely.</p>
+        </div>
+        <a href="{{ route('ingredients.index') }}" class="text-sm font-bold text-[#0F8B7D] hover:text-[#0A6E63] shrink-0">Browse Supplements A–Z &rarr;</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        {{-- Cell 1: Deep Twilight-to-Emerald Routine Builder --}}
-        <div data-reveal class="md:col-span-7 md:row-span-2 card-lift bg-gradient-to-br from-[#182742] via-[#132E35] to-[#0E2A1F] text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-botanical">
-            <div>
-                <span class="inline-block px-3 py-1 rounded-full bg-[#F59E0B] text-[#18221F] text-xs font-mono font-bold mb-4">
-                    3-STEP PERSONALIZED STACK BUILDER
-                </span>
-                <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-[1.16] max-w-xl">
-                    Daily Wellness Routine &amp; Supplement Stack Builder
-                </h3>
-                <p class="text-sm text-white/80 mt-3 max-w-lg leading-relaxed">
-                    Select up to two wellness goals, dietary constraints, and medication sensitivities to generate a Morning, Midday, and Evening schedule with duplicate-dose protection.
-                </p>
-
-                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
-                        <span class="font-mono text-[11px] text-[#FCD34D] block">07:00 AM &bull; MORNING</span>
-                        <p class="text-xs font-semibold text-white mt-1">10-Min Sunlight + Electrolytes + D3/K2</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        @foreach($featuredIngredients as $ingredient)
+            @php
+                $gradeTone = match ($ingredient->evidence_grade) {
+                    'A' => ['badge' => 'bg-[#0F8B7D] text-white', 'label' => 'Strong evidence', 'bar' => 'w-full bg-[#0F8B7D]'],
+                    'B' => ['badge' => 'bg-[#2A6FB5] text-white', 'label' => 'Good evidence', 'bar' => 'w-2/3 bg-[#2A6FB5]'],
+                    default => ['badge' => 'bg-[#E3ECEA] text-[#2A4446]', 'label' => 'Early evidence', 'bar' => 'w-1/3 bg-[#8FB0AB]'],
+                };
+            @endphp
+            <a href="{{ route('ingredients.show', $ingredient->slug) }}" data-reveal data-reveal-delay="{{ ($loop->index % 3) * 70 }}" class="card-lift group bg-white rounded-3xl border border-[#E3ECEA] p-6 flex flex-col">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-semibold text-[#5B7472]">{{ $ingredient->category }}</span>
+                        <h3 class="mt-0.5 text-lg font-bold text-[#0C2B2E] group-hover:text-[#0F8B7D] transition-colors">{{ $ingredient->name }}</h3>
                     </div>
-                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
-                        <span class="font-mono text-[11px] text-[#67E8F9] block">01:00 PM &bull; MIDDAY</span>
-                        <p class="text-xs font-semibold text-white mt-1">Post-Meal Walk + Omega-3 rTG + Creatine</p>
-                    </div>
-                    <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
-                        <span class="font-mono text-[11px] text-[#C4B5FD] block">09:30 PM &bull; EVENING</span>
-                        <p class="text-xs font-semibold text-white mt-1">Dim &lt;30 Lux + 300 mg Mg Bisglycinate</p>
-                    </div>
+                    <span class="w-10 h-10 rounded-xl {{ $gradeTone['badge'] }} flex items-center justify-center text-lg font-extrabold shrink-0" title="Evidence grade {{ $ingredient->evidence_grade }}">{{ $ingredient->evidence_grade }}</span>
                 </div>
-            </div>
-
-            <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
-                <span class="text-xs text-white/75">Built-in Anticoagulant, Thyroid &amp; Mineral Overlap Checker</span>
-                <a href="{{ route('routine.index') }}"
-                   class="px-5 py-2.5 rounded-full bg-white text-[#18221F] hover:bg-[#FEF6E6] text-xs font-bold transition">
-                    Launch Routine Builder &rarr;
-                </a>
-            </div>
-        </div>
-
-        {{-- Cell 2: Twilight Indigo Sleep Cycle Planner --}}
-        <a href="{{ route('tools.show', 'sleep-cycle-planner') }}" data-reveal data-reveal-delay="80"
-           class="md:col-span-5 card-lift bg-[#EEF2FA] border border-[#D5E0F2] rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
-            <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="font-mono text-xs font-bold text-[#28406E]">90-MIN ULTRADIAN CYCLES</span>
-                    <span class="text-sm font-bold text-[#28406E] group-hover:translate-x-1 transition-transform">&rarr;</span>
+                @if(! empty($ingredient->primary_benefits))
+                    <p class="mt-3 text-sm text-[#3F5A58] leading-relaxed line-clamp-2 flex-1">{{ $ingredient->primary_benefits[0] }}</p>
+                @endif
+                <div class="mt-5">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                        <span class="text-[#2A4446]">{{ $gradeTone['label'] }}</span>
+                        <span class="text-[#5B7472]">{{ number_format($ingredient->human_studies_count) }} human studies</span>
+                    </div>
+                    <div class="mt-2 h-1.5 rounded-full bg-[#EAF1F0] overflow-hidden"><div class="h-full rounded-full {{ $gradeTone['bar'] }}"></div></div>
                 </div>
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#182742]">
-                    Circadian Sleep &amp; Caffeine Cutoff Planner
-                </h3>
-                <p class="text-xs sm:text-sm text-[#42526E] mt-2 leading-relaxed">
-                    Align bedtime with 5 or 6 complete sleep cycles and find your adenosine-safe final coffee cutoff.
-                </p>
-            </div>
-            <div class="mt-5 pt-3 border-t border-[#D5E0F2] flex items-center justify-between font-mono text-xs text-[#182742]">
-                <span>Wake 06:30 &rarr; Bed 22:45</span>
-                <span class="font-bold text-[#28406E]">Cutoff 13:45</span>
-            </div>
-        </a>
-
-        {{-- Cell 3: Sunlit Amber Hydration & Sweat Calculator --}}
-        <a href="{{ route('tools.show', 'hydration-electrolyte-calculator') }}" data-reveal data-reveal-delay="140"
-           class="md:col-span-3 card-lift bg-[#FEF6E6] border border-[#F3DFB6] rounded-3xl p-6 flex flex-col justify-between group">
-            <div>
-                <span class="font-mono text-[11px] font-bold text-[#9A5B0A]">SWEAT SODIUM MODEL</span>
-                <h3 class="font-serif text-xl font-semibold text-[#18221F] mt-1.5">
-                    Hydration &amp; Electrolytes
-                </h3>
-                <p class="text-xs text-[#6B5635] mt-2 leading-relaxed">
-                    Water, sodium, potassium &amp; magnesium scaled to Zone-2 heat and sauna sweat rates.
-                </p>
-            </div>
-            <span class="mt-4 text-xs font-bold text-[#9A5B0A] group-hover:translate-x-1 transition-transform inline-block">Calculate Needs &rarr;</span>
-        </a>
-
-        {{-- Cell 4: Ruby Cardiometabolic WHtR Analyzer --}}
-        <a href="{{ route('tools.show', 'cardiometabolic-ratio-calculator') }}" data-reveal data-reveal-delay="200"
-           class="md:col-span-2 card-lift bg-[#FCEEF1] border border-[#F2CFD7] rounded-3xl p-6 flex flex-col justify-between group">
-            <div>
-                <span class="font-mono text-[11px] font-bold text-[#A32940]">&lt; 0.50 TARGET</span>
-                <h3 class="font-serif text-lg font-semibold text-[#18221F] mt-1.5 leading-snug">
-                    Waist-to-Height &amp; BMI Analyzer
-                </h3>
-            </div>
-            <span class="mt-4 text-xs font-bold text-[#A32940] group-hover:translate-x-1 transition-transform inline-block">Check Ratio &rarr;</span>
-        </a>
-    </div>
-</section>
-
-{{-- ===================================================================== --}}
-{{-- SECTION 7: CLINICAL INGREDIENT MATRIX + LATEST ARCHIVE + DIGEST       --}}
-{{-- ===================================================================== --}}
-@if($featuredIngredients->count() > 0)
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7" data-reveal>
-        <div>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#18221F] tracking-tight leading-[1.14]">
-                Clinical Ingredient &amp; Dosage Matrix
-            </h2>
-            <p class="text-sm text-[#5C6F66] mt-1">Evidence-graded compounds benchmarked by replicated human randomized trials.</p>
-        </div>
-        <a href="{{ route('ingredients.index') }}" class="text-xs sm:text-sm font-bold text-[#0F6A7B] hover:underline">
-            Explore Full Matrix &rarr;
-        </a>
-    </div>
-
-    <div data-reveal class="bg-white rounded-3xl border border-[#E6E4DD] shadow-botanical overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr class="bg-[#FBF6EE] border-b border-[#ECE0CC] text-[11px] font-mono uppercase text-[#18221F]">
-                        <th class="py-4 px-6 font-semibold">Compound &amp; Studied Form</th>
-                        <th class="py-4 px-4 font-semibold">Class</th>
-                        <th class="py-4 px-4 font-semibold">Evidence</th>
-                        <th class="py-4 px-4 font-semibold">Human Trials</th>
-                        <th class="py-4 px-4 font-semibold">Clinical Daily Dosage</th>
-                        <th class="py-4 px-6 text-right font-semibold">Monograph</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-[#F2EFE9] text-sm">
-                    @foreach($featuredIngredients as $ingredient)
-                        <tr class="hover:bg-[#F9F8F5] transition-colors">
-                            <td class="py-4 px-6">
-                                <a href="{{ route('ingredients.show', $ingredient->slug) }}" class="font-bold text-[#18221F] hover:text-[#C85A32] block">
-                                    {{ $ingredient->name }}
-                                </a>
-                                @if($ingredient->scientific_name)
-                                    <span class="text-xs text-[#5C6F66]">{{ $ingredient->scientific_name }}</span>
-                                @endif
-                            </td>
-                            <td class="py-4 px-4 text-xs font-medium text-[#5C6F66] whitespace-nowrap">{{ $ingredient->category }}</td>
-                            <td class="py-4 px-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold {{ $ingredient->evidence_grade === 'A' ? 'bg-[#182742] text-white' : 'bg-[#FEF6E6] text-[#9A5B0A]' }}">
-                                    Grade {{ $ingredient->evidence_grade }}
-                                </span>
-                            </td>
-                            <td class="py-4 px-4 font-mono text-xs font-bold text-[#C85A32] whitespace-nowrap">
-                                {{ number_format($ingredient->human_studies_count) }} RCTs
-                            </td>
-                            <td class="py-4 px-4 font-mono text-xs text-[#24302C]">{{ $ingredient->clinical_dosage }}</td>
-                            <td class="py-4 px-6 text-right whitespace-nowrap">
-                                <a href="{{ route('ingredients.show', $ingredient->slug) }}" class="text-xs font-bold text-[#0F6A7B] hover:text-[#C85A32]">
-                                    Examine &rarr;
-                                </a>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
+                <div class="mt-4 pt-4 border-t border-[#EAF1F0] text-xs text-[#5B7472]">
+                    <span class="font-semibold text-[#2A4446]">Typical dose:</span> {{ $ingredient->clinical_dosage }}
+                </div>
+            </a>
+        @endforeach
     </div>
 </section>
 @endif
 
-{{-- Latest Multi-Category Articles Grid + Newsletter Banner --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-    <div class="mb-8" data-reveal>
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#18221F] tracking-tight leading-[1.14]">
-                Latest Protocols, Reviews &amp; Investigations
-            </h2>
-            <a href="{{ route('posts.index') }}" class="text-xs sm:text-sm font-bold text-[#C85A32] hover:underline">
-                Browse All 20+ Articles &rarr;
-            </a>
+{{-- ===================================================================== --}}
+{{-- LATEST ARTICLES                                                       --}}
+{{-- ===================================================================== --}}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10" data-reveal>
+        <div>
+            <span class="text-sm font-bold text-[#0F8B7D]">Fresh from our health library</span>
+            <h2 class="mt-2 font-serif text-3xl sm:text-[2.6rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.1]">Latest articles</h2>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2 mt-5">
-            <a href="{{ route('posts.index') }}"
-               class="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#18221F] text-white">
-                All Health Topics ({{ $categories->sum('posts_count') }})
-            </a>
+        <div class="flex flex-wrap gap-2">
+            <a href="{{ route('posts.index') }}" class="px-4 py-2 rounded-full bg-[#0C2B2E] text-white text-sm font-semibold">All</a>
             @foreach($categories as $category)
-                <a href="{{ route('categories.show', $category->slug) }}"
-                   class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition hover:scale-[1.02] {{ $category->theme['pill'] }}">
-                    {{ $category->name }} ({{ $category->posts_count }})
-                </a>
+                <a href="{{ route('categories.show', $category->slug) }}" class="px-4 py-2 rounded-full border text-sm font-semibold hover:shadow-sm transition {{ $category->theme['pill'] }}">{{ $category->name }}</a>
             @endforeach
         </div>
     </div>
@@ -656,73 +523,18 @@
             @include('posts._card', ['post' => $post])
         @endforeach
     </div>
+
+    <div class="mt-12 text-center">
+        <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0F8B7D] hover:bg-[#0A6E63] text-white text-sm font-bold transition shadow-sm">
+            Explore the full health library <span aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
 </section>
+
+@endsection
 
 @push('scripts')
 <script>
-// 1. 5-Slide Hero Editorial Slideshow Engine
-let currentHeroSlide = 0;
-let heroSlidePaused = false;
-let heroProgressPct = 0;
-const HERO_INTERVAL_MS = 6000;
-const HERO_TICK_MS = 60;
-
-function goToHeroSlide(index) {
-    const slides = document.querySelectorAll('[data-hero-slide]');
-    const tabs = document.querySelectorAll('[data-hero-tab]');
-    if (!slides.length) return;
-
-    currentHeroSlide = ((index % slides.length) + slides.length) % slides.length;
-    heroProgressPct = 0;
-
-    slides.forEach((slide, idx) => {
-        if (idx === currentHeroSlide) {
-            slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
-            slide.classList.add('hero-slide-active', 'opacity-100', 'z-10');
-        } else {
-            slide.classList.remove('hero-slide-active', 'opacity-100', 'z-10');
-            slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
-        }
-    });
-
-    tabs.forEach((tab, idx) => {
-        const label = tab.querySelector('span:first-child');
-        if (idx === currentHeroSlide) {
-            tab.className = 'hero-tab text-left p-3 rounded-2xl border transition cursor-pointer bg-white border-[#C85A32] shadow-botanical';
-            if (label) label.className = 'font-mono text-[10px] font-bold uppercase block text-[#C85A32]';
-        } else {
-            tab.className = 'hero-tab text-left p-3 rounded-2xl border transition cursor-pointer bg-white/60 border-[#E6E4DD] hover:bg-white';
-            if (label) label.className = 'font-mono text-[10px] font-bold uppercase block text-[#5C6F66]';
-        }
-    });
-
-    const bar = document.getElementById('heroSlideProgress');
-    if (bar) bar.style.width = '0%';
-}
-
-function stepHeroSlide(delta) {
-    goToHeroSlide(currentHeroSlide + delta);
-}
-
-function pauseHeroSlider(state) {
-    heroSlidePaused = state;
-}
-
-setInterval(() => {
-    if (heroSlidePaused) return;
-    const slides = document.querySelectorAll('[data-hero-slide]');
-    if (slides.length <= 1) return;
-
-    heroProgressPct += (HERO_TICK_MS / HERO_INTERVAL_MS) * 100;
-    const bar = document.getElementById('heroSlideProgress');
-    if (bar) bar.style.width = Math.min(100, heroProgressPct) + '%';
-
-    if (heroProgressPct >= 100) {
-        stepHeroSlide(1);
-    }
-}, HERO_TICK_MS);
-
-// 2. Quick Daily Protein & Hydration Estimator
 let heroCalcUnit = 'lbs';
 
 function setHeroCalcUnit(unit) {
@@ -731,19 +543,21 @@ function setHeroCalcUnit(unit) {
     const lbsBtn = document.getElementById('heroUnitLbs');
     const kgBtn = document.getElementById('heroUnitKg');
     const currentVal = parseFloat(slider.value);
+    const activeClass = 'px-3 py-1 rounded-full bg-white text-[#0C2B2E] cursor-pointer';
+    const idleClass = 'px-3 py-1 rounded-full text-white/80 cursor-pointer';
 
     if (unit === 'kg') {
         slider.min = 43;
         slider.max = 130;
         slider.value = Math.round(currentVal * 0.453592);
-        kgBtn.className = 'px-2.5 py-0.5 rounded-full bg-[#C85A32] text-white font-semibold cursor-pointer';
-        lbsBtn.className = 'px-2.5 py-0.5 rounded-full text-[#5C6F66] cursor-pointer';
+        kgBtn.className = activeClass;
+        lbsBtn.className = idleClass;
     } else {
         slider.min = 95;
         slider.max = 280;
         slider.value = Math.round(currentVal / 0.453592);
-        lbsBtn.className = 'px-2.5 py-0.5 rounded-full bg-[#C85A32] text-white font-semibold cursor-pointer';
-        kgBtn.className = 'px-2.5 py-0.5 rounded-full text-[#5C6F66] cursor-pointer';
+        lbsBtn.className = activeClass;
+        kgBtn.className = idleClass;
     }
     heroCalcUnit = unit;
     updateHeroQuickCalc();
@@ -756,36 +570,13 @@ function updateHeroQuickCalc() {
     const weightKg = heroCalcUnit === 'lbs' ? weightVal * 0.453592 : weightVal;
 
     document.getElementById('heroWeightDisplay').textContent = Math.round(weightVal) + ' ' + heroCalcUnit;
-    const lowProtein = Math.round(weightKg * 1.6);
-    const highProtein = Math.round(weightKg * 2.0);
-    const litersWater = (weightKg * 0.035).toFixed(1);
-
-    document.getElementById('heroProteinResult').textContent = lowProtein + '–' + highProtein + ' g/day';
-    document.getElementById('heroWaterResult').textContent = litersWater + ' L / day';
+    document.getElementById('heroProteinResult').textContent = Math.round(weightKg * 1.6) + '–' + Math.round(weightKg * 2.0) + ' g/day';
+    document.getElementById('heroWaterResult').textContent = (weightKg * 0.035).toFixed(1) + ' L / day';
 }
 
-// 3. Swipable Lab-Verified Deals Carousel & Filter
 function scrollDealsTrack(direction) {
     const track = document.getElementById('homeDealsTrack');
-    if (!track) return;
-    track.scrollBy({ left: direction * 400, behavior: 'smooth' });
-}
-
-function filterHomeDeals(category, btn) {
-    document.querySelectorAll('.home-deal-tab').forEach(function (tab) {
-        tab.className = 'home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-medium bg-white text-[#24302C] border border-[#E4D5BE] hover:border-[#C85A32] cursor-pointer';
-    });
-    btn.className = 'home-deal-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#C85A32] text-white cursor-pointer';
-
-    document.querySelectorAll('#homeDealsTrack [data-deal-slide]').forEach(function (slide) {
-        const cardCat = slide.getAttribute('data-deal-slide');
-        if (category === 'all' || cardCat === category) {
-            slide.classList.remove('hidden');
-        } else {
-            slide.classList.add('hidden');
-        }
-    });
+    if (track) track.scrollBy({ left: direction * 400, behavior: 'smooth' });
 }
 </script>
 @endpush
-@endsection

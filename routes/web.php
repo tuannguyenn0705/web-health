@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - Vitalis Journal
+| Web Routes - Halewell Health
 |--------------------------------------------------------------------------
 */
 
@@ -64,7 +64,7 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Vitalis Editorial & Commerce Admin Console
+// Halewell Editorial & Commerce Admin Console
 Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function (): void {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 

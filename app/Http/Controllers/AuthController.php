@@ -70,7 +70,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'You have signed out of the Vitalis Editorial Console.');
+        return redirect()->route('login')->with('success', 'You have signed out of the Halewell Editorial Console.');
     }
 
     protected function throttleKey(Request $request): string
