@@ -84,9 +84,9 @@
     }
 
     .table-grid-cell.active {
-        background-color: #ffedd5;
-        border-color: #ea580c;
-        box-shadow: 0 0 0 1px #ea580c;
+        background-color: #DDF2EE;
+        border-color: #0F8B7D;
+        box-shadow: 0 0 0 1px #0F8B7D;
     }
 
     /* Khối tùy chỉnh số dòng & cột không giới hạn */
@@ -142,7 +142,7 @@
         transition: all 0.15s ease;
     }
     .table-custom-field input:focus {
-        border-color: #ea580c;
+        border-color: #0F8B7D;
         box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.18);
     }
     .table-custom-times {
@@ -153,7 +153,7 @@
     }
     .table-custom-submit-btn {
         padding: 6px 10px;
-        background-color: #ea580c;
+        background-color: #0F8B7D;
         color: #ffffff;
         border: none;
         border-radius: 7px;
@@ -169,7 +169,7 @@
         justify-content: center;
     }
     .table-custom-submit-btn:hover {
-        background-color: #c2410c;
+        background-color: #0A6E63;
     }
 
     /* Thanh công cụ chỉnh sửa bảng thông minh (hiện khi đặt con trỏ trong bảng) */
@@ -212,14 +212,14 @@
     }
 
     .table-context-btn.primary {
-        color: #c2410c;
-        border-color: #fed7aa;
-        background-color: #fff7ed;
+        color: #0A6E63;
+        border-color: #BFE6DE;
+        background-color: #F0FAF8;
     }
 
     .table-context-btn.primary:hover {
-        background-color: #ffedd5;
-        border-color: #fb923c;
+        background-color: #DDF2EE;
+        border-color: #3DB5A3;
     }
 
     .table-context-btn.danger {

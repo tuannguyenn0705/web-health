@@ -13,23 +13,23 @@ use Illuminate\Support\Str;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed 20 institutional-grade clinical health news, product reviews, and longevity protocols for Vitalis Journal.
+     * Seed 20 institutional-grade clinical health news, product reviews, and longevity protocols for Halewell Health.
      */
     public function run(): void
     {
         $editor = User::firstOrCreate(
-            ['email' => 'editorial@vitalisjournal.org'],
+            ['email' => 'editorial@halewell.net'],
             [
                 'name' => 'Hannah Caldwell, MS',
-                'password' => bcrypt('Vitalis2026!'),
+                'password' => bcrypt('Halewell2026!'),
                 'email_verified_at' => now(),
             ]
         );
 
         User::firstOrCreate(
-            ['email' => 'admin@vitalisjournal.org'],
+            ['email' => 'admin@halewell.net'],
             [
-                'name' => 'Vitalis Managing Editor',
+                'name' => 'Halewell Managing Editor',
                 'password' => bcrypt('password'),
                 'email_verified_at' => now(),
             ]
@@ -303,7 +303,7 @@ class DatabaseSeeder extends Seeder
                     <h2>Laboratory Quality Benchmarks We Require</h2>
                     <table>
                         <thead>
-                            <tr><th>Quality Metric</th><th>GOED / IFOS Strict Limit</th><th>Vitalis Tier-1 Benchmark</th></tr>
+                            <tr><th>Quality Metric</th><th>GOED / IFOS Strict Limit</th><th>Halewell Tier-1 Benchmark</th></tr>
                         </thead>
                         <tbody>
                             <tr><td><strong>Peroxide Value (PV)</strong></td><td>&le; 5 mEq/kg</td><td>&lt; 3.0 mEq/kg</td></tr>
@@ -816,9 +816,9 @@ class DatabaseSeeder extends Seeder
             HumeHealthReviewSeeder::class,
         ]);
 
-        Setting::set('site_name', 'Vitalis Journal');
+        Setting::set('site_name', 'Halewell Health');
         Setting::set('site_description', 'Evidence-Based Health, Longevity & Lab-Verified Wellness');
         Setting::set('posts_per_page', '15');
-        Setting::set('contact_email', 'editorial@vitalisjournal.org');
+        Setting::set('contact_email', 'editorial@halewell.net');
     }
 }

@@ -8,13 +8,13 @@
 
     {{-- Header --}}
     <div class="max-w-3xl mb-10">
-        <span class="inline-block px-3 py-1 rounded-full bg-[#EEF4F0] text-[#1B6B50] font-mono text-xs font-semibold mb-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EDF7F4] text-[#0A6E63] font-mono text-xs font-semibold mb-3">
             Interactive Protocol &amp; Safety Engine
         </span>
-        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.7rem] font-semibold text-[#0E2A1F] tracking-tight leading-[1.12]">
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.7rem] font-semibold text-[#0C2B2E] tracking-tight leading-[1.12]">
             Daily Wellness Routine &amp; Stack Builder
         </h1>
-        <p class="text-[#5C6F66] text-sm sm:text-base mt-2.5 leading-relaxed">
+        <p class="text-[#5B7472] text-sm sm:text-base mt-2.5 leading-relaxed">
             Configure up to two primary wellness goals alongside your dietary preferences and medication sensitivities. Our engine builds a circadian Morning-to-Evening timeline, merges duplicate compounds, and flags potential nutrient-medication interactions.
         </p>
     </div>
@@ -25,13 +25,13 @@
         <div class="lg:col-span-5 space-y-6">
 
             {{-- Step 1: Select up to 2 Wellness Goals --}}
-            <section class="bg-white rounded-3xl border border-[#DFEAE2] p-6 shadow-botanical">
+            <section class="bg-white rounded-3xl border border-[#DCE8E6] p-6 shadow-botanical">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <span class="font-mono text-xs font-semibold text-[#1B6B50] block">STEP 01</span>
-                        <h2 class="font-serif text-xl font-semibold text-[#0E2A1F]">Select Primary Goals (Max 2)</h2>
+                        <span class="font-mono text-xs font-semibold text-[#0A6E63] block">STEP 01</span>
+                        <h2 class="font-serif text-xl font-semibold text-[#0C2B2E]">Select Primary Goals (Max 2)</h2>
                     </div>
-                    <span id="goalCountBadge" class="font-mono text-xs bg-[#EEF4F0] text-[#0E2A1F] px-2.5 py-1 rounded-full font-semibold">2 / 2 selected</span>
+                    <span id="goalCountBadge" class="font-mono text-xs bg-[#EDF7F4] text-[#0C2B2E] px-2.5 py-1 rounded-full font-semibold">2 / 2 selected</span>
                 </div>
 
                 <div class="space-y-2.5" id="routineGoalsList">
@@ -46,16 +46,16 @@
                     @endphp
 
                     @foreach($goalOptions as $g)
-                        <label class="goal-card flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition select-none {{ $g['checked'] ? 'border-[#0E2A1F] bg-[#EEF4F0]/70' : 'border-[#DFEAE2] bg-[#F7F9F7] hover:bg-white' }}">
+                        <label class="goal-card flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition select-none {{ $g['checked'] ? 'border-[#0C2B2E] bg-[#EDF7F4]/70' : 'border-[#DCE8E6] bg-[#F6FAF9] hover:bg-white' }}">
                             <input type="checkbox"
                                    name="routine_goal"
                                    value="{{ $g['id'] }}"
                                    {{ $g['checked'] ? 'checked' : '' }}
                                    onchange="handleGoalToggle(this)"
-                                   class="mt-1 h-4 w-4 text-[#0E2A1F] focus:ring-[#1B6B50] border-[#5C6F66] rounded">
+                                   class="mt-1 h-4 w-4 text-[#0C2B2E] focus:ring-[#0A6E63] border-[#5B7472] rounded">
                             <div>
-                                <span class="text-sm font-bold text-[#0E2A1F] block">{{ $g['title'] }}</span>
-                                <span class="text-xs text-[#5C6F66]">{{ $g['desc'] }}</span>
+                                <span class="text-sm font-bold text-[#0C2B2E] block">{{ $g['title'] }}</span>
+                                <span class="text-xs text-[#5B7472]">{{ $g['desc'] }}</span>
                             </div>
                         </label>
                     @endforeach
@@ -63,48 +63,48 @@
             </section>
 
             {{-- Step 2: Dietary Preferences & Medication / Sensitivity Safety Flags --}}
-            <section class="bg-white rounded-3xl border border-[#DFEAE2] p-6 shadow-botanical space-y-5">
+            <section class="bg-white rounded-3xl border border-[#DCE8E6] p-6 shadow-botanical space-y-5">
                 <div>
-                    <span class="font-mono text-xs font-semibold text-[#1B6B50] block">STEP 02</span>
-                    <h2 class="font-serif text-xl font-semibold text-[#0E2A1F]">Preferences &amp; Safety Filters</h2>
+                    <span class="font-mono text-xs font-semibold text-[#0A6E63] block">STEP 02</span>
+                    <h2 class="font-serif text-xl font-semibold text-[#0C2B2E]">Preferences &amp; Safety Filters</h2>
                 </div>
 
                 <div>
-                    <label for="routineTier" class="block text-xs font-semibold text-[#0E2A1F] mb-1.5">Protocol Complexity</label>
-                    <select id="routineTier" onchange="renderRoutineProtocol()" class="w-full bg-[#F7F9F7] border border-[#DFEAE2] rounded-xl py-2.5 px-3 text-sm text-[#0E2A1F]">
+                    <label for="routineTier" class="block text-xs font-semibold text-[#0C2B2E] mb-1.5">Protocol Complexity</label>
+                    <select id="routineTier" onchange="renderRoutineProtocol()" class="w-full bg-[#F6FAF9] border border-[#DCE8E6] rounded-xl py-2.5 px-3 text-sm text-[#0C2B2E]">
                         <option value="comprehensive" selected>Comprehensive Evidence-Graded Stack</option>
                         <option value="essentials">Budget-Conscious Essentials Only</option>
                     </select>
                 </div>
 
-                <div class="space-y-2 pt-2 border-t border-[#EEF4F0]">
-                    <span class="text-xs font-semibold text-[#0E2A1F] block">Lifestyle &amp; Dietary Constraints</span>
-                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2D3B36] cursor-pointer">
-                        <input type="checkbox" id="prefCaffeineFree" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0E2A1F] rounded border-[#5C6F66]">
+                <div class="space-y-2 pt-2 border-t border-[#EDF7F4]">
+                    <span class="text-xs font-semibold text-[#0C2B2E] block">Lifestyle &amp; Dietary Constraints</span>
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A4446] cursor-pointer">
+                        <input type="checkbox" id="prefCaffeineFree" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0C2B2E] rounded border-[#5B7472]">
                         <span>Caffeine-Free Protocol</span>
                     </label>
-                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2D3B36] cursor-pointer">
-                        <input type="checkbox" id="prefVegan" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0E2A1F] rounded border-[#5C6F66]">
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A4446] cursor-pointer">
+                        <input type="checkbox" id="prefVegan" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0C2B2E] rounded border-[#5B7472]">
                         <span>100% Plant-Based / Vegan</span>
                     </label>
                 </div>
 
-                <div class="space-y-2 pt-3 border-t border-[#EEF4F0]">
-                    <span class="text-xs font-semibold text-[#C85A32] block">Medications &amp; Sensitivities (Safety Check)</span>
-                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2D3B36] cursor-pointer">
-                        <input type="checkbox" id="flagBloodThinners" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#C85A32] rounded border-[#5C6F66]">
+                <div class="space-y-2 pt-3 border-t border-[#EDF7F4]">
+                    <span class="text-xs font-semibold text-[#0F8B7D] block">Medications &amp; Sensitivities (Safety Check)</span>
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A4446] cursor-pointer">
+                        <input type="checkbox" id="flagBloodThinners" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0F8B7D] rounded border-[#5B7472]">
                         <span>Taking Blood Thinners / Anticoagulants (e.g., Warfarin)</span>
                     </label>
-                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2D3B36] cursor-pointer">
-                        <input type="checkbox" id="flagPregnancy" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#C85A32] rounded border-[#5C6F66]">
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A4446] cursor-pointer">
+                        <input type="checkbox" id="flagPregnancy" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0F8B7D] rounded border-[#5B7472]">
                         <span>Pregnancy or Breastfeeding</span>
                     </label>
-                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2D3B36] cursor-pointer">
-                        <input type="checkbox" id="flagSensitiveStomach" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#C85A32] rounded border-[#5C6F66]">
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A4446] cursor-pointer">
+                        <input type="checkbox" id="flagSensitiveStomach" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0F8B7D] rounded border-[#5B7472]">
                         <span>Sensitive Stomach / GI Tract</span>
                     </label>
-                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2D3B36] cursor-pointer">
-                        <input type="checkbox" id="flagThyroidAntibiotics" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#C85A32] rounded border-[#5C6F66]">
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#2A4446] cursor-pointer">
+                        <input type="checkbox" id="flagThyroidAntibiotics" onchange="renderRoutineProtocol()" class="h-4 w-4 text-[#0F8B7D] rounded border-[#5B7472]">
                         <span>Oral Thyroid Hormone or Antibiotic Regimen</span>
                     </label>
                 </div>
@@ -115,14 +115,14 @@
         <div class="lg:col-span-7 space-y-6" id="routineOutputContainer">
 
             {{-- Action Header --}}
-            <div class="bg-[#0E2A1F] text-white rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-[#0C2B2E] text-white rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <span class="font-mono text-xs text-[#EEF4F0]/80 block">STEP 03 &bull; PERSONALIZED PROTOCOL</span>
+                    <span class="font-mono text-xs text-[#EDF7F4]/80 block">STEP 03 &bull; PERSONALIZED PROTOCOL</span>
                     <h2 class="font-serif text-2xl font-semibold text-white mt-0.5">Your Circadian Daily Timeline</h2>
                 </div>
                 <div class="flex items-center gap-2.5 shrink-0">
                     <button type="button" onclick="copyRoutineSummary(this)"
-                            class="px-4 py-2 rounded-full bg-white text-[#0E2A1F] hover:bg-[#EEF4F0] text-xs font-semibold transition cursor-pointer">
+                            class="px-4 py-2 rounded-full bg-white text-[#0C2B2E] hover:bg-[#EDF7F4] text-xs font-semibold transition cursor-pointer">
                         Copy My Protocol
                     </button>
                     <button type="button" onclick="window.print()"
@@ -137,53 +137,53 @@
 
             {{-- Morning / Midday / Evening Timeline Cards --}}
             <div class="space-y-5">
-                <section class="bg-white rounded-3xl border border-[#DFEAE2] p-6 sm:p-7 shadow-botanical">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#EEF4F0]">
+                <section class="bg-white rounded-3xl border border-[#DCE8E6] p-6 sm:p-7 shadow-botanical">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#EDF7F4]">
                         <div>
-                            <span class="font-mono text-xs font-semibold text-[#1B6B50]">07:00 – 09:00 AM</span>
-                            <h3 class="font-serif text-xl font-semibold text-[#0E2A1F]">Morning Circadian Anchor</h3>
+                            <span class="font-mono text-xs font-semibold text-[#0A6E63]">07:00 – 09:00 AM</span>
+                            <h3 class="font-serif text-xl font-semibold text-[#0C2B2E]">Morning Circadian Anchor</h3>
                         </div>
-                        <span class="text-xs text-[#5C6F66]">Cortisol Awakening &amp; Hydration</span>
+                        <span class="text-xs text-[#5B7472]">Cortisol Awakening &amp; Hydration</span>
                     </div>
                     <div id="routineMorningList" class="space-y-3"></div>
                 </section>
 
-                <section class="bg-white rounded-3xl border border-[#DFEAE2] p-6 sm:p-7 shadow-botanical">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#EEF4F0]">
+                <section class="bg-white rounded-3xl border border-[#DCE8E6] p-6 sm:p-7 shadow-botanical">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#EDF7F4]">
                         <div>
-                            <span class="font-mono text-xs font-semibold text-[#1B6B50]">12:30 – 03:00 PM</span>
-                            <h3 class="font-serif text-xl font-semibold text-[#0E2A1F]">Midday Metabolic &amp; Lipid Window</h3>
+                            <span class="font-mono text-xs font-semibold text-[#0A6E63]">12:30 – 03:00 PM</span>
+                            <h3 class="font-serif text-xl font-semibold text-[#0C2B2E]">Midday Metabolic &amp; Lipid Window</h3>
                         </div>
-                        <span class="text-xs text-[#5C6F66]">Fat-Soluble Absorption &amp; Movement</span>
+                        <span class="text-xs text-[#5B7472]">Fat-Soluble Absorption &amp; Movement</span>
                     </div>
                     <div id="routineMiddayList" class="space-y-3"></div>
                 </section>
 
-                <section class="bg-white rounded-3xl border border-[#DFEAE2] p-6 sm:p-7 shadow-botanical">
-                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#EEF4F0]">
+                <section class="bg-white rounded-3xl border border-[#DCE8E6] p-6 sm:p-7 shadow-botanical">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#EDF7F4]">
                         <div>
-                            <span class="font-mono text-xs font-semibold text-[#1B6B50]">08:30 – 10:30 PM</span>
-                            <h3 class="font-serif text-xl font-semibold text-[#0E2A1F]">Evening Parasympathetic Wind-Down</h3>
+                            <span class="font-mono text-xs font-semibold text-[#0A6E63]">08:30 – 10:30 PM</span>
+                            <h3 class="font-serif text-xl font-semibold text-[#0C2B2E]">Evening Parasympathetic Wind-Down</h3>
                         </div>
-                        <span class="text-xs text-[#5C6F66]">Slow-Wave Architecture &amp; Recovery</span>
+                        <span class="text-xs text-[#5B7472]">Slow-Wave Architecture &amp; Recovery</span>
                     </div>
                     <div id="routineEveningList" class="space-y-3"></div>
                 </section>
             </div>
 
             {{-- Matched Third-Party Tested Formulations --}}
-            <section class="bg-[#EEF4F0] rounded-3xl border border-[#DFEAE2] p-6 sm:p-7">
+            <section class="bg-[#EDF7F4] rounded-3xl border border-[#DCE8E6] p-6 sm:p-7">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="font-serif text-xl font-semibold text-[#0E2A1F]">Matched COA-Verified Formulations</h3>
-                        <p class="text-xs text-[#5C6F66]">Optional third-party lab-tested picks matching the studied compounds in your protocol</p>
+                        <h3 class="font-serif text-xl font-semibold text-[#0C2B2E]">Matched COA-Verified Formulations</h3>
+                        <p class="text-xs text-[#5B7472]">Optional third-party lab-tested picks matching the studied compounds in your protocol</p>
                     </div>
-                    <a href="{{ route('deals.index') }}" class="text-xs font-semibold text-[#1B6B50] hover:underline">Full Directory &rarr;</a>
+                    <a href="{{ route('deals.index') }}" class="text-xs font-semibold text-[#0A6E63] hover:underline">Full Directory &rarr;</a>
                 </div>
                 <div id="routineMatchedDeals" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
             </section>
 
-            <p class="text-xs text-[#5C6F66] leading-relaxed">
+            <p class="text-xs text-[#5B7472] leading-relaxed">
                 <strong>Medical &amp; FDA Disclaimer:</strong> This routine builder generates generalized educational schedules and does not prescribe or diagnose. Always review any supplement stack with your physician or clinical pharmacist before starting.
             </p>
         </div>
@@ -192,7 +192,7 @@
 
 @push('scripts')
 <script>
-const VITALIS_DEALS = @json($deals);
+const HALEWELL_DEALS = @json($deals);
 
 const PROTOCOL_LIBRARY = {
     sleep: {
@@ -275,7 +275,7 @@ function handleGoalToggle(checkbox) {
     document.querySelectorAll('#routineGoalsList .goal-card').forEach(function (card) {
         const input = card.querySelector('input');
         card.className = 'goal-card flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition select-none ' +
-            (input.checked ? 'border-[#0E2A1F] bg-[#EEF4F0]/70' : 'border-[#DFEAE2] bg-[#F7F9F7] hover:bg-white');
+            (input.checked ? 'border-[#0C2B2E] bg-[#EDF7F4]/70' : 'border-[#DCE8E6] bg-[#F6FAF9] hover:bg-white');
     });
 
     document.getElementById('goalCountBadge').textContent = checked.length + ' / 2 selected';
@@ -284,27 +284,27 @@ function handleGoalToggle(checkbox) {
 
 function renderTimelineBucket(items) {
     if (!items.length) {
-        return '<p class="text-xs text-[#5C6F66]">Maintain calm hydration and whole-food nutrition during this window.</p>';
+        return '<p class="text-xs text-[#5B7472]">Maintain calm hydration and whole-food nutrition during this window.</p>';
     }
     return items.map(function (item) {
         if (item.kind === 'habit') {
-            return `<div class="p-4 rounded-2xl bg-[#F7F9F7] border border-[#EEF4F0]">
+            return `<div class="p-4 rounded-2xl bg-[#F6FAF9] border border-[#EDF7F4]">
                 <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="text-sm font-bold text-[#0E2A1F]">${item.title}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-semibold bg-[#EEF4F0] text-[#1B6B50]">Zero-Cost Habit</span>
+                    <span class="text-sm font-bold text-[#0C2B2E]">${item.title}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-mono font-semibold bg-[#EDF7F4] text-[#0A6E63]">Zero-Cost Habit</span>
                 </div>
-                <p class="text-xs text-[#5C6F66] leading-relaxed">${item.detail}</p>
+                <p class="text-xs text-[#5B7472] leading-relaxed">${item.detail}</p>
             </div>`;
         }
-        return `<div class="p-4 rounded-2xl bg-white border border-[#DFEAE2]">
+        return `<div class="p-4 rounded-2xl bg-white border border-[#DCE8E6]">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                <a href="/ingredients/${item.slug}" class="text-sm font-bold text-[#0E2A1F] hover:text-[#1B6B50] underline decoration-[#DFEAE2]">${item.displayName || item.name}</a>
+                <a href="/ingredients/${item.slug}" class="text-sm font-bold text-[#0C2B2E] hover:text-[#0A6E63] underline decoration-[#DCE8E6]">${item.displayName || item.name}</a>
                 <div class="flex items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded text-[10.5px] font-mono font-semibold bg-[#0E2A1F] text-white">${item.grade}</span>
-                    <span class="font-mono text-xs font-semibold text-[#1B6B50]">${item.dose}</span>
+                    <span class="px-2 py-0.5 rounded text-[10.5px] font-mono font-semibold bg-[#0C2B2E] text-white">${item.grade}</span>
+                    <span class="font-mono text-xs font-semibold text-[#0A6E63]">${item.dose}</span>
                 </div>
             </div>
-            <p class="text-xs text-[#5C6F66]">Timing: ${item.timing}</p>
+            <p class="text-xs text-[#5B7472]">Timing: ${item.timing}</p>
         </div>`;
     }).join('');
 }
@@ -395,11 +395,11 @@ function renderRoutineProtocol() {
 
     document.getElementById('routineSafetyAlerts').innerHTML = alerts.map(function (a) {
         const classes = a.tone === 'amber'
-            ? 'bg-[#FDF8F4] border-[#E7CFC0] border-l-4 border-l-[#C85A32]'
-            : 'bg-[#EEF4F0] border-[#DFEAE2] border-l-4 border-l-[#1B6B50]';
+            ? 'bg-[#F3FAF8] border-[#CBE4DF] border-l-4 border-l-[#0F8B7D]'
+            : 'bg-[#EDF7F4] border-[#DCE8E6] border-l-4 border-l-[#0A6E63]';
         return `<div class="rounded-2xl border p-4 sm:p-5 ${classes}">
-            <h4 class="text-xs sm:text-sm font-bold text-[#0E2A1F]">${a.title}</h4>
-            <p class="text-xs text-[#2D3B36] mt-1 leading-relaxed">${a.body}</p>
+            <h4 class="text-xs sm:text-sm font-bold text-[#0C2B2E]">${a.title}</h4>
+            <p class="text-xs text-[#2A4446] mt-1 leading-relaxed">${a.body}</p>
         </div>`;
     }).join('');
 
@@ -407,7 +407,7 @@ function renderRoutineProtocol() {
     document.getElementById('routineMiddayList').innerHTML = renderTimelineBucket(buckets.midday);
     document.getElementById('routineEveningList').innerHTML = renderTimelineBucket(buckets.evening);
 
-    const matched = VITALIS_DEALS.filter(function (d) {
+    const matched = HALEWELL_DEALS.filter(function (d) {
         if (vegan && d.title.toLowerCase().includes('fish oil')) return false;
         for (const kw of dealKeywords) {
             if ((d.title && d.title.toLowerCase().includes(kw.toLowerCase())) || (d.brand && d.brand.toLowerCase().includes(kw.toLowerCase()))) {
@@ -417,20 +417,20 @@ function renderRoutineProtocol() {
         return false;
     }).slice(0, 4);
 
-    const dealsToShow = matched.length ? matched : VITALIS_DEALS.slice(0, 2);
+    const dealsToShow = matched.length ? matched : HALEWELL_DEALS.slice(0, 2);
     document.getElementById('routineMatchedDeals').innerHTML = dealsToShow.map(function (d) {
-        return `<div class="bg-white rounded-2xl border border-[#DFEAE2] p-4 flex flex-col justify-between">
+        return `<div class="bg-white rounded-2xl border border-[#DCE8E6] p-4 flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="text-[11px] font-semibold text-[#1B6B50]">${d.brand || 'Verified Pick'}</span>
-                    ${d.purity_score ? `<span class="font-mono text-[10.5px] bg-[#EEF4F0] text-[#0E2A1F] px-2 py-0.5 rounded font-semibold">Purity ${d.purity_score}/10</span>` : ''}
+                    <span class="text-[11px] font-semibold text-[#0A6E63]">${d.brand || 'Verified Pick'}</span>
+                    ${d.purity_score ? `<span class="font-mono text-[10.5px] bg-[#EDF7F4] text-[#0C2B2E] px-2 py-0.5 rounded font-semibold">Purity ${d.purity_score}/10</span>` : ''}
                 </div>
-                <h4 class="text-xs sm:text-sm font-bold text-[#0E2A1F] leading-snug">${d.title}</h4>
-                <p class="font-mono text-[11px] text-[#5C6F66] mt-1">${d.price_per_serving || d.certification || ''}</p>
+                <h4 class="text-xs sm:text-sm font-bold text-[#0C2B2E] leading-snug">${d.title}</h4>
+                <p class="font-mono text-[11px] text-[#5B7472] mt-1">${d.price_per_serving || d.certification || ''}</p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-[#EEF4F0] flex items-center justify-between">
-                <a href="${d.go_url}" target="_blank" rel="noopener noreferrer nofollow" class="px-3 py-1.5 rounded-full bg-[#0E2A1F] hover:bg-[#1B6B50] text-white text-[11px] font-semibold transition">Claim Verified Offer</a>
-                ${d.coupon_code ? `<span class="font-mono text-[11px] font-semibold text-[#0E2A1F]">Code: ${d.coupon_code}</span>` : ''}
+            <div class="mt-3 pt-2.5 border-t border-[#EDF7F4] flex items-center justify-between">
+                <a href="${d.go_url}" target="_blank" rel="noopener noreferrer nofollow" class="px-3 py-1.5 rounded-full bg-[#0C2B2E] hover:bg-[#0A6E63] text-white text-[11px] font-semibold transition">Claim Verified Offer</a>
+                ${d.coupon_code ? `<span class="font-mono text-[11px] font-semibold text-[#0C2B2E]">Code: ${d.coupon_code}</span>` : ''}
             </div>
         </div>`;
     }).join('');
@@ -440,7 +440,7 @@ function copyRoutineSummary(btn) {
     const morning = Array.from(document.querySelectorAll('#routineMorningList .font-bold')).map(el => '- ' + el.textContent.trim()).join('\n');
     const midday = Array.from(document.querySelectorAll('#routineMiddayList .font-bold')).map(el => '- ' + el.textContent.trim()).join('\n');
     const evening = Array.from(document.querySelectorAll('#routineEveningList .font-bold')).map(el => '- ' + el.textContent.trim()).join('\n');
-    const text = `VITALIS JOURNAL — DAILY WELLNESS PROTOCOL\n\nMORNING:\n${morning}\n\nMIDDAY:\n${midday}\n\nEVENING:\n${evening}\n\nEducational protocol only; consult a physician prior to supplementation.`;
+    const text = `HALEWELL HEALTH — DAILY WELLNESS PROTOCOL\n\nMORNING:\n${morning}\n\nMIDDAY:\n${midday}\n\nEVENING:\n${evening}\n\nEducational protocol only; consult a physician prior to supplementation.`;
     navigator.clipboard.writeText(text);
     const orig = btn.textContent;
     btn.textContent = 'Protocol Copied';

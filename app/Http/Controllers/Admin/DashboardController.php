@@ -13,7 +13,7 @@ use Illuminate\View\View;
 class DashboardController extends Controller
 {
     /**
-     * Render the Vitalis Editorial & Commerce Console overview.
+     * Render the Halewell Editorial & Commerce Console overview.
      */
     public function index(): View
     {

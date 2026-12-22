@@ -22,8 +22,8 @@ class DealManagementTest extends TestCase
             'price_per_serving' => '$0.64 / serving',
             'certification_badge' => 'NSF Certified for Sport',
             'purity_score' => 9.9,
-            'affiliate_url' => 'https://www.thorne.com/?ref=vitalisjournal',
-            'coupon_code' => 'VITALIS20',
+            'affiliate_url' => 'https://www.thorne.com/?ref=halewell',
+            'coupon_code' => 'HALEWELL20',
             'badge_text' => '20% OFF',
             'sub_badge_text' => 'NSF SPORT VERIFIED',
             'button_text' => 'Claim Verified Offer',
@@ -42,9 +42,9 @@ class DealManagementTest extends TestCase
         $response->assertSee('NSF Certified for Sport');
         $response->assertSee('Purity 9.9/10');
         $response->assertSee('$0.64 / serving');
-        $response->assertSee('VITALIS20');
+        $response->assertSee('HALEWELL20');
         $response->assertSee('Claim Verified Offer');
-        $response->assertSee('https://www.thorne.com/?ref=vitalisjournal');
+        $response->assertSee('https://www.thorne.com/?ref=halewell');
         $response->assertDontSee('Hidden Expired Supplement Offer');
     }
 
@@ -63,8 +63,8 @@ class DealManagementTest extends TestCase
             'dosage_summary' => '5,000 mg Creapure • 90 Servings',
             'certification_badge' => 'NSF Certified for Sport',
             'purity_score' => '9.9',
-            'affiliate_url' => 'https://www.livemomentous.com/?ref=vitalisjournal',
-            'coupon_code' => 'VITALIS20',
+            'affiliate_url' => 'https://www.livemomentous.com/?ref=halewell',
+            'coupon_code' => 'HALEWELL20',
             'badge_text' => '20% OFF',
             'sub_badge_text' => 'LAB VERIFIED OFFER',
             'button_text' => 'Claim Verified Offer',
@@ -86,7 +86,7 @@ class DealManagementTest extends TestCase
             'product_category' => 'longevity',
             'title' => 'Momentous Creatine Monohydrate Travel Packs',
             'description' => 'Updated travel sachet bundle',
-            'affiliate_url' => 'https://www.livemomentous.com/travel?ref=vitalisjournal',
+            'affiliate_url' => 'https://www.livemomentous.com/travel?ref=halewell',
             'purity_score' => '9.8',
             'order' => 2,
             'is_active' => '1',
@@ -139,13 +139,13 @@ class DealManagementTest extends TestCase
     public function test_deal_click_tracking_increments_clicks_and_redirects(): void
     {
         $deal = Deal::factory()->create([
-            'affiliate_url' => 'https://seed.com/daily-synbiotic?ref=vitalisjournal',
+            'affiliate_url' => 'https://seed.com/daily-synbiotic?ref=halewell',
             'clicks_count' => 0,
         ]);
 
         $response = $this->get(route('deals.go', $deal));
 
-        $response->assertRedirect('https://seed.com/daily-synbiotic?ref=vitalisjournal');
+        $response->assertRedirect('https://seed.com/daily-synbiotic?ref=halewell');
         $this->assertDatabaseHas('deals', [
             'id' => $deal->id,
             'clicks_count' => 1,
@@ -178,12 +178,12 @@ class DealManagementTest extends TestCase
     public function test_visitor_can_subscribe_to_newsletter(): void
     {
         $response = $this->post(route('newsletter.subscribe'), [
-            'email' => 'clinician@vitalisjournal.org',
+            'email' => 'clinician@halewell.net',
         ]);
 
         $response->assertSessionHas('success');
         $this->assertDatabaseHas('subscribers', [
-            'email' => 'clinician@vitalisjournal.org',
+            'email' => 'clinician@halewell.net',
             'is_active' => true,
         ]);
     }

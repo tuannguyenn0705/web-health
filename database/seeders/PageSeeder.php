@@ -15,14 +15,14 @@ class PageSeeder extends Seeder
         $pages = [
             [
                 'slug' => 'about-us',
-                'title' => 'About Vitalis Journal & Our Editorial Independence',
-                'meta_title' => 'About Vitalis Journal - Evidence-Based Health & Editorial Standards',
-                'meta_description' => 'Learn how Vitalis Journal evaluates clinical human trials, audits third-party supplement Certificates of Analysis, and maintains strict editorial separation.',
+                'title' => 'About Halewell Health & Our Editorial Independence',
+                'meta_title' => 'About Halewell Health - Evidence-Based Health & Editorial Standards',
+                'meta_description' => 'Learn how Halewell Health evaluates clinical human trials, audits third-party supplement Certificates of Analysis, and maintains strict editorial separation.',
                 'is_active' => true,
                 'content' => '
-                    <p class="lead"><strong>Vitalis Journal</strong> is an independent clinical health, nutrition, and preventive longevity publication dedicated to translating peer-reviewed human research into clear, actionable daily protocols.</p>
-                    <h2>Why We Built Vitalis Journal</h2>
-                    <p>Modern wellness publishing suffers from two extremes: dense biomedical literature locked behind academic jargon, and unverified consumer marketing that exaggerates preliminary rodent or in-vitro findings. Vitalis Journal bridges that gap by grading every health claim against randomized controlled human trials (RCTs) and auditing every recommended wellness product against independent laboratory testing.</p>
+                    <p class="lead"><strong>Halewell Health</strong> is an independent clinical health, nutrition, and preventive longevity publication dedicated to translating peer-reviewed human research into clear, actionable daily protocols.</p>
+                    <h2>Why We Built Halewell Health</h2>
+                    <p>Modern wellness publishing suffers from two extremes: dense biomedical literature locked behind academic jargon, and unverified consumer marketing that exaggerates preliminary rodent or in-vitro findings. Halewell Health bridges that gap by grading every health claim against randomized controlled human trials (RCTs) and auditing every recommended wellness product against independent laboratory testing.</p>
                     <h2>Our Four Institutional Commitments</h2>
                     <ul>
                         <li><strong>Human-First Evidence Grading:</strong> Every clinical guide and ingredient profile carries an explicit Evidence Grade (Grade A, B, or C) based on sample size, replication, and effect magnitude in human trials.</li>
@@ -31,17 +31,17 @@ class PageSeeder extends Seeder
                         <li><strong>Strict Commercial Firewall:</strong> Affiliate partnerships never dictate our clinical conclusions, Purity Scores, or Evidence Grades. Our research desk evaluates formulations prior to any commercial review.</li>
                     </ul>
                     <h2>Corrections & Editorial Contact</h2>
-                    <p>Clinical science evolves continuously. When landmark meta-analyses or safety advisories are published, our editorial board updates affected protocols and logs the medical review date transparently. To report a citation update or reach our editors, write to <a href="mailto:editorial@vitalisjournal.org">editorial@vitalisjournal.org</a>.</p>
+                    <p>Clinical science evolves continuously. When landmark meta-analyses or safety advisories are published, our editorial board updates affected protocols and logs the medical review date transparently. To report a citation update or reach our editors, write to <a href="mailto:editorial@halewell.net">editorial@halewell.net</a>.</p>
                 ',
             ],
             [
                 'slug' => 'medical-review-board',
                 'title' => 'Medical Review Board & Clinical Testing Methodology',
-                'meta_title' => 'Medical Review Board & Lab Methodology - Vitalis Journal',
-                'meta_description' => 'Meet the physicians, clinical pharmacists, registered dietitians, and PhD researchers who audit Vitalis Journal articles, Evidence Grades, and Product Purity Scores.',
+                'meta_title' => 'Medical Review Board & Lab Methodology - Halewell Health',
+                'meta_description' => 'Meet the physicians, clinical pharmacists, registered dietitians, and PhD researchers who audit Halewell Health articles, Evidence Grades, and Product Purity Scores.',
                 'is_active' => true,
                 'content' => '
-                    <p class="lead">Every clinical guide, nutrient monograph, and lab-verified product evaluation on <strong>Vitalis Journal</strong> undergoes structured peer audit by our multidisciplinary Medical Review Board.</p>
+                    <p class="lead">Every clinical guide, nutrient monograph, and lab-verified product evaluation on <strong>Halewell Health</strong> undergoes structured peer audit by our multidisciplinary Medical Review Board.</p>
                     <h2>Clinical Advisory & Review Panel</h2>
                     <table>
                         <thead>
@@ -87,35 +87,35 @@ class PageSeeder extends Seeder
             [
                 'slug' => 'affiliate-disclosure',
                 'title' => 'FTC Affiliate & Commercial Transparency Disclosure',
-                'meta_title' => 'FTC Affiliate Disclosure - Vitalis Journal',
-                'meta_description' => 'Full commercial transparency disclosure explaining how Vitalis Journal earns reader-supported referral commissions in compliance with U.S. FTC guidelines.',
+                'meta_title' => 'FTC Affiliate Disclosure - Halewell Health',
+                'meta_description' => 'Full commercial transparency disclosure explaining how Halewell Health earns reader-supported referral commissions in compliance with U.S. FTC guidelines.',
                 'is_active' => true,
                 'content' => '
-                    <p class="lead">Reader trust is foundational to <strong>Vitalis Journal</strong>. In accordance with U.S. Federal Trade Commission (FTC) 16 CFR Part 255 guidelines on endorsements and commercial relationships, this page explains how partner links and promo codes operate across our platform.</p>
+                    <p class="lead">Reader trust is foundational to <strong>Halewell Health</strong>. In accordance with U.S. Federal Trade Commission (FTC) 16 CFR Part 255 guidelines on endorsements and commercial relationships, this page explains how partner links and promo codes operate across our platform.</p>
                     <h2>How Reader-Supported Referral Links Work</h2>
-                    <p>When you click a "Claim Verified Offer" link or apply a partner promo code featured in our Verified Deals directory, product reviews, or interactive tools, Vitalis Journal may earn a referral commission from the manufacturer or authorized retailer.</p>
+                    <p>When you click a "Claim Verified Offer" link or apply a partner promo code featured in our Verified Deals directory, product reviews, or interactive tools, Halewell Health may earn a referral commission from the manufacturer or authorized retailer.</p>
                     <ul>
                         <li><strong>Zero Additional Cost to Readers:</strong> Clicking a partner link never increases the retail price you pay. Where negotiated, our partner codes reduce your cost per serving or unlock multi-bottle savings.</li>
                         <li><strong>Uncompromised Clinical Verdicts:</strong> Brands cannot pay to alter an Evidence Grade, inflate a Purity Score, or bypass heavy-metal and clinical dosage scrutiny. We routinely advise behavioral, zero-cost interventions ahead of supplementation.</li>
                     </ul>
                     <h2>Why We Rely on Vetted Commerce Instead of Intrusive Ad Networks</h2>
-                    <p>Funding medical review stipends, maintaining free biomarker calculators, and auditing Certificates of Analysis requires sustained operational capital. Direct reader-supported referrals allow Vitalis Journal to remain free of paywalls and disruptive programmatic ad banners.</p>
-                    <p>Questions regarding commercial disclosures may be directed to <a href="mailto:editorial@vitalisjournal.org">editorial@vitalisjournal.org</a>.</p>
+                    <p>Funding medical review stipends, maintaining free biomarker calculators, and auditing Certificates of Analysis requires sustained operational capital. Direct reader-supported referrals allow Halewell Health to remain free of paywalls and disruptive programmatic ad banners.</p>
+                    <p>Questions regarding commercial disclosures may be directed to <a href="mailto:editorial@halewell.net">editorial@halewell.net</a>.</p>
                 ',
             ],
             [
                 'slug' => 'medical-disclaimer',
                 'title' => 'Medical & FDA Dietary Supplement Disclaimer',
-                'meta_title' => 'Medical & FDA Supplement Disclaimer - Vitalis Journal',
-                'meta_description' => 'Important medical advice disclaimer and U.S. Food and Drug Administration (FDA) DSHEA statutory notice for all Vitalis Journal content and tools.',
+                'meta_title' => 'Medical & FDA Supplement Disclaimer - Halewell Health',
+                'meta_description' => 'Important medical advice disclaimer and U.S. Food and Drug Administration (FDA) DSHEA statutory notice for all Halewell Health content and tools.',
                 'is_active' => true,
                 'content' => '
-                    <p class="lead">All articles, ingredient monographs, interactive calculators, daily routine timelines, and product evaluations published on <strong>Vitalis Journal</strong> are provided strictly for informational and educational purposes.</p>
+                    <p class="lead">All articles, ingredient monographs, interactive calculators, daily routine timelines, and product evaluations published on <strong>Halewell Health</strong> are provided strictly for informational and educational purposes.</p>
                     <h2>1. Not Professional Medical Advice or Diagnosis</h2>
-                    <p>Nothing on Vitalis Journal constitutes personal medical advice, clinical diagnosis, prescription guidance, or treatment, nor does use of this site establish a physician-patient or dietitian-client relationship. Physiological needs vary substantially based on lab values, renal and hepatic function, genetics, pregnancy status, and concurrent medications.</p>
+                    <p>Nothing on Halewell Health constitutes personal medical advice, clinical diagnosis, prescription guidance, or treatment, nor does use of this site establish a physician-patient or dietitian-client relationship. Physiological needs vary substantially based on lab values, renal and hepatic function, genetics, pregnancy status, and concurrent medications.</p>
                     <p>Always consult a licensed physician, pharmacist, or qualified healthcare practitioner before initiating any dietary supplement, fasting window, macronutrient shift, or exercise protocol—particularly if you take prescription anticoagulants, antihypertensives, thyroid hormone, or glucose-lowering medications.</p>
                     <h2>2. FDA Dietary Supplement Statutory Notice (DSHEA)</h2>
-                    <p><strong>Statements regarding dietary supplements on Vitalis Journal have not been evaluated by the U.S. Food and Drug Administration (FDA). Products featured, reviewed, or linked on this website are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>
+                    <p><strong>Statements regarding dietary supplements on Halewell Health have not been evaluated by the U.S. Food and Drug Administration (FDA). Products featured, reviewed, or linked on this website are not intended to diagnose, treat, cure, or prevent any disease.</strong></p>
                     <h2>3. Interactive Calculators & Routine Builder Limitations</h2>
                     <p>Our TDEE/protein, sleep cycle, hydration/electrolyte, waist-to-height ratio, and routine builder tools provide generalized population estimates derived from published physiological equations (such as Mifflin-St Jeor). They are educational wellness estimators, not diagnostic medical devices. In the event of a medical emergency, call 911 or your local emergency medical service immediately.</p>
                 ',
@@ -123,11 +123,11 @@ class PageSeeder extends Seeder
             [
                 'slug' => 'privacy-policy',
                 'title' => 'Privacy Policy (GDPR / CCPA)',
-                'meta_title' => 'Privacy Policy - Vitalis Journal',
-                'meta_description' => 'How Vitalis Journal handles reader privacy, client-side health calculator inputs, cookies, and GDPR/CCPA data rights.',
+                'meta_title' => 'Privacy Policy - Halewell Health',
+                'meta_description' => 'How Halewell Health handles reader privacy, client-side health calculator inputs, cookies, and GDPR/CCPA data rights.',
                 'is_active' => true,
                 'content' => '
-                    <p class="lead"><strong>Vitalis Journal</strong> respects the sensitivity of health and wellness research. This Privacy Policy details what data we collect, how calculator inputs are processed, and your rights under GDPR and CCPA.</p>
+                    <p class="lead"><strong>Halewell Health</strong> respects the sensitivity of health and wellness research. This Privacy Policy details what data we collect, how calculator inputs are processed, and your rights under GDPR and CCPA.</p>
                     <h2>1. Interactive Health Calculator Privacy (Zero Server Storage)</h2>
                     <p>Inputs entered into our interactive biomarker calculators and Daily Routine Builder (such as weight, height, waist circumference, sleep schedule, or wellness goals) are computed locally in your browser session. We do not store, profile, or sell personal biometric calculator entries.</p>
                     <h2>2. Information Voluntarily Provided</h2>
@@ -138,42 +138,42 @@ class PageSeeder extends Seeder
                     <h2>3. Analytics & Affiliate Attribution Cookies</h2>
                     <p>We use privacy-conscious traffic analytics (when configured) to understand aggregate article readership. When you click an outbound partner offer (`/deals/{id}/go`), the destination merchant may set a standard referral attribution cookie to apply your discount code and credit the referral.</p>
                     <h2>4. Your Rights Under GDPR & CCPA</h2>
-                    <p>You may request access to, correction of, or permanent deletion of your subscriber email record at any time by contacting <a href="mailto:editorial@vitalisjournal.org">editorial@vitalisjournal.org</a>. We never sell personal data to third-party brokers.</p>
+                    <p>You may request access to, correction of, or permanent deletion of your subscriber email record at any time by contacting <a href="mailto:editorial@halewell.net">editorial@halewell.net</a>. We never sell personal data to third-party brokers.</p>
                 ',
             ],
             [
                 'slug' => 'terms-of-service',
                 'title' => 'Terms of Service',
-                'meta_title' => 'Terms of Service - Vitalis Journal',
-                'meta_description' => 'Terms and conditions governing access to Vitalis Journal editorial articles, interactive wellness calculators, and third-party product offers.',
+                'meta_title' => 'Terms of Service - Halewell Health',
+                'meta_description' => 'Terms and conditions governing access to Halewell Health editorial articles, interactive wellness calculators, and third-party product offers.',
                 'is_active' => true,
                 'content' => '
-                    <p class="lead">By accessing or using <strong>Vitalis Journal</strong> (`vitalisjournal.org`), you agree to be bound by these Terms of Service and our Medical & FDA Disclaimer.</p>
+                    <p class="lead">By accessing or using <strong>Halewell Health</strong> (`halewell.net`), you agree to be bound by these Terms of Service and our Medical & FDA Disclaimer.</p>
                     <h2>1. Educational License & Intellectual Property</h2>
-                    <p>All original monographs, clinical syntheses, interactive tool logic, and editorial photography on Vitalis Journal are protected by copyright. You may cite brief excerpts for non-commercial educational discussion provided clear attribution and a canonical link back to Vitalis Journal are included.</p>
+                    <p>All original monographs, clinical syntheses, interactive tool logic, and editorial photography on Halewell Health are protected by copyright. You may cite brief excerpts for non-commercial educational discussion provided clear attribution and a canonical link back to Halewell Health are included.</p>
                     <h2>2. Third-Party Merchants & Supplement Formulations</h2>
                     <p>Manufacturers periodically update supplement labels, capsule counts, excipients, and promotional pricing. While our commerce desk audits offers regularly, always verify the current Supplement Facts panel, allergen statement, and terms of sale directly on the manufacturer’s website prior to purchase.</p>
                     <h2>3. Limitation of Liability</h2>
-                    <p>Vitalis Journal and its contributors shall not be liable for any direct or indirect damages arising from reliance on educational content, calculator estimates, or third-party wellness products.</p>
+                    <p>Halewell Health and its contributors shall not be liable for any direct or indirect damages arising from reliance on educational content, calculator estimates, or third-party wellness products.</p>
                     <h2>4. Governing Law & Editorial Office</h2>
-                    <p>These Terms are governed by the laws of the State of New York, United States. Correspondence may be sent to Vitalis Journal, 750 Lexington Ave, Suite 900, New York, NY 10022, United States.</p>
+                    <p>These Terms are governed by the laws of the State of New York, United States. Correspondence may be sent to Halewell Health, 750 Lexington Ave, Suite 900, New York, NY 10022, United States.</p>
                 ',
             ],
             [
                 'slug' => 'contact',
                 'title' => 'Contact Editorial & Partnerships Desk',
-                'meta_title' => 'Contact Us - Vitalis Journal',
-                'meta_description' => 'Contact the Vitalis Journal editorial board, submit third-party Certificates of Analysis (COA) for product review, or inquire about verified wellness partnerships.',
+                'meta_title' => 'Contact Us - Halewell Health',
+                'meta_description' => 'Contact the Halewell Health editorial board, submit third-party Certificates of Analysis (COA) for product review, or inquire about verified wellness partnerships.',
                 'is_active' => true,
                 'content' => '
                     <p class="lead">We welcome inquiries from readers, clinical researchers, and wellness brands prepared to share full third-party laboratory documentation.</p>
                     <h2>Editorial & Research Desk</h2>
                     <ul>
-                        <li><strong>Email:</strong> <a href="mailto:editorial@vitalisjournal.org">editorial@vitalisjournal.org</a></li>
+                        <li><strong>Email:</strong> <a href="mailto:editorial@halewell.net">editorial@halewell.net</a></li>
                         <li><strong>Response Window:</strong> Within 1–2 business days for clinical citations, corrections, and partnership inquiries.</li>
                     </ul>
                     <h2>U.S. Editorial Address</h2>
-                    <p><strong>Vitalis Journal</strong><br>
+                    <p><strong>Halewell Health</strong><br>
                     750 Lexington Ave, Suite 900<br>
                     New York, NY 10022<br>
                     United States</p>

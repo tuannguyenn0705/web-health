@@ -147,11 +147,11 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 === project context & brand identity ===
 
-# Vitalis Journal — Project & Infrastructure Context
+# Halewell Health — Project & Infrastructure Context
 
-- **Brand & Website:** **Vitalis Journal** (`https://vitalisjournal.org`, contact `editorial@vitalisjournal.org`), an evidence-based health, longevity, clinical ingredient matrix, health calculator, and lab-verified wellness commerce platform built on Laravel 13 + PHP 8.3 + Tailwind CSS v4 + Vite 8.
+- **Brand & Website:** **Halewell Health** (formerly Vitalis Journal) — new domain `https://halewell.net`, contact `editorial@halewell.net`; production is still live at the legacy `vitalisjournal.org` until the domain migration is completed (then the old domain should 301-redirect to `halewell.net`), an evidence-based health, longevity, supplement evidence matrix, health calculator, and lab-verified wellness commerce platform built on Laravel 13 + PHP 8.3 + Tailwind CSS v4 + Vite 8.
 - **Language Policy:** Always communicate with the user in **Vietnamese**. Keep **100% of public website UI, Admin Console, editorial copy, seeded content, and legal disclosures in English** (with zero leftover legacy branding).
-- **Design System & Typography:** Multi-Tone Wellness Editorial palette (`#F9F8F5` warm canvas, `#FBF6EE` sunlit sand, `#0E2A1F` botanical deep forest, `#182742` twilight navy, `#C85A32` terracotta accent, `#B8334A` clinical ruby, `#0F6A7B` clarity teal) using `Newsreader` (editorial serif), `Plus Jakarta Sans` (sans), and `JetBrains Mono` (clinical data/badges).
+- **Design System & Typography:** Clinical Calm palette — `#F6FAF9` canvas, `#EDF7F4` mint surface, `#0C2B2E` deep teal ink, `#0F8B7D` brand teal (primary CTA) / `#0A6E63` hover, `#3DB5A3` light teal, `#2A6FB5` sky blue (news/info), `#2E8B57` leaf green; never use orange/terracotta as an accent. Per-topic accents live in `Category::getThemeAttribute()` (sleep indigo, nutrition green, longevity teal, metabolic heart rose, mental violet, gut olive). Fonts: `Source Serif 4` (editorial headings), `Figtree` (UI/body), `JetBrains Mono` (data badges). Brand mark = heart + pulse line (`public/favicon.svg`, Blade component `<x-brand-mark />`).
 - **Important Code Conventions:**
   - In Tailwind CSS v4 (`resources/css/app.css`), `@source '../../database/seeders/*.php';` is included; when embedding rich HTML blocks inside seeded article prose (`#article-prose-body`), wrap custom cards/banners in `not-prose` so Typography plugin styles do not override them.
   - Partner review articles can trigger an automatic Promotional Spotlight Modal (`resources/views/posts/_promo-modal.blade.php`) via the nullable JSON `promo_card` column on `posts` (`PostController::show` also prioritizes matching `brand_name` deals in the article sidebar).
@@ -167,7 +167,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 === production vps & deployment boundaries ===
 
-# Hetzner VPS Production Deployment (`vitalisjournal.org`)
+# Hetzner VPS Production Deployment (`vitalisjournal.org` → migrating to `halewell.net`)
 
 - **SSH Access:** Configured via local Ed25519 SSH key to `root@2.29.124.47` (Ubuntu 24.04 + pure Nginx + PHP 8.3-FPM + MySQL 8, proxied behind Cloudflare with Let's Encrypt auto-renewing SSL).
 - **Project Location & Isolation:**

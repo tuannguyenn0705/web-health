@@ -6,11 +6,11 @@
 @section('header_actions')
 <div class="flex items-center gap-2.5">
     <a href="{{ route('deals.index') }}" target="_blank"
-       class="inline-flex items-center text-xs sm:text-sm font-medium text-[#0E2A1F] bg-white border border-[#DFEAE2] px-3.5 py-2 rounded-full hover:bg-[#EEF4F0] transition">
+       class="inline-flex items-center text-xs sm:text-sm font-medium text-[#0C2B2E] bg-white border border-[#DCE8E6] px-3.5 py-2 rounded-full hover:bg-[#EDF7F4] transition">
         View Public Directory
     </a>
     <a href="{{ route('admin.deals.create') }}"
-       class="inline-flex items-center bg-[#0E2A1F] hover:bg-[#1B6B50] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+       class="inline-flex items-center bg-[#0C2B2E] hover:bg-[#0A6E63] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
         + New Verified Product
     </a>
 </div>
@@ -18,7 +18,7 @@
 
 @section('content')
 <div class="space-y-6">
-    <div class="bg-white p-2 rounded-2xl border border-[#DFEAE2] flex flex-wrap gap-1.5">
+    <div class="bg-white p-2 rounded-2xl border border-[#DCE8E6] flex flex-wrap gap-1.5">
         @php
             $tabs = [
                 ['key' => null, 'label' => 'All Deals', 'count' => $counts['all'] ?? 0],
@@ -31,16 +31,16 @@
         @foreach($tabs as $tab)
             @php $isActive = ($tab['key'] === null && !$currentStatus) || ($tab['key'] === $currentStatus); @endphp
             <a href="{{ route('admin.deals.index', array_merge(request()->except(['page']), ['status' => $tab['key']])) }}"
-               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition {{ $isActive ? 'bg-[#0E2A1F] text-white font-semibold' : 'text-[#5C6F66] hover:text-[#0E2A1F] hover:bg-[#EEF4F0]' }}">
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition {{ $isActive ? 'bg-[#0C2B2E] text-white font-semibold' : 'text-[#5B7472] hover:text-[#0C2B2E] hover:bg-[#EDF7F4]' }}">
                 <span>{{ $tab['label'] }}</span>
-                <span class="px-2 py-0.5 rounded-full font-mono text-xs {{ $isActive ? 'bg-white/20 text-white' : 'bg-[#EEF4F0] text-[#0E2A1F]' }}">
+                <span class="px-2 py-0.5 rounded-full font-mono text-xs {{ $isActive ? 'bg-white/20 text-white' : 'bg-[#EDF7F4] text-[#0C2B2E]' }}">
                     {{ $tab['count'] }}
                 </span>
             </a>
         @endforeach
     </div>
 
-    <div class="bg-white p-5 rounded-2xl border border-[#DFEAE2]">
+    <div class="bg-white p-5 rounded-2xl border border-[#DCE8E6]">
         <form method="GET" action="{{ route('admin.deals.index') }}" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
             @if(request('status'))
                 <input type="hidden" name="status" value="{{ request('status') }}">
@@ -48,24 +48,24 @@
             <div class="lg:col-span-10">
                 <input type="text" name="search" value="{{ request('search') }}"
                        placeholder="Search product title, brand, or partner URL..."
-                       class="w-full px-4 py-2.5 bg-[#F7F9F7] border border-[#DFEAE2] rounded-xl text-sm text-[#0E2A1F]">
+                       class="w-full px-4 py-2.5 bg-[#F6FAF9] border border-[#DCE8E6] rounded-xl text-sm text-[#0C2B2E]">
             </div>
             <div class="lg:col-span-2 flex items-center gap-2">
-                <button type="submit" class="w-full py-2.5 px-4 bg-[#0E2A1F] hover:bg-[#1B6B50] text-white rounded-xl text-sm font-semibold transition cursor-pointer">
+                <button type="submit" class="w-full py-2.5 px-4 bg-[#0C2B2E] hover:bg-[#0A6E63] text-white rounded-xl text-sm font-semibold transition cursor-pointer">
                     Search
                 </button>
                 @if(request('search'))
-                    <a href="{{ route('admin.deals.index', ['status' => request('status')]) }}" class="py-2.5 px-3 bg-[#EEF4F0] text-[#0E2A1F] rounded-xl text-xs font-medium">Reset</a>
+                    <a href="{{ route('admin.deals.index', ['status' => request('status')]) }}" class="py-2.5 px-3 bg-[#EDF7F4] text-[#0C2B2E] rounded-xl text-xs font-medium">Reset</a>
                 @endif
             </div>
         </form>
     </div>
 
-    <div class="bg-white rounded-2xl border border-[#DFEAE2] overflow-hidden">
+    <div class="bg-white rounded-2xl border border-[#DCE8E6] overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-[#EEF4F0] border-b border-[#DFEAE2] text-[#0E2A1F] text-xs font-mono uppercase">
+                    <tr class="bg-[#EDF7F4] border-b border-[#DCE8E6] text-[#0C2B2E] text-xs font-mono uppercase">
                         <th class="py-3.5 px-6">Product &amp; Brand</th>
                         <th class="py-3.5 px-4">Lab Certification &amp; Purity</th>
                         <th class="py-3.5 px-4">Pricing &amp; Code</th>
@@ -74,62 +74,62 @@
                         <th class="py-3.5 px-6 text-right">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#EEF4F0] text-sm">
+                <tbody class="divide-y divide-[#EDF7F4] text-sm">
                     @forelse($deals as $deal)
-                        <tr class="hover:bg-[#F7F9F7] transition">
+                        <tr class="hover:bg-[#F6FAF9] transition">
                             <td class="py-4 px-6 max-w-md">
                                 <div class="flex items-center gap-3.5">
-                                    <div class="w-12 h-12 rounded-xl bg-[#EEF4F0] border border-[#DFEAE2] overflow-hidden shrink-0 flex items-center justify-center">
+                                    <div class="w-12 h-12 rounded-xl bg-[#EDF7F4] border border-[#DCE8E6] overflow-hidden shrink-0 flex items-center justify-center">
                                         @if($deal->image_url)
                                             <img src="{{ $deal->image_url }}" alt="{{ $deal->title }}" class="w-full h-full object-cover">
                                         @else
-                                            <span class="text-[10px] font-mono font-bold text-[#0E2A1F]">COA</span>
+                                            <span class="text-[10px] font-mono font-bold text-[#0C2B2E]">COA</span>
                                         @endif
                                     </div>
                                     <div class="min-w-0">
-                                        <span class="text-xs font-semibold text-[#1B6B50] block">{{ $deal->brand_name ?? 'Verified Partner' }}</span>
-                                        <a href="{{ route('admin.deals.edit', $deal) }}" class="font-semibold text-[#0E2A1F] hover:text-[#1B6B50] truncate block">
+                                        <span class="text-xs font-semibold text-[#0A6E63] block">{{ $deal->brand_name ?? 'Verified Partner' }}</span>
+                                        <a href="{{ route('admin.deals.edit', $deal) }}" class="font-semibold text-[#0C2B2E] hover:text-[#0A6E63] truncate block">
                                             {{ $deal->title }}
                                         </a>
                                         @if($deal->dosage_summary)
-                                            <span class="text-[11px] font-mono text-[#5C6F66] truncate block">{{ $deal->dosage_summary }}</span>
+                                            <span class="text-[11px] font-mono text-[#5B7472] truncate block">{{ $deal->dosage_summary }}</span>
                                         @endif
                                     </div>
                                 </div>
                             </td>
 
                             <td class="py-4 px-4 whitespace-nowrap text-xs">
-                                <span class="font-medium text-[#0E2A1F] block">{{ $deal->certification_badge ?? 'Third-Party Tested' }}</span>
+                                <span class="font-medium text-[#0C2B2E] block">{{ $deal->certification_badge ?? 'Third-Party Tested' }}</span>
                                 @if($deal->purity_score)
-                                    <span class="font-mono text-[#1B6B50] font-semibold">Purity {{ $deal->purity_score }}/10</span>
+                                    <span class="font-mono text-[#0A6E63] font-semibold">Purity {{ $deal->purity_score }}/10</span>
                                 @endif
                             </td>
 
                             <td class="py-4 px-4 whitespace-nowrap font-mono text-xs">
                                 <div class="flex items-center gap-1.5">
-                                    <span class="px-2 py-0.5 rounded bg-[#C85A32] text-white font-semibold">{{ $deal->badge_text ?: 'Deal' }}</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#0F8B7D] text-white font-semibold">{{ $deal->badge_text ?: 'Deal' }}</span>
                                     @if($deal->coupon_code)
-                                        <span class="px-2 py-0.5 rounded border border-dashed border-[#5C6F66] text-[#0E2A1F]">{{ $deal->coupon_code }}</span>
+                                        <span class="px-2 py-0.5 rounded border border-dashed border-[#5B7472] text-[#0C2B2E]">{{ $deal->coupon_code }}</span>
                                     @endif
                                 </div>
                                 @if($deal->price_per_serving)
-                                    <span class="text-[#5C6F66] block mt-1">{{ $deal->price_per_serving }}</span>
+                                    <span class="text-[#5B7472] block mt-1">{{ $deal->price_per_serving }}</span>
                                 @endif
                             </td>
 
-                            <td class="py-4 px-4 text-center font-mono text-xs font-semibold text-[#C85A32]">
+                            <td class="py-4 px-4 text-center font-mono text-xs font-semibold text-[#0F8B7D]">
                                 {{ number_format($deal->clicks_count ?? 0) }}
                             </td>
 
                             <td class="py-4 px-4 whitespace-nowrap">
-                                <span class="px-2.5 py-1 rounded-full text-xs font-medium {{ $deal->is_active ? 'bg-[#EEF4F0] text-[#1B6B50]' : 'bg-gray-100 text-gray-600' }}">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-medium {{ $deal->is_active ? 'bg-[#EDF7F4] text-[#0A6E63]' : 'bg-gray-100 text-gray-600' }}">
                                     {{ $deal->is_active ? 'Active' : 'Hidden' }}
                                 </span>
                             </td>
 
                             <td class="py-4 px-6 whitespace-nowrap text-right">
                                 <div class="flex items-center justify-end gap-2 text-xs">
-                                    <a href="{{ route('admin.deals.edit', $deal) }}" class="px-2.5 py-1.5 rounded-lg bg-[#EEF4F0] hover:bg-[#DFEAE2] text-[#1B6B50] font-semibold transition">Edit</a>
+                                    <a href="{{ route('admin.deals.edit', $deal) }}" class="px-2.5 py-1.5 rounded-lg bg-[#EDF7F4] hover:bg-[#DCE8E6] text-[#0A6E63] font-semibold transition">Edit</a>
                                     <form method="POST" action="{{ route('admin.deals.destroy', $deal) }}"
                                           onsubmit="return confirm('Remove this product offer?');"
                                           class="inline">
@@ -142,7 +142,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="py-12 text-center text-[#5C6F66] text-sm">No product offers created yet.</td>
+                            <td colspan="6" class="py-12 text-center text-[#5B7472] text-sm">No product offers created yet.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -150,7 +150,7 @@
         </div>
 
         @if($deals->hasPages())
-            <div class="p-4 border-t border-[#EEF4F0] bg-[#F7F9F7]">
+            <div class="p-4 border-t border-[#EDF7F4] bg-[#F6FAF9]">
                 {{ $deals->links() }}
             </div>
         @endif

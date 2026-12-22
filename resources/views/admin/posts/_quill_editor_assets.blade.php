@@ -11,8 +11,8 @@
         gap: 6px;
         border-top-left-radius: 0.875rem;
         border-top-right-radius: 0.875rem;
-        border: 1px solid #DFEAE2;
-        background: #F7F9F7;
+        border: 1px solid #DCE8E6;
+        background: #F6FAF9;
         padding: 8px 12px;
     }
     .ql-toolbar.ql-snow .ql-formats {
@@ -21,13 +21,13 @@
         gap: 3px;
         margin-right: 0 !important;
         padding-right: 7px;
-        border-right: 1px solid #DFEAE2;
+        border-right: 1px solid #DCE8E6;
     }
     .ql-toolbar.ql-snow .ql-formats:last-child { border-right: none; padding-right: 0; }
     .ql-container.ql-snow {
         border-bottom-left-radius: 0.875rem;
         border-bottom-right-radius: 0.875rem;
-        border-color: #DFEAE2;
+        border-color: #DCE8E6;
         font-family: inherit;
         font-size: 0.95rem;
         background-color: #FFFFFF;
@@ -35,7 +35,7 @@
     .ql-editor {
         min-height: 420px;
         line-height: 1.75;
-        color: #2D3B36;
+        color: #2A4446;
     }
 </style>
 @endpush
