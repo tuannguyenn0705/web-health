@@ -70,7 +70,7 @@
                 <div class="bg-white rounded-2xl border border-[#E3ECEA] p-4 sm:p-5">
                     <div class="flex items-center justify-between gap-2 mb-2.5">
                         <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0A6E63]">
-                            Halewell Lab Summary &bull; Why It Stands Out
+                            {{ $promo['summary_label'] ?? 'Halewell Lab Summary • Why It Stands Out' }}
                         </span>
                         @if(!empty($promo['rating']))
                             <span class="px-2.5 py-0.5 rounded-full bg-[#EAF7F4] text-[#0A6E63] border border-[#C9E8E1] font-mono text-[11px] font-bold">
@@ -113,7 +113,7 @@
                                     <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#0B2427] mb-3 border border-[#E3ECEA]">
                                         @if(!empty($item['image']))
                                             <img src="{{ $item['image'] }}"
-                                                 alt="{{ $item['name'] ?? 'HumeHealth Product' }}"
+                                                 alt="{{ $item['name'] ?? 'Partner Product' }}"
                                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                         @endif
                                         @if(!empty($item['tag']))
@@ -166,7 +166,7 @@
                 <button type="button"
                         onclick="closePostPromoModal()"
                         class="w-full sm:w-auto px-5 py-3 rounded-full bg-white hover:bg-[#EDF7F4] text-[#203B3D] border border-[#DCE8E6] text-xs font-semibold transition cursor-pointer">
-                    Read Full Lab Review
+                    {{ $promo['dismiss_label'] ?? 'Read Full Lab Review' }}
                 </button>
             </div>
         </div>

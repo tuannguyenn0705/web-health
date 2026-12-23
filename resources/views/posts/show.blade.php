@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const a = document.createElement('a');
         a.href = '#' + id;
         a.className = 'hover:text-[#0A6E63] transition-colors inline-flex items-baseline gap-2';
-        a.innerHTML = '<span class="font-mono text-xs text-[#0A6E63]">0' + (idx + 1) + '</span><span>' + text + '</span>';
+        a.innerHTML = '<span class="font-mono text-xs text-[#0A6E63]">' + String(idx + 1).padStart(2, '0') + '</span><span>' + text + '</span>';
         li.appendChild(a);
         tocList.appendChild(li);
     });

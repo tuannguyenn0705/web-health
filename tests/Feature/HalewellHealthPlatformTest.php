@@ -191,4 +191,36 @@ class HalewellHealthPlatformTest extends TestCase
         $dealsResponse->assertSeeText('Hume Bundle (Hume Band 2.0 + Body Pod)');
         $dealsResponse->assertSee('https://www.humehealth.com/DUC29029', false);
     }
+
+    public function test_brainmd_review_renders_offer_deals_and_no_unverified_reviewer(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $post = Post::where('slug', 'brainmd-review-happy-saffron-gaba-omega-3-creatine')->firstOrFail();
+        $this->assertNull($post->reviewer_name);
+
+        $response = $this->get(route('posts.show', $post->slug));
+
+        $response->assertOk();
+        $response->assertSee('id="postPromoAlertModal"', false);
+        $response->assertSee('https://www.brainmd.com/NGUYN36993', false);
+        $response->assertSeeText('Halewell Review Summary');
+        $response->assertSeeText('We did not run our own lab tests');
+        $response->assertSeeText('$53.95');
+        $response->assertDontSee('\$', false);
+        $response->assertDontSeeText('Medically Reviewed by');
+        $response->assertDontSeeText('Halewell Lab Summary');
+
+        foreach (Post::whereIn('slug', [
+            'creatine-monohydrate-cognitive-aging-memory-sleep-deprivation-trials',
+            'omega-3-fish-oil-oxidation-totox-heavy-metal-lab-review',
+        ])->get() as $linkedPost) {
+            $response->assertSee('/posts/'.$linkedPost->slug, false);
+            $this->get(route('posts.show', $linkedPost->slug))->assertOk();
+        }
+
+        $this->get(route('deals.index'))
+            ->assertOk()
+            ->assertSeeText('BrainMD Smart Creatine+ (NSF Certified for Sport)');
+    }
 }
