@@ -37,7 +37,7 @@
     </div>
 
     {{-- Tier 2: Primary navigation --}}
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-3 xl:gap-4">
         <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 shrink-0 group" aria-label="{{ config('app.name') }} home">
             <x-brand-mark size="w-9 h-9" class="group-hover:scale-105 transition-transform" />
             <span class="leading-none">
@@ -51,7 +51,7 @@
             <div class="relative group" id="topicsMenuWrap">
                 <button type="button"
                         aria-haspopup="true"
-                        class="inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-full text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('categories.*') ? 'bg-[#EDF7F4] text-[#0A6E63]' : 'text-[#0C2B2E] hover:bg-[#EDF7F4]' }}">
+                        class="inline-flex items-center gap-1 px-2 xl:px-3 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition-colors {{ request()->routeIs('categories.*') ? 'bg-[#EDF7F4] text-[#0A6E63]' : 'text-[#0C2B2E] hover:bg-[#EDF7F4]' }}">
                     Health Topics
                     <svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                 </button>
@@ -78,7 +78,7 @@
 
             @foreach($navLinks as $item)
                 <a href="{{ $item['url'] }}"
-                   class="px-2.5 xl:px-3 py-2 rounded-full text-[13.5px] xl:text-[14px] font-semibold whitespace-nowrap transition-colors {{ $item['active'] ? 'bg-[#EDF7F4] text-[#0A6E63]' : 'text-[#0C2B2E] hover:bg-[#EDF7F4]' }}">
+                   class="px-2 xl:px-3 py-2 rounded-full text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition-colors {{ $item['active'] ? 'bg-[#EDF7F4] text-[#0A6E63]' : 'text-[#0C2B2E] hover:bg-[#EDF7F4]' }}">
                     {{ $item['label'] }}
                 </a>
             @endforeach
@@ -97,8 +97,8 @@
             <button type="button"
                     id="subscribeTriggerBtn"
                     onclick="toggleHalewellModal('navSubscribeModal', 'navSubscribeInput', event)"
-                    class="hidden sm:inline-flex h-10 items-center bg-[#0F8B7D] hover:bg-[#0A6E63] text-white text-sm font-semibold px-5 rounded-full transition-colors cursor-pointer whitespace-nowrap shadow-sm">
-                Get the Newsletter
+                    class="hidden sm:inline-flex h-10 items-center bg-[#0F8B7D] hover:bg-[#0A6E63] text-white text-sm font-semibold px-5 lg:px-4 xl:px-5 rounded-full transition-colors cursor-pointer whitespace-nowrap shadow-sm">
+                <span class="lg:hidden xl:inline">Get the&nbsp;</span>Newsletter
             </button>
 
             <button type="button"
