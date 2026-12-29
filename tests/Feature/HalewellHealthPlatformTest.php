@@ -223,4 +223,37 @@ class HalewellHealthPlatformTest extends TestCase
             ->assertOk()
             ->assertSeeText('BrainMD Smart Creatine+ (NSF Certified for Sport)');
     }
+
+    public function test_physicians_choice_review_renders_offer_deals_and_no_unverified_reviewer(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $post = Post::where('slug', 'physicians-choice-review-probiotic-digestive-enzymes-fiber-jelly')->firstOrFail();
+        $this->assertNull($post->reviewer_name);
+
+        $response = $this->get(route('posts.show', $post->slug));
+
+        $response->assertOk();
+        $response->assertSee('id="postPromoAlertModal"', false);
+        $response->assertSee('https://www.physicianschoice.com/NGUYN63732', false);
+        $response->assertSeeText('Halewell Review Summary');
+        $response->assertSeeText('We did not run our own lab tests');
+        $response->assertSeeText('$17.98');
+        $response->assertDontSee('\$', false);
+        $response->assertDontSeeText('Medically Reviewed by');
+        $response->assertDontSeeText('Halewell Lab Summary');
+        $response->assertDontSeeText('Limited-Time Pricing');
+
+        $linkedSlug = 'gut-brain-axis-synbiotics-probiotic-strains-gastric-survival-trials';
+        $response->assertSee('/posts/'.$linkedSlug, false);
+        $this->get(route('posts.show', $linkedSlug))->assertOk();
+
+        $this->get(route('deals.index'))
+            ->assertOk()
+            ->assertSeeText("Physician's Choice 60 Billion Probiotic (10 Strains)");
+
+        $deal = Deal::where('brand_name', "Physician's Choice")->firstOrFail();
+        $this->assertNull($deal->purity_score);
+        $this->view('deals._card', ['deal' => $deal])->assertDontSee('Independent COA verified');
+    }
 }
