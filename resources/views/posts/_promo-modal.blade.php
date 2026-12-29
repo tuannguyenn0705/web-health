@@ -99,7 +99,7 @@
                             Hot Promotional Deals Included Right Now
                         </h3>
                         <span class="font-mono text-[11px] font-semibold text-[#1F6FA8]">
-                            Limited-Time Pricing
+                            {{ $promo['pricing_label'] ?? 'Limited-Time Pricing' }}
                         </span>
                     </div>
 

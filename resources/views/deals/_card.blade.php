@@ -137,7 +137,7 @@
             @endif
         </div>
         <p class="text-[10.5px] text-[#5B7472]">
-            *FDA structure/function disclaimer applies. Independent COA verified.
+            *FDA structure/function disclaimer applies.{{ $deal->purity_score ? ' Independent COA verified.' : '' }}
         </p>
     </div>
 </article>

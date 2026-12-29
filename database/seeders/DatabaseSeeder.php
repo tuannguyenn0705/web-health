@@ -815,6 +815,7 @@ class DatabaseSeeder extends Seeder
             PageSeeder::class,
             HumeHealthReviewSeeder::class,
             BrainMdReviewSeeder::class,
+            PhysiciansChoiceReviewSeeder::class,
         ]);
 
         Setting::set('site_name', 'Halewell Health');
